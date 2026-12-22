@@ -1,0 +1,48 @@
+---
+import Titulo from './Titulo.astro';
+import Flor from './Flor.astro';
+const { t } = Astro.props;
+---
+<section id="proceso">
+  <Titulo>{t.titulo}</Titulo>
+  <div class="cuerpo">
+    <div>
+      <ol>
+        {t.pasos.map((p, i) => (
+          <li data-paso>
+            <span class="numero" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3><button type="button" aria-pressed="false">{p.nombre}</button></h3>
+              <p>{p.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="ayuda">{t.ayuda}</p>
+    </div>
+    <div class="flor">
+      <Flor id="flor-proceso" puntos={9000} />
+      <p>{t.cita}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { overflow: hidden; }
+  .cuerpo { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; padding: 0 0 2rem var(--margen); }
+  li { position: relative; display: grid; grid-template-columns: 2.4rem 1fr; padding: .6rem 0; }
+  .numero { font: 400 2rem/1 var(--serif); color: var(--suave); transition: color .2s; }
+  button { padding: 0; border: 0; background: none; color: var(--claro); font: 500 1.1rem/1.3 var(--sans); cursor: pointer; }
+  button::after { content: ''; position: absolute; inset: 0; }
+  li p { color: var(--suave); font-size: .97rem; line-height: 1.4; }
+  li.activo .numero, li.activo button { color: var(--acento); }
+  .ayuda { margin-top: 1rem; font-size: .95rem; color: var(--suave); }
+  .flor { position: relative; align-self: center; }
+  .flor::before { content: ''; position: absolute; left: 4%; top: 50%; width: 118%; aspect-ratio: 1; translate: 0 -50%; border: 1px solid var(--linea); border-radius: 50%; }
+  .flor p { position: relative; margin: -1.5rem auto 0; max-width: 15rem; text-align: center; font: 400 1.25rem/1.3 var(--serif); color: var(--claro); }
+  @media (max-width: 620px) {
+    .cuerpo { grid-template-columns: minmax(0, 1fr); padding-right: var(--margen); }
+    .flor { order: -1; }
+    .flor::before { left: -9%; }
+  }
+</style>

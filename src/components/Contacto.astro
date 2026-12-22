@@ -1,0 +1,63 @@
+---
+import { siGithub } from 'simple-icons';
+import Estrella from './Estrella.astro';
+import Flor from './Flor.astro';
+import { contacto, fotos } from '../datos/sitio.js';
+const { t } = Astro.props;
+const sinProtocolo = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+<section id="contacto">
+  <div class="cuerpo">
+    <h2>{t.titulo} <span>{t.firma}</span></h2>
+    <div class="mensaje">
+      <h3>{t.estado}</h3>
+      <p>{t.texto}</p>
+      <a class="boton" href={`mailto:${contacto.correo}?subject=${encodeURIComponent(t.asunto)}`}>{t.boton} <Estrella /></a>
+    </div>
+    <ul>
+      <li>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg>
+        <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d={siGithub.path} /></svg>
+        <a href={contacto.github}>{sinProtocolo(contacto.github)}</a>
+      </li>
+      {contacto.linkedin && (
+        <li>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h18v18H3zM8 10v7M8 7v.5M12 17v-7m0 3c0-4 5-4 5 0v4" /></svg>
+          <a href={contacto.linkedin}>{sinProtocolo(contacto.linkedin)}</a>
+        </li>
+      )}
+    </ul>
+    <div class="retrato">
+      <img src={fotos.contacto.src} width={fotos.contacto.ancho} height={fotos.contacto.alto} alt={t.altFoto} loading="lazy" />
+      <div class="flor"><Flor puntos={1300} /></div>
+    </div>
+  </div>
+  <p class="cierre">{t.cierre} <Estrella /></p>
+</section>
+
+<style>
+  .cuerpo { display: grid; grid-template-columns: 1.1fr 1.1fr 1.15fr .85fr; padding: 2.2rem 0 0; }
+  .cuerpo > * { padding: 0 var(--margen) 2rem; }
+  .mensaje, ul { border-left: 1px solid var(--linea); }
+  h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 300; text-transform: uppercase; color: var(--claro); }
+  h2 span { display: block; font: 400 clamp(4.5rem, 7vw, 6rem)/.9 var(--cursiva); text-transform: none; color: var(--acento); }
+  h3 { font-size: 1.2rem; color: var(--claro); }
+  .mensaje p { margin: .7rem 0 1.4rem; color: var(--suave); }
+  li { display: flex; align-items: center; gap: .8rem; padding: .7rem 0; }
+  li a { overflow-wrap: anywhere; line-height: 1.35; }
+  svg { flex: none; color: var(--acento); }
+  .boton svg { color: inherit; }
+  .retrato { position: relative; z-index: 1; padding: 0 var(--margen) 0 0; margin-bottom: -2rem; }
+  .retrato img { width: 100%; height: auto; border: 1px solid var(--linea); filter: grayscale(1) contrast(1.08) brightness(.85); }
+  .flor { position: absolute; width: 230px; right: -80px; bottom: -70px; pointer-events: none; }
+  .cierre { display: flex; align-items: center; justify-content: center; gap: .9rem; padding: .9rem; background: var(--profundo); color: var(--claro); }
+  @media (max-width: 1100px) {
+    .cuerpo { grid-template-columns: 1fr 1fr; }
+    ul { border: 0; }
+    .retrato { width: 260px; padding: 0; margin-left: var(--margen); }
+  }
+  @media (max-width: 620px) { .cuerpo { grid-template-columns: minmax(0, 1fr); } .mensaje { border: 0; } }
+</style>

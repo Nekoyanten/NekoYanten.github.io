@@ -1,0 +1,7 @@
+---
+// Flor dibujada con puntos en un <canvas>. La lógica está en src/scripts/flor.js
+const { puntos = 3000, id } = Astro.props;
+---
+<canvas data-flor data-puntos={puntos} id={id} width="600" height="600" aria-hidden="true"></canvas>
+
+<style>canvas { width: 100%; aspect-ratio: 1; height: auto; }</style>

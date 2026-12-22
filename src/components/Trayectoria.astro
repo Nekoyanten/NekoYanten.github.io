@@ -1,0 +1,55 @@
+---
+import Titulo from './Titulo.astro';
+const { t } = Astro.props;
+const columnas = [
+  { titulo: t.educacionTitulo, lista: t.educacion },
+  { titulo: t.certificacionesTitulo, lista: t.certificaciones },
+];
+---
+<section id="trayectoria">
+  <Titulo>{t.titulo}</Titulo>
+  <div class="cuerpo">
+    <div>
+      <h3>{t.experienciaTitulo}</h3>
+      {t.experiencia.map((e) => (
+        <article class="puesto">
+          <p class="fecha">{e.fecha}</p>
+          <div>
+            <h4>{e.cargo}</h4>
+            <p class="lugar">{e.lugar}</p>
+            <ul>{e.puntos.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="estudios">
+      {columnas.map((c) => (
+        <div>
+          <h3>{c.titulo}</h3>
+          {c.lista.map((e) => (
+            <article>
+              <h4>{e.nombre}</h4>
+              <p class="lugar">{e.lugar}</p>
+              <p class="fecha">{e.fecha}</p>
+            </article>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cuerpo { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); padding: .6rem var(--margen) 3rem; }
+  h3 { padding-bottom: .7rem; font: 400 1.6rem/1.2 var(--serif); color: var(--claro); }
+  h4 { margin: 0; font-size: 1.1rem; font-weight: 500; line-height: 1.35; color: var(--claro); }
+  article { padding: 1.1rem 0; border-top: 1px solid var(--linea); }
+  .puesto { display: grid; grid-template-columns: 9.5rem 1fr; gap: .3rem 1.5rem; }
+  .fecha { color: var(--acento); }
+  .lugar { color: var(--suave); }
+  li { position: relative; margin-top: .5rem; padding-left: 1.1rem; }
+  li::before { content: ''; position: absolute; left: 0; top: .65em; width: 5px; height: 5px; background: var(--acento); }
+  .estudios { display: grid; align-content: start; gap: 2rem; }
+  @media (max-width: 900px) { .cuerpo { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .puesto { grid-template-columns: 1fr; } }
+</style>

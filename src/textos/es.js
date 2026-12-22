@@ -1,0 +1,106 @@
+export default {
+  meta: {
+    titulo: 'Nicolas Yantén | Analista de Datos & IA',
+    descripcion: 'Portafolio de Nicolas Yantén, analista de datos e IA en Pasto, Colombia: investigación, proyectos de software, experiencia y CV.',
+  },
+  nav: {
+    saltar: 'Saltar al contenido',
+    menu: 'Menú',
+    idioma: 'Idioma',
+    enlaces: [
+      { id: 'proyectos', texto: 'Proyectos' },
+      { id: 'sobre-mi', texto: 'Sobre mí' },
+      { id: 'trayectoria', texto: 'Trayectoria' },
+      { id: 'contacto', texto: 'Contacto' },
+    ],
+  },
+  portada: {
+    cargo: 'Analista de Datos & IA',
+    frase: 'Convierto datos en decisiones que un negocio puede usar',
+    intro: 'Ingeniero de Sistemas en formación, con experiencia en negocios internacionales y enseñanza de Python.',
+    cv: 'Descargar CV',
+    proyectos: 'Ver proyectos',
+    lugar: 'Pasto, Nariño, Colombia',
+    altFoto: 'Nicolas Yantén sonriendo, con gafas, camisa blanca y saco gris',
+  },
+  proyectos: {
+    titulo: 'Proyectos',
+    todos: 'Ver todo en GitHub',
+    codigo: 'Ver código',
+    lista: {
+      investigacion: {
+        nombre: 'Biometría conductual e IA contra el fraude',
+        tipo: 'Investigación',
+        texto: 'Cómo detectar ingeniería social en fintech a partir del comportamiento de la persona, con biometría conductual y arquitecturas predictivas VL-JEPA.',
+        nota: 'Ponencia en el V Encuentro de Semilleros de Investigación, CESMAG-ESIC, mayo de 2026',
+        alt: '',
+      },
+      market: { nombre: 'Market App', tipo: 'Gestión de usuarios', texto: 'Registro, inicio de sesión y administración de usuarios.', nota: '', alt: 'Tabla de usuarios de Market App con su estado y acciones' },
+      gym: { nombre: 'GymYanten', tipo: 'Gestión de gimnasio', texto: 'Ejercicios, rutinas y progreso de cada cliente, con roles.', nota: '', alt: 'Pantalla de rutinas de GymYanten, con nivel y duración de cada una' },
+      tienda: { nombre: 'TiendaVirtual', tipo: 'Comercio electrónico', texto: 'Catálogo, carrito, inventario y permisos por rol.', nota: '', alt: 'Catálogo de la tienda con productos, precios y existencias' },
+      iot: { nombre: 'Internet of Things', tipo: 'Sensores y datos', texto: 'Lecturas de temperatura y humedad con Arduino, guardadas con Python.', nota: '', alt: 'Gráfica de temperatura: el LM35 sube de 24 a 31 °C mientras el DHT11 se mantiene cerca de 26 °C' },
+    },
+  },
+  sobre: {
+    titulo: 'Sobre mí',
+    destacado: 'Entiendo los datos, el código que los mueve y el negocio que los necesita.',
+    parrafos: [
+      'Estudio Ingeniería de Sistemas en la Universidad CESMAG, con enfoque en inteligencia artificial y analítica de datos. Antes me formé como Tecnólogo en Negocios Internacionales en el SENA y negocié con clientes de otros países.',
+      'Hoy soy monitor del Diplomado en Analítica de Datos, donde he enseñado Python y R a más de 20 participantes. El cruce entre inteligencia artificial y seguridad es donde más quiero seguir creciendo.',
+    ],
+    areasTitulo: 'Qué hago',
+    areas: ['Análisis y visualización de datos', 'Machine learning aplicado', 'Automatización de reportes con Python', 'Marketing digital y redes'],
+  },
+  proceso: {
+    titulo: 'Mi proceso',
+    ayuda: 'Cada paso es un pétalo. Elige uno para verlo en la flor.',
+    pasos: [
+      { nombre: 'Preguntar', texto: 'Qué decisión hay que tomar y qué dato la responde.' },
+      { nombre: 'Limpiar', texto: 'Corregir errores, vacíos y duplicados.' },
+      { nombre: 'Explorar', texto: 'Buscar patrones y casos que no encajan.' },
+      { nombre: 'Modelar', texto: 'Probar hipótesis y entrenar modelos.' },
+      { nombre: 'Comunicar', texto: 'Explicar el resultado para que se use.' },
+    ],
+    cita: 'De datos dispersos a algo con forma.',
+  },
+  herramientas: { titulo: 'Herramientas', excel: 'Excel avanzado' },
+  trayectoria: {
+    titulo: 'Trayectoria',
+    experienciaTitulo: 'Experiencia',
+    experiencia: [
+      { cargo: 'Monitor de Diplomados, Analítica de Datos', lugar: 'Universidad CESMAG / Independiente', fecha: '2025 – presente', puntos: ['Enseñé Python (pandas, matplotlib) y R para análisis de datos a más de 20 participantes.', 'Facilité sesiones prácticas en Jupyter Notebook para perfiles técnicos y no técnicos.'] },
+      { cargo: 'Auxiliar virtual y gestión de redes sociales', lugar: 'Freelance / Independiente', fecha: '2023 – presente', puntos: ['Gestiono redes y contenido digital para emprendimientos.', 'Doy soporte remoto y automatizo reportes en Python y Excel.'] },
+      { cargo: 'Especialista en Logística de Exportación', lugar: 'Arowwai Industries', fecha: 'feb. 2022 – feb. 2023', puntos: ['Negocié contratos y di seguimiento a pedidos de clientes internacionales.', 'Habilité exportaciones hacia China, con su documentación aduanera y fitosanitaria.'] },
+    ],
+    educacionTitulo: 'Educación',
+    educacion: [
+      { nombre: 'Ingeniería de Sistemas', lugar: 'Universidad CESMAG, Pasto', fecha: '2024 – 2027, 7° semestre' },
+      { nombre: 'Tecnólogo en Negocios Internacionales', lugar: 'SENA, Pasto', fecha: '2020 – 2022' },
+    ],
+    certificacionesTitulo: 'Certificaciones',
+    certificaciones: [
+      { nombre: 'Using Python to Access Web Data', lugar: 'University of Michigan, Coursera', fecha: 'ene. 2025' },
+      { nombre: 'Computational Thinking for Problem Solving', lugar: 'University of Pennsylvania, Coursera', fecha: 'dic. 2024' },
+      { nombre: 'Primeros pasos en el diseño de UX', lugar: 'Google, Coursera', fecha: 'nov. 2024' },
+    ],
+  },
+  logros: {
+    titulo: 'Logros',
+    lista: [
+      { nombre: 'Beca por rendimiento académico, dos veces', lugar: 'Universidad CESMAG', fecha: 'ago. 2025 y abr. 2026' },
+      { nombre: 'Comité de Logística, 4° Congreso SAFARIS TECH INTERNATIONAL', lugar: 'Universidad CESMAG', fecha: 'abr. 2026' },
+      { nombre: '2da Maratón de Programación Dorothy Hood', lugar: 'Talento Surandino', fecha: 'nov. 2025' },
+      { nombre: '6° Maratón de Programación', lugar: 'Facultad de Ingeniería, CESMAG', fecha: 'may. 2025' },
+    ],
+  },
+  contacto: {
+    titulo: 'Creemos algo',
+    firma: 'increíble',
+    estado: 'Busco empleo en datos e inteligencia artificial',
+    texto: 'Si tu equipo necesita a alguien que analice y sepa explicarlo, escríbeme.',
+    boton: 'Enviar un correo',
+    asunto: 'Contacto desde el portafolio',
+    altFoto: 'Retrato de Nicolas Yantén',
+    cierre: 'Gracias por tu visita',
+  },
+};

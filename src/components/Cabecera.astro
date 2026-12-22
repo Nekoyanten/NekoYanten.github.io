@@ -1,0 +1,60 @@
+---
+import { idiomas } from '../textos/index.js';
+const { t, actual } = Astro.props;
+const inicio = idiomas.find((i) => i.codigo === actual).ruta;
+---
+<header>
+  <a class="nombre" href={inicio}>Neko</a>
+  <nav class="ancho" aria-label={t.menu}>
+    {t.enlaces.map((e) => <a href={`#${e.id}`}>{e.texto}</a>)}
+  </nav>
+  <nav class="idiomas" aria-label={t.idioma}>
+    {idiomas.map((i) => (
+      <a href={i.ruta} lang={i.codigo} hreflang={i.codigo} aria-label={i.nombre} aria-current={i.codigo === actual ? 'page' : undefined}>{i.codigo.toUpperCase()}</a>
+    ))}
+  </nav>
+  <details>
+    <summary>{t.menu}</summary>
+    <nav aria-label={t.menu}>
+      {t.enlaces.map((e) => <a href={`#${e.id}`}>{e.texto}</a>)}
+    </nav>
+  </details>
+</header>
+
+<script>
+  // Al cambiar de idioma se conserva la sección que se está leyendo.
+  const secciones = [...document.querySelectorAll('main section[id]')];
+  document.querySelectorAll('.idiomas a').forEach((enlace) => {
+    enlace.addEventListener('click', () => {
+      const visible = secciones.findLast((s) => s.getBoundingClientRect().top < innerHeight / 2);
+      enlace.hash = visible && scrollY > 200 ? visible.id : '';
+    });
+  });
+
+  const menu = document.querySelector('header details');
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+</script>
+
+<style>
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.4rem);
+    padding: .7rem max(var(--margen), (100vw - 1280px) / 2);
+    background: rgb(4 8 7 / .9); backdrop-filter: blur(10px);
+  }
+  .nombre { margin-right: auto; font: 500 1.5rem/1 var(--serif); color: var(--claro); }
+  .ancho { display: flex; gap: clamp(1rem, 3vw, 2.4rem); }
+  .idiomas { display: flex; }
+  .idiomas a { padding: .55rem .6rem; color: var(--suave); line-height: 1; }
+  .idiomas a + a { border-left: 1px solid var(--linea); }
+  .idiomas a[aria-current] { color: var(--acento); font-weight: 600; }
+  details { display: none; }
+  summary { cursor: pointer; padding: .5rem 0; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details nav { position: absolute; inset: 100% 0 auto; display: grid; padding: .5rem var(--margen) 1.2rem; background: var(--fondo); border-bottom: 1px solid var(--linea); }
+  details nav a { padding: .8rem 0; font-size: 1.2rem; }
+  @media (max-width: 720px) { .ancho { display: none; } details { display: block; } }
+</style>

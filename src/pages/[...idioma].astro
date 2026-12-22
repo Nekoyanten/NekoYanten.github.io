@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Portada from '../components/Portada.astro';
+import Proyectos from '../components/Proyectos.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Proceso from '../components/Proceso.astro';
+import Herramientas from '../components/Herramientas.astro';
+import Trayectoria from '../components/Trayectoria.astro';
+import Logros from '../components/Logros.astro';
+import Contacto from '../components/Contacto.astro';
+import { idiomas } from '../textos/index.js';
+
+// Crea una página por idioma: "/" y "/en/".
+export function getStaticPaths() {
+  return idiomas.map((idioma) => ({
+    params: { idioma: idioma.ruta.replaceAll('/', '') || undefined },
+    props: { idioma },
+  }));
+}
+
+const { idioma } = Astro.props;
+const t = idioma.textos;
+---
+<Base idioma={idioma}>
+  <Portada t={t.portada} />
+  <div class="marco">
+    <Proyectos t={t.proyectos} idioma={idioma.codigo} />
+    <SobreMi t={t.sobre} />
+    <div class="doble">
+      <Proceso t={t.proceso} />
+      <Herramientas t={t.herramientas} />
+    </div>
+    <Trayectoria t={t.trayectoria} />
+    <Logros t={t.logros} />
+    <Contacto t={t.contacto} />
+  </div>
+</Base>
+
+<style>
+  .doble { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+  @media (max-width: 1000px) { .doble { grid-template-columns: minmax(0, 1fr); } }
+</style>
