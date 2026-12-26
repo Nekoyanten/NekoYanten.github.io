@@ -1,0 +1,18 @@
+{
+  "nombre": "Monitor de Diplomados, Analítica de Datos",
+  "nombre_en": "Teaching Assistant, Data Analytics diploma",
+  "lugar": "Universidad CESMAG / Independiente",
+  "lugar_en": "Universidad CESMAG / Independent",
+  "periodo": "2025 – presente",
+  "periodo_en": "2025 – present",
+  "puntos": [
+    "Enseñé Python (pandas, matplotlib) y R para análisis de datos a más de 20 participantes.",
+    "Facilité sesiones prácticas en Jupyter Notebook para perfiles técnicos y no técnicos."
+  ],
+  "puntos_en": [
+    "Taught Python (pandas, matplotlib) and R for data analysis to more than 20 participants.",
+    "Led hands-on Jupyter Notebook sessions for technical and non-technical profiles."
+  ],
+  "visible": true,
+  "orden": 1
+}

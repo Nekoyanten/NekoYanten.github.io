@@ -1,0 +1,18 @@
+{
+  "nombre": "Auxiliar virtual y gestión de redes sociales",
+  "nombre_en": "Virtual Assistant and Social Media Manager",
+  "lugar": "Freelance / Independiente",
+  "lugar_en": "Freelance / Independent",
+  "periodo": "2023 – presente",
+  "periodo_en": "2023 – present",
+  "puntos": [
+    "Gestiono redes y contenido digital para emprendimientos.",
+    "Doy soporte remoto y automatizo reportes en Python y Excel."
+  ],
+  "puntos_en": [
+    "Manage social media and digital content for small businesses.",
+    "Provide remote support and automate reports in Python and Excel."
+  ],
+  "visible": true,
+  "orden": 2
+}

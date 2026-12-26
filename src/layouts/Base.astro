@@ -17,7 +17,7 @@ const url = (ruta) => new URL(ruta, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{meta.titulo}</title>
     <meta name="description" content={meta.descripcion} />
-    <meta name="theme-color" content="#040807" />
+    <meta name="theme-color" content="#11433f" />
     <link rel="canonical" href={url(idioma.ruta)} />
     {idiomas.map((i) => <link rel="alternate" hreflang={i.codigo} href={url(i.ruta)} />)}
     <link rel="alternate" hreflang="x-default" href={url('/')} />
@@ -31,6 +31,7 @@ const url = (ruta) => new URL(ruta, Astro.site).href;
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
+    <div class="luces" aria-hidden="true"><i></i><i></i><i></i><b data-cursor></b></div>
     <a class="saltar" href="#contenido">{nav.saltar}</a>
     <Cabecera t={nav} actual={idioma.codigo} />
     <main id="contenido"><slot /></main>

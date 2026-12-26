@@ -2,7 +2,7 @@
 // `orden` va de 0 (datos dispersos) a 1 (flor formada).
 
 const PETALOS = 5;
-const COLORES = ['#0f4a45', '#14655d', '#198377', '#1fa595', '#25d0ba', '#62dccb', '#cbede6'];
+const COLORES = ['#1d8a7d', '#22a393', '#2abda9', '#3fe3cb', '#72efdc', '#a8f7ea', '#f0fffb'];
 const azar = (min, max) => min + Math.random() * (max - min);
 
 // Punto de un pétalo. `largo` va de la base (0) a la punta (1); `lado`, de -1 a 1.

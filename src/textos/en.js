@@ -1,106 +1,99 @@
+// Textos fijos de la página. Lo que cambia seguido se edita en /admin/.
 export default {
   meta: {
     titulo: 'Nicolas Yantén | Data & AI Analyst',
-    descripcion: 'Portfolio of Nicolas Yantén, data and AI analyst in Pasto, Colombia: research, software projects, experience and CV.',
+    descripcion: 'Portfolio of Nicolas Yantén, data and AI analyst in Pasto, Colombia: research, software projects, experience and CV.'
   },
   nav: {
     saltar: 'Skip to content',
     menu: 'Menu',
     idioma: 'Language',
     enlaces: [
-      { id: 'proyectos', texto: 'Projects' },
-      { id: 'sobre-mi', texto: 'About' },
-      { id: 'trayectoria', texto: 'Experience' },
-      { id: 'contacto', texto: 'Contact' },
-    ],
+      {
+        id: 'proyectos',
+        texto: 'Projects'
+      },
+      {
+        id: 'sobre-mi',
+        texto: 'About'
+      },
+      {
+        id: 'trayectoria',
+        texto: 'Experience'
+      },
+      {
+        id: 'certificados',
+        texto: 'Certificates'
+      },
+      {
+        id: 'contacto',
+        texto: 'Contact'
+      }
+    ]
   },
   portada: {
-    cargo: 'Data & AI Analyst',
-    frase: 'I turn data into decisions a business can use',
-    intro: 'Systems Engineering student with a background in international business and teaching Python.',
-    cv: 'Download CV (Spanish)',
+    cv: 'Download CV',
     proyectos: 'View projects',
-    lugar: 'Pasto, Nariño, Colombia',
     altFoto: 'Nicolas Yantén smiling, wearing glasses, a white shirt and a grey cardigan',
+    cvOtroIdioma: '(Spanish)'
   },
   proyectos: {
     titulo: 'Projects',
     todos: 'See all on GitHub',
-    codigo: 'View code',
-    lista: {
-      investigacion: {
-        nombre: 'Behavioral biometrics and AI against fraud',
-        tipo: 'Research',
-        texto: 'How to detect social engineering in fintech from the way a person behaves, using behavioral biometrics and VL-JEPA predictive architectures.',
-        nota: 'Presented at the 5th Research Seedbeds Meeting, CESMAG-ESIC, May 2026',
-        alt: '',
-      },
-      market: { nombre: 'Market App', tipo: 'User management', texto: 'Sign-up, login and user administration.', nota: '', alt: 'Market App user table with status and actions' },
-      gym: { nombre: 'GymYanten', tipo: 'Gym management', texto: 'Exercises, routines and progress for each client, with roles.', nota: '', alt: 'GymYanten routines screen showing level and duration' },
-      tienda: { nombre: 'TiendaVirtual', tipo: 'E-commerce', texto: 'Catalog, cart, inventory and role-based permissions.', nota: '', alt: 'Store catalog with products, prices and stock' },
-      iot: { nombre: 'Internet of Things', tipo: 'Sensors and data', texto: 'Temperature and humidity readings from Arduino, stored with Python.', nota: '', alt: 'Temperature chart: the LM35 rises from 24 to 31 °C while the DHT11 stays near 26 °C' },
-    },
+    codigo: 'View code'
   },
   sobre: {
     titulo: 'About me',
-    destacado: 'I understand the data, the code that moves it and the business that needs it.',
-    parrafos: [
-      'I study Systems Engineering at Universidad CESMAG, focusing on artificial intelligence and data analytics. Before that, I earned a technologist degree in International Business at SENA and negotiated with clients abroad.',
-      'Today I am a teaching assistant for the Data Analytics diploma course, where I have taught Python and R to more than 20 participants. The meeting point of AI and security is where I most want to keep growing.',
-    ],
-    areasTitulo: 'What I do',
-    areas: ['Data analysis and visualization', 'Applied machine learning', 'Report automation with Python', 'Digital marketing and social media'],
+    areasTitulo: 'What I do'
   },
   proceso: {
     titulo: 'My process',
     ayuda: 'Each step is a petal. Choose one to see it in the flower.',
     pasos: [
-      { nombre: 'Ask', texto: 'Which decision is needed and which data answers it.' },
-      { nombre: 'Clean', texto: 'Fix errors, gaps and duplicates.' },
-      { nombre: 'Explore', texto: 'Look for patterns and for cases that do not fit.' },
-      { nombre: 'Model', texto: 'Test hypotheses and train models.' },
-      { nombre: 'Communicate', texto: 'Explain the result so that it gets used.' },
+      {
+        nombre: 'Ask',
+        texto: 'Which decision is needed and which data answers it.'
+      },
+      {
+        nombre: 'Clean',
+        texto: 'Fix errors, gaps and duplicates.'
+      },
+      {
+        nombre: 'Explore',
+        texto: 'Look for patterns and for cases that do not fit.'
+      },
+      {
+        nombre: 'Model',
+        texto: 'Test hypotheses and train models.'
+      },
+      {
+        nombre: 'Communicate',
+        texto: 'Explain the result so that it gets used.'
+      }
     ],
-    cita: 'From scattered data to something with shape.',
+    cita: 'From scattered data to something with shape.'
   },
-  herramientas: { titulo: 'Tools I use', excel: 'Advanced Excel' },
+  herramientas: {
+    titulo: 'Tools I use'
+  },
   trayectoria: {
     titulo: 'Background',
     experienciaTitulo: 'Experience',
-    experiencia: [
-      { cargo: 'Teaching Assistant, Data Analytics diploma', lugar: 'Universidad CESMAG / Independent', fecha: '2025 – present', puntos: ['Taught Python (pandas, matplotlib) and R for data analysis to more than 20 participants.', 'Led hands-on Jupyter Notebook sessions for technical and non-technical profiles.'] },
-      { cargo: 'Virtual Assistant and Social Media Manager', lugar: 'Freelance / Independent', fecha: '2023 – present', puntos: ['Manage social media and digital content for small businesses.', 'Provide remote support and automate reports in Python and Excel.'] },
-      { cargo: 'Export Logistics Specialist', lugar: 'Arowwai Industries', fecha: 'Feb 2022 – Feb 2023', puntos: ['Negotiated contracts and followed up on orders for international clients.', 'Enabled exports to China, including customs and phytosanitary documents.'] },
-    ],
-    educacionTitulo: 'Education',
-    educacion: [
-      { nombre: 'Systems Engineering', lugar: 'Universidad CESMAG, Pasto', fecha: '2024 – 2027, 7th semester' },
-      { nombre: 'Technologist in International Business', lugar: 'SENA, Pasto', fecha: '2020 – 2022' },
-    ],
-    certificacionesTitulo: 'Certifications',
-    certificaciones: [
-      { nombre: 'Using Python to Access Web Data', lugar: 'University of Michigan, Coursera', fecha: 'Jan 2025' },
-      { nombre: 'Computational Thinking for Problem Solving', lugar: 'University of Pennsylvania, Coursera', fecha: 'Dec 2024' },
-      { nombre: 'Primeros pasos en el diseño de UX', lugar: 'Google, Coursera', fecha: 'Nov 2024' },
-    ],
+    educacionTitulo: 'Education'
   },
   logros: {
-    titulo: 'Achievements',
-    lista: [
-      { nombre: 'Academic performance scholarship, twice', lugar: 'Universidad CESMAG', fecha: 'Aug 2025 and Apr 2026' },
-      { nombre: 'Logistics Committee, 4th SAFARIS TECH INTERNATIONAL Congress', lugar: 'Universidad CESMAG', fecha: 'Apr 2026' },
-      { nombre: '2nd Dorothy Hood Programming Marathon', lugar: 'Talento Surandino', fecha: 'Nov 2025' },
-      { nombre: '6th Programming Marathon', lugar: 'Faculty of Engineering, CESMAG', fecha: 'May 2025' },
-    ],
+    titulo: 'Achievements'
   },
   contacto: {
     titulo: 'Let’s create something',
     firma: 'amazing',
-    estado: 'I am looking for a job in data and AI',
-    texto: 'If your team needs someone who can analyze data and explain it, write to me.',
     boton: 'Send an email',
     asunto: 'Contact from your portfolio',
     altFoto: 'Portrait of Nicolas Yantén',
-    cierre: 'Thank you for visiting',
+    cierre: 'Thank you for visiting'
   },
+  certificados: {
+    titulo: 'Certificates',
+    ver: 'View certificate'
+  }
 };

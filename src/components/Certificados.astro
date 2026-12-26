@@ -1,0 +1,32 @@
+---
+import Titulo from './Titulo.astro';
+import { certificados, campo, mesYAno } from '../datos/contenido.js';
+const { t, idioma } = Astro.props;
+---
+<section id="certificados">
+  <Titulo>{t.titulo}</Titulo>
+  <ul>
+    {certificados.map((c) => {
+      const enlace = c.enlace || c.archivo;
+      return (
+        <li>
+          <p class="fecha">{mesYAno(c.fecha, idioma)}</p>
+          <h3>{campo(c, 'nombre', idioma)}</h3>
+          <p class="lugar">{c.institucion}</p>
+          {enlace && <a href={enlace} target="_blank" rel="noopener">{t.ver}<span class="oculto">: {campo(c, 'nombre', idioma)}</span></a>}
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; padding: .4rem var(--margen) 2.5rem; }
+  li { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; padding: 1.3rem; background: var(--panel); }
+  h3 { font-size: 1.15rem; color: var(--claro); }
+  .fecha { color: var(--acento); }
+  .lugar { color: var(--suave); }
+  a { margin-top: auto; padding-top: .8rem; text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: .35em; }
+  @media (max-width: 1000px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { ul { grid-template-columns: minmax(0, 1fr); } }
+</style>

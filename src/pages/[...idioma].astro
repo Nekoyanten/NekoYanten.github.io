@@ -6,6 +6,7 @@ import SobreMi from '../components/SobreMi.astro';
 import Proceso from '../components/Proceso.astro';
 import Herramientas from '../components/Herramientas.astro';
 import Trayectoria from '../components/Trayectoria.astro';
+import Certificados from '../components/Certificados.astro';
 import Logros from '../components/Logros.astro';
 import Contacto from '../components/Contacto.astro';
 import { idiomas } from '../textos/index.js';
@@ -22,17 +23,18 @@ const { idioma } = Astro.props;
 const t = idioma.textos;
 ---
 <Base idioma={idioma}>
-  <Portada t={t.portada} />
+  <Portada t={t.portada} idioma={idioma.codigo} />
   <div class="marco">
     <Proyectos t={t.proyectos} idioma={idioma.codigo} />
-    <SobreMi t={t.sobre} />
+    <SobreMi t={t.sobre} idioma={idioma.codigo} />
     <div class="doble">
       <Proceso t={t.proceso} />
-      <Herramientas t={t.herramientas} />
+      <Herramientas t={t.herramientas} idioma={idioma.codigo} />
     </div>
-    <Trayectoria t={t.trayectoria} />
-    <Logros t={t.logros} />
-    <Contacto t={t.contacto} />
+    <Trayectoria t={t.trayectoria} idioma={idioma.codigo} />
+    <Certificados t={t.certificados} idioma={idioma.codigo} />
+    <Logros t={t.logros} idioma={idioma.codigo} />
+    <Contacto t={t.contacto} idioma={idioma.codigo} />
   </div>
 </Base>
 

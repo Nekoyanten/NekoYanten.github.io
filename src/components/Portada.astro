@@ -2,42 +2,44 @@
 import Estrella from './Estrella.astro';
 import Flor from './Flor.astro';
 import titulo from '../datos/titulo.json';
-import { cv, fotos } from '../datos/sitio.js';
-const { t } = Astro.props;
+import { general, campo } from '../datos/contenido.js';
+const { t, idioma } = Astro.props;
+const c = (nombre) => campo(general, nombre, idioma);
+const cvEnOtroIdioma = idioma !== 'es' && !general[`cv_${idioma}`];
 ---
 <section class="portada" id="inicio">
   <div class="flor derecha"><Flor puntos={1500} /></div>
 
   <div class="escena">
     <h1>
-      <span class="oculto">Nicolas Yantén, {t.cargo}</span>
+      <span class="oculto">Nicolas Yantén, {c('cargo')}</span>
       <svg class="letras" preserveAspectRatio="none" viewBox={titulo.viewBox} aria-hidden="true" data-titulo>
         {titulo.letras.map((d) => <path d={d} data-entrada />)}
       </svg>
     </h1>
     <div class="foto" data-foto>
-      <img src={fotos.portada.src} width={fotos.portada.ancho} height={fotos.portada.alto} alt={t.altFoto} fetchpriority="high" data-entrada />
+      <img src={general.foto_portada} alt={t.altFoto} fetchpriority="high" data-entrada />
     </div>
 
     <div class="izquierda" data-entrada>
-      <p class="cargo">{t.cargo}</p>
-      <p class="frase">{t.frase}</p>
+      <p class="cargo">{c('cargo')}</p>
+      <p class="frase">{c('frase')}</p>
       <div class="botones">
-        <a class="boton principal" href={cv} download>{t.cv} <Estrella /></a>
+        <a class="boton principal" href={c('cv')} download>{t.cv} {cvEnOtroIdioma && t.cvOtroIdioma} <Estrella /></a>
         <a class="boton" href="#proyectos">{t.proyectos}</a>
       </div>
     </div>
     <div class="lado" data-entrada>
-      <p>{t.intro}</p>
+      <p>{c('intro')}</p>
       <p class="firma" aria-hidden="true">Nicolas Yantén</p>
-      <p class="lugar">{t.lugar}</p>
+      <p class="lugar">{c('lugar')}</p>
     </div>
   </div>
 </section>
 
 <style>
-  .portada { position: relative; }
-  .portada::before { content: ''; position: absolute; inset: 0; background: radial-gradient(42% 62% at 50% 42%, #0d3f3a, transparent); }
+  .portada { overflow: clip; position: relative; }
+  .portada::before { content: ''; position: absolute; inset: 0; background: radial-gradient(38% 58% at 50% 46%, rgb(120 245 222 / .42), transparent); }
   /* --alto: altura del título. Se adapta a la ventana para que los botones queden a la vista. */
   .escena {
     --alto: clamp(230px, 50svh, min(45vw, 580px));
@@ -48,20 +50,21 @@ const { t } = Astro.props;
   .letras { width: 100%; height: var(--alto); overflow: visible; fill: var(--claro); }
   .foto { grid-area: 1 / 2 / 3 / 3; align-self: end; margin: calc(var(--alto) * .37) -12% 0; }
   .foto img {
-    width: min(100%, max(380px, (100svh - 66px - var(--alto) * .37) * .97)); height: auto; margin-inline: auto; filter: saturate(.75) contrast(1.05) brightness(.93);
+    width: min(100%, max(380px, (100svh - 66px - var(--alto) * .37) * .97)); height: auto; margin-inline: auto; filter: saturate(.9) contrast(1.02);
     mask: linear-gradient(#000 72%, transparent 99%), linear-gradient(90deg, transparent, #000 14%); mask-composite: intersect;
   }
   .izquierda { grid-area: 2 / 1; padding: 1.6rem 0 2.5rem; position: relative; }
   .lado { grid-area: 2 / 3; padding: 1.6rem 0 2.5rem 1.5rem; position: relative; }
-  .cargo { color: var(--acento); font-weight: 500; }
+  .cargo { color: var(--claro); font-weight: 600; }
   .frase { margin: .3rem 0 1.5rem; font-size: clamp(1.35rem, 2.1vw, 1.75rem); font-weight: 300; line-height: 1.25; color: var(--claro); text-wrap: balance; }
   .botones { display: flex; flex-wrap: wrap; gap: .8rem; }
   .firma { margin: .8rem 0 .3rem; font: 400 3.4rem/1 var(--cursiva); color: var(--acento); white-space: nowrap; }
   .lugar { color: var(--suave); }
   .flor { position: absolute; z-index: 1; width: 380px; pointer-events: none; }
-  .derecha { right: -190px; bottom: -150px; }
+  .derecha { right: -220px; bottom: -170px; }
 
   @media (max-width: 860px) {
+    .portada::before { background: radial-gradient(60% 30% at 50% 26%, rgb(120 245 222 / .4), transparent); }
     .escena { --alto: 46vw; grid-template-columns: minmax(0, 1fr); }
     h1 { grid-area: 1 / 1; }
     .foto { grid-area: 1 / 1; width: min(84%, 420px); justify-self: center; margin: 15vw 0 0; }
@@ -69,6 +72,6 @@ const { t } = Astro.props;
     .izquierda { grid-area: 2 / 1; padding-bottom: 1rem; }
     .lado { grid-area: 3 / 1; padding: 0 0 3rem; }
     .flor { width: 260px; }
-    .derecha { right: -130px; bottom: -60px; }
+    .derecha { right: -150px; bottom: -110px; }
   }
 </style>

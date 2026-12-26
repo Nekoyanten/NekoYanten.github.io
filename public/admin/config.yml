@@ -1,0 +1,459 @@
+# Qué se puede editar en /admin/ y dónde se guarda.
+backend:
+  name: github
+  repo: Nekoyanten/NekoYanten.github.io
+  branch: main
+  auth_methods:
+  - token
+  commit_messages:
+    create: Agrega {{slug}} en {{collection}}
+    update: Actualiza {{slug}} en {{collection}}
+    delete: Elimina {{slug}} de {{collection}}
+    uploadMedia: Sube {{path}}
+    deleteMedia: Elimina {{path}}
+app_title: Panel de Nicolas Yantén
+site_url: https://nekoyanten.github.io
+logo:
+  src: /favicon.svg
+media_folder: public/img/subidas
+public_folder: /img/subidas
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 86
+          width: 1800
+          height: 1800
+slug:
+  encoding: ascii
+  clean_accents: true
+editor:
+  preview: false
+collections:
+- name: proyectos
+  label: Proyectos
+  label_singular: Proyecto
+  folder: src/contenido/proyectos
+  format: json
+  extension: json
+  identifier_field: nombre
+  slug: '{{slug}}'
+  summary: '{{nombre}}'
+  reorder:
+    key: orden
+  icon: work
+  fields:
+  - name: nombre
+    label: Nombre
+    widget: string
+  - name: nombre_en
+    label: Nombre en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: tipo
+    label: Tipo de proyecto
+    widget: string
+    required: false
+    hint: 'Por ejemplo: Análisis de datos'
+  - name: tipo_en
+    label: Tipo de proyecto en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: texto
+    label: Descripción
+    widget: text
+    hint: Una frase, hasta 70 caracteres.
+  - name: texto_en
+    label: Descripción en inglés
+    widget: text
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: captura
+    label: Captura
+    widget: image
+    required: false
+    hint: Horizontal, 1600×1000 px, sin datos personales.
+    media_folder: /public/img/subidas
+    public_folder: /img/subidas
+  - name: alt
+    label: Qué se ve en la captura
+    widget: string
+    required: false
+  - name: alt_en
+    label: Qué se ve en la captura en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: etiquetas
+    label: Tecnologías
+    widget: list
+    required: false
+    hint: Hasta tres, separadas por comas.
+  - name: enlace
+    label: Enlace al código o al proyecto
+    widget: string
+    required: false
+    type: url
+  - name: nota
+    label: Nota
+    widget: string
+    required: false
+    hint: 'Opcional: evento o premio.'
+  - name: nota_en
+    label: Nota en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: captura_en
+    label: Captura en inglés
+    widget: image
+    required: false
+    media_folder: /public/img/subidas
+    public_folder: /img/subidas
+  - &id001
+    name: visible
+    label: Mostrar en el portafolio
+    widget: boolean
+    required: false
+    default: true
+- name: certificados
+  label: Certificados
+  label_singular: Certificado
+  folder: src/contenido/certificados
+  format: json
+  extension: json
+  identifier_field: nombre
+  slug: '{{slug}}'
+  summary: '{{nombre}}'
+  icon: workspace_premium
+  sortable_fields:
+  - fecha
+  - nombre
+  fields:
+  - name: nombre
+    label: Nombre
+    widget: string
+  - name: nombre_en
+    label: Nombre en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: institucion
+    label: Institución
+    widget: string
+  - name: fecha
+    label: Fecha
+    widget: datetime
+    hint: Se muestran el mes y el año.
+    type: date
+    format: YYYY-MM-DD
+  - name: enlace
+    label: Enlace para verificarlo
+    widget: string
+    required: false
+    hint: El de Coursera, por ejemplo. Es la mejor opción.
+    type: url
+  - name: archivo
+    label: PDF o imagen
+    widget: file
+    required: false
+    hint: Será público. Tapa antes tu número de cédula.
+    media_folder: /public/assets/certificados
+    public_folder: /assets/certificados
+  - *id001
+- name: experiencia
+  label: Experiencia
+  label_singular: Experiencia
+  folder: src/contenido/experiencia
+  format: json
+  extension: json
+  identifier_field: nombre
+  slug: '{{slug}}'
+  summary: '{{nombre}}'
+  reorder:
+    key: orden
+  icon: badge
+  fields:
+  - name: nombre
+    label: Cargo
+    widget: string
+  - name: nombre_en
+    label: Cargo en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: lugar
+    label: Empresa o institución
+    widget: string
+  - name: lugar_en
+    label: Empresa o institución en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: periodo
+    label: Período
+    widget: string
+    hint: 'Por ejemplo: 2025 – presente'
+  - name: periodo_en
+    label: Período en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: puntos
+    label: Qué hiciste
+    widget: list
+    required: false
+    field:
+      name: punto
+      label: Logro o tarea
+      widget: text
+      required: false
+  - name: puntos_en
+    label: Qué hiciste en inglés
+    widget: list
+    required: false
+    field:
+      name: punto
+      label: Logro o tarea
+      widget: text
+      required: false
+  - *id001
+- name: educacion
+  label: Educación
+  label_singular: Estudio
+  folder: src/contenido/educacion
+  format: json
+  extension: json
+  identifier_field: nombre
+  slug: '{{slug}}'
+  summary: '{{nombre}}'
+  reorder:
+    key: orden
+  icon: school
+  fields:
+  - name: nombre
+    label: Título o programa
+    widget: string
+  - name: nombre_en
+    label: Título o programa en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: lugar
+    label: Institución
+    widget: string
+  - name: lugar_en
+    label: Institución en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: periodo
+    label: Período
+    widget: string
+  - name: periodo_en
+    label: Período en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - *id001
+- name: logros
+  label: Logros
+  label_singular: Logro
+  folder: src/contenido/logros
+  format: json
+  extension: json
+  identifier_field: nombre
+  slug: '{{slug}}'
+  summary: '{{nombre}}'
+  reorder:
+    key: orden
+  icon: trophy
+  fields:
+  - name: nombre
+    label: Logro
+    widget: string
+  - name: nombre_en
+    label: Logro en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: lugar
+    label: Institución
+    widget: string
+    required: false
+  - name: lugar_en
+    label: Institución en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: periodo
+    label: Fecha
+    widget: string
+    required: false
+    hint: 'Por ejemplo: nov. 2025'
+  - name: periodo_en
+    label: Fecha en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - *id001
+singletons:
+- name: general
+  label: Información general
+  file: src/contenido/general.json
+  format: json
+  icon: person
+  fields:
+  - name: cargo
+    label: Cargo
+    widget: string
+  - name: cargo_en
+    label: Cargo en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: frase
+    label: Frase principal
+    widget: text
+  - name: frase_en
+    label: Frase principal en inglés
+    widget: text
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: intro
+    label: Presentación corta
+    widget: text
+    required: false
+  - name: intro_en
+    label: Presentación corta en inglés
+    widget: text
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: lugar
+    label: Ciudad
+    widget: string
+    required: false
+  - name: estado
+    label: Disponibilidad
+    widget: text
+    required: false
+    hint: Aparece en Contacto.
+  - name: estado_en
+    label: Disponibilidad en inglés
+    widget: text
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: invitacion
+    label: Invitación a escribirte
+    widget: text
+    required: false
+  - name: invitacion_en
+    label: Invitación a escribirte en inglés
+    widget: text
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: sobre_destacado
+    label: 'Sobre mí: frase destacada'
+    widget: text
+    required: false
+  - name: sobre_destacado_en
+    label: 'Sobre mí: frase destacada en inglés'
+    widget: text
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: sobre_parrafos
+    label: 'Sobre mí: párrafos'
+    widget: list
+    required: false
+    field:
+      name: parrafo
+      label: Párrafo
+      widget: text
+      required: false
+  - name: sobre_parrafos_en
+    label: 'Sobre mí: párrafos en inglés'
+    widget: list
+    required: false
+    field:
+      name: parrafo
+      label: Párrafo
+      widget: text
+      required: false
+  - name: areas
+    label: Qué hago
+    widget: list
+    required: false
+    field:
+      name: area
+      label: Área
+      widget: string
+      required: false
+  - name: areas_en
+    label: Qué hago en inglés
+    widget: list
+    required: false
+    field:
+      name: area
+      label: Área
+      widget: string
+      required: false
+  - name: herramientas
+    label: Herramientas
+    widget: list
+    required: false
+    field:
+      name: herramienta
+      label: Herramienta
+      widget: string
+      required: false
+  - name: herramientas_en
+    label: Herramientas en inglés
+    widget: list
+    required: false
+    field:
+      name: herramienta
+      label: Herramienta
+      widget: string
+      required: false
+  - name: foto_portada
+    label: Foto principal
+    widget: image
+    hint: Con el fondo ya quitado (PNG o WebP transparente).
+    media_folder: /public/img/subidas
+    public_folder: /img/subidas
+  - name: foto_contacto
+    label: Foto de contacto
+    widget: image
+    hint: Vertical.
+    media_folder: /public/img/subidas
+    public_folder: /img/subidas
+  - name: cv
+    label: CV en español (PDF)
+    widget: file
+    media_folder: /public/assets/cv
+    public_folder: /assets/cv
+  - name: cv_en
+    label: CV en inglés (PDF)
+    widget: file
+    required: false
+    media_folder: /public/assets/cv
+    public_folder: /assets/cv
+  - name: correo
+    label: Correo
+    widget: string
+    type: email
+  - name: github
+    label: GitHub
+    widget: string
+    type: url
+  - name: linkedin
+    label: LinkedIn
+    widget: string
+    required: false
+    type: url

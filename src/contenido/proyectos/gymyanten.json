@@ -1,0 +1,22 @@
+{
+  "nombre": "GymYanten",
+  "nombre_en": "",
+  "tipo": "Gestión de gimnasio",
+  "tipo_en": "Gym management",
+  "texto": "Ejercicios, rutinas y progreso de cada cliente, con roles.",
+  "texto_en": "Exercises, routines and progress for each client, with roles.",
+  "nota": "",
+  "nota_en": "",
+  "etiquetas": [
+    "C#",
+    "ASP.NET Core",
+    "MVC"
+  ],
+  "enlace": "https://github.com/Nekoyanten/GymYanten",
+  "captura": "/img/proyectos/gym.webp",
+  "captura_en": "",
+  "alt": "Pantalla de rutinas de GymYanten, con nivel y duración de cada una",
+  "alt_en": "GymYanten routines screen showing level and duration",
+  "visible": true,
+  "orden": 3
+}

@@ -2,16 +2,16 @@
 import { siGithub } from 'simple-icons';
 import Estrella from './Estrella.astro';
 import Flor from './Flor.astro';
-import { contacto, fotos } from '../datos/sitio.js';
-const { t } = Astro.props;
+import { general as contacto, campo } from '../datos/contenido.js';
+const { t, idioma } = Astro.props;
 const sinProtocolo = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 <section id="contacto">
   <div class="cuerpo">
     <h2>{t.titulo} <span>{t.firma}</span></h2>
     <div class="mensaje">
-      <h3>{t.estado}</h3>
-      <p>{t.texto}</p>
+      <h3>{campo(contacto, 'estado', idioma)}</h3>
+      <p>{campo(contacto, 'invitacion', idioma)}</p>
       <a class="boton" href={`mailto:${contacto.correo}?subject=${encodeURIComponent(t.asunto)}`}>{t.boton} <Estrella /></a>
     </div>
     <ul>
@@ -31,7 +31,7 @@ const sinProtocolo = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\
       )}
     </ul>
     <div class="retrato">
-      <img src={fotos.contacto.src} width={fotos.contacto.ancho} height={fotos.contacto.alto} alt={t.altFoto} loading="lazy" />
+      <img src={contacto.foto_contacto} alt={t.altFoto} loading="lazy" />
       <div class="flor"><Flor puntos={1300} /></div>
     </div>
   </div>
@@ -51,7 +51,7 @@ const sinProtocolo = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\
   svg { flex: none; color: var(--acento); }
   .boton svg { color: inherit; }
   .retrato { position: relative; z-index: 1; padding: 0 var(--margen) 0 0; margin-bottom: -2rem; }
-  .retrato img { width: 100%; height: auto; border: 1px solid var(--linea); filter: grayscale(1) contrast(1.08) brightness(.85); }
+  .retrato img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--linea); filter: grayscale(1) contrast(1.08) brightness(1); }
   .flor { position: absolute; width: 230px; right: -80px; bottom: -70px; pointer-events: none; }
   .cierre { display: flex; align-items: center; justify-content: center; gap: .9rem; padding: .9rem; background: var(--profundo); color: var(--claro); }
   @media (max-width: 1100px) {

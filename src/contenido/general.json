@@ -1,0 +1,64 @@
+{
+  "cargo": "Analista de Datos & IA",
+  "cargo_en": "Data & AI Analyst",
+  "frase": "Convierto datos en decisiones que un negocio puede usar",
+  "frase_en": "I turn data into decisions a business can use",
+  "intro": "Ingeniero de Sistemas en formación, con experiencia en negocios internacionales y enseñanza de Python.",
+  "intro_en": "Systems Engineering student with a background in international business and teaching Python.",
+  "lugar": "Pasto, Nariño, Colombia",
+  "estado": "Busco empleo en datos e inteligencia artificial",
+  "estado_en": "I am looking for a job in data and AI",
+  "invitacion": "Si tu equipo necesita a alguien que analice y sepa explicarlo, escríbeme.",
+  "invitacion_en": "If your team needs someone who can analyze data and explain it, write to me.",
+  "sobre_destacado": "Entiendo los datos, el código que los mueve y el negocio que los necesita.",
+  "sobre_destacado_en": "I understand the data, the code that moves it and the business that needs it.",
+  "sobre_parrafos": [
+    "Estudio Ingeniería de Sistemas en la Universidad CESMAG, con enfoque en inteligencia artificial y analítica de datos. Antes me formé como Tecnólogo en Negocios Internacionales en el SENA y negocié con clientes de otros países.",
+    "Hoy soy monitor del Diplomado en Analítica de Datos, donde he enseñado Python y R a más de 20 participantes. El cruce entre inteligencia artificial y seguridad es donde más quiero seguir creciendo."
+  ],
+  "sobre_parrafos_en": [
+    "I study Systems Engineering at Universidad CESMAG, focusing on artificial intelligence and data analytics. Before that, I earned a technologist degree in International Business at SENA and negotiated with clients abroad.",
+    "Today I am a teaching assistant for the Data Analytics diploma course, where I have taught Python and R to more than 20 participants. The meeting point of AI and security is where I most want to keep growing."
+  ],
+  "areas": [
+    "Análisis y visualización de datos",
+    "Machine learning aplicado",
+    "Automatización de reportes con Python",
+    "Marketing digital y redes"
+  ],
+  "areas_en": [
+    "Data analysis and visualization",
+    "Applied machine learning",
+    "Report automation with Python",
+    "Digital marketing and social media"
+  ],
+  "herramientas": [
+    "Python",
+    "SQL / MySQL",
+    "pandas",
+    "Jupyter",
+    "R",
+    "Excel avanzado",
+    "Git",
+    "GitHub",
+    "JavaScript"
+  ],
+  "herramientas_en": [
+    "Python",
+    "SQL / MySQL",
+    "pandas",
+    "Jupyter",
+    "R",
+    "Advanced Excel",
+    "Git",
+    "GitHub",
+    "JavaScript"
+  ],
+  "foto_portada": "/img/foto-portada.webp",
+  "foto_contacto": "/img/foto-contacto.webp",
+  "cv": "/assets/cv/Nicolas-Yanten-CV.pdf",
+  "cv_en": "",
+  "correo": "nyantensantacruz@gmail.com",
+  "github": "https://github.com/Nekoyanten",
+  "linkedin": ""
+}

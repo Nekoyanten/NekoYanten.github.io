@@ -1,0 +1,22 @@
+{
+  "nombre": "TiendaVirtual",
+  "nombre_en": "",
+  "tipo": "Comercio electrónico",
+  "tipo_en": "E-commerce",
+  "texto": "Catálogo, carrito, inventario y permisos por rol.",
+  "texto_en": "Catalog, cart, inventory and role-based permissions.",
+  "nota": "",
+  "nota_en": "",
+  "etiquetas": [
+    "C#",
+    "ASP.NET Core",
+    "MVC"
+  ],
+  "enlace": "https://github.com/Nekoyanten/TiendaVirtualYanten",
+  "captura": "/img/proyectos/tienda.webp",
+  "captura_en": "",
+  "alt": "Catálogo de la tienda con productos, precios y existencias",
+  "alt_en": "Store catalog with products, prices and stock",
+  "visible": true,
+  "orden": 4
+}

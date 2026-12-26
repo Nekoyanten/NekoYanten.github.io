@@ -1,0 +1,18 @@
+{
+  "nombre": "Especialista en Logística de Exportación",
+  "nombre_en": "Export Logistics Specialist",
+  "lugar": "Arowwai Industries",
+  "lugar_en": "",
+  "periodo": "feb. 2022 – feb. 2023",
+  "periodo_en": "Feb 2022 – Feb 2023",
+  "puntos": [
+    "Negocié contratos y di seguimiento a pedidos de clientes internacionales.",
+    "Habilité exportaciones hacia China, con su documentación aduanera y fitosanitaria."
+  ],
+  "puntos_en": [
+    "Negotiated contracts and followed up on orders for international clients.",
+    "Enabled exports to China, including customs and phytosanitary documents."
+  ],
+  "visible": true,
+  "orden": 3
+}

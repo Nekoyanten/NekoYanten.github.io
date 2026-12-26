@@ -1,26 +1,26 @@
 ---
 import Titulo from './Titulo.astro';
 import Ilustracion from './Ilustracion.astro';
-import { proyectos, contacto } from '../datos/sitio.js';
+import { proyectos, general, campo } from '../datos/contenido.js';
 const { t, idioma } = Astro.props;
 ---
 <section id="proyectos">
-  <Titulo>{t.titulo}<a slot="lado" class="todos" href={contacto.github}>{t.todos}</a></Titulo>
+  <Titulo>{t.titulo}<a slot="lado" class="todos" href={general.github}>{t.todos}</a></Titulo>
   <div class="rejilla">
-    {proyectos.map(({ id, etiquetas, enlace, captura }, i) => {
-      const p = t.lista[id];
+    {proyectos.map((p, i) => {
+      const c = (nombre) => campo(p, nombre, idioma);
       return (
         <article class={i === 0 ? 'destacado' : ''}>
           <div class="imagen">
-            {captura ? <img src={captura.replace('{idioma}', idioma)} alt={p.alt} loading="lazy" /> : <Ilustracion id={id} />}
+            {p.captura ? <img src={c('captura')} alt={c('alt') || c('nombre')} loading="lazy" /> : <Ilustracion id={i === 0 ? 'ritmo' : 'flor'} />}
           </div>
           <div class="info">
-            <p class="tipo">{p.tipo}</p>
-            <h3>{p.nombre}</h3>
-            <p class="texto">{p.texto}</p>
-            {p.nota && <p class="nota">{p.nota}</p>}
-            <ul class="etiquetas">{etiquetas.map((e) => <li>{e}</li>)}</ul>
-            {enlace && <a class="codigo" href={enlace}>{t.codigo}<span class="oculto">: {p.nombre}</span></a>}
+            <p class="tipo">{c('tipo')}</p>
+            <h3>{c('nombre')}</h3>
+            <p class="texto">{c('texto')}</p>
+            {c('nota') && <p class="nota">{c('nota')}</p>}
+            <ul class="etiquetas">{(p.etiquetas ?? []).flatMap((e) => e.split(',')).map((e) => <li>{e.trim()}</li>)}</ul>
+            {p.enlace && <a class="codigo" href={p.enlace}>{t.codigo}<span class="oculto">: {c('nombre')}</span></a>}
           </div>
         </article>
       );
@@ -30,14 +30,12 @@ const { t, idioma } = Astro.props;
 
 <style>
   .todos, .codigo { text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: .35em; }
-  .rejilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--linea); }
-  article { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.4rem; }
-  article + article + article { border-left: 1px solid var(--linea); }
-  .destacado { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.4rem, 4vw, 3.5rem); align-items: center; padding: var(--margen); border-bottom: 1px solid var(--linea); }
+  .rejilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden; }
+  article { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.4rem; margin-left: -1px; border: solid var(--linea); border-width: 1px 0 0 1px; }
+  .destacado { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.4rem, 4vw, 3.5rem); align-items: center; padding: var(--margen); }
   .imagen { overflow: hidden; border-radius: 4px; background: var(--panel); aspect-ratio: 16 / 10; }
   .destacado .imagen { aspect-ratio: 16 / 8.5; }
   .imagen > :global(*) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .imagen > img { filter: brightness(.9); }
   .info { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
   .tipo { color: var(--suave); font-size: .95rem; }
   h3 { margin: .1rem 0 .5rem; font-size: 1.25rem; color: var(--claro); }
@@ -48,11 +46,8 @@ const { t, idioma } = Astro.props;
   .codigo { margin-top: auto; }
   @media (max-width: 1000px) {
     .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    article:nth-child(4) { border-left: 0; }
-    article:nth-child(n + 4) { border-top: 1px solid var(--linea); }
   }
   @media (max-width: 620px) {
     .rejilla, .destacado { grid-template-columns: minmax(0, 1fr); }
-    article + article + article { border-left: 0; border-top: 1px solid var(--linea); }
   }
 </style>

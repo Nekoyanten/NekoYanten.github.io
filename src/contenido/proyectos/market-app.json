@@ -1,0 +1,22 @@
+{
+  "nombre": "Market App",
+  "nombre_en": "",
+  "tipo": "Gestión de usuarios",
+  "tipo_en": "User management",
+  "texto": "Registro, inicio de sesión y administración de usuarios.",
+  "texto_en": "Sign-up, login and user administration.",
+  "nota": "",
+  "nota_en": "",
+  "etiquetas": [
+    "PHP",
+    "PostgreSQL",
+    "Bootstrap"
+  ],
+  "enlace": "https://github.com/Nekoyanten/market--app",
+  "captura": "/img/proyectos/market.webp",
+  "captura_en": "",
+  "alt": "Tabla de usuarios de Market App con su estado y acciones",
+  "alt_en": "Market App user table with status and actions",
+  "visible": true,
+  "orden": 2
+}

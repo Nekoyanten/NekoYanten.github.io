@@ -1,8 +1,8 @@
 ---
-// Ilustraciones propias que se muestran mientras un proyecto no tiene captura.
+// Ilustraciones que se muestran mientras un proyecto no tiene captura.
 const { id } = Astro.props;
 
-// Investigación: ritmo de tecleo. Cada fila es una sesión y cada barra una tecla.
+// Ritmo de tecleo. Cada fila es una sesión y cada barra una tecla.
 // La última fila rompe el patrón: es la que habría que revisar.
 const ritmo = [0, 26, 44, 82, 101, 118, 160, 178, 214, 231, 270, 288, 306, 348, 366, 402];
 const filas = Array.from({ length: 6 }, (_, f) =>
@@ -12,48 +12,21 @@ const filas = Array.from({ length: 6 }, (_, f) =>
   })),
 );
 ---
-{id === 'investigacion' && (
+{id === 'ritmo' && (
   <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     {filas.map((fila, f) => (
-      <g fill={f === 5 ? '#25d0ba' : '#1a6a61'}>
-        <path d={`M40 ${70 + f * 34}H520`} stroke="#1d3f3b" />
+      <g fill={f === 5 ? '#7df5e2' : '#46a99b'}>
+        <path d={`M40 ${70 + f * 34}H520`} stroke="#46807a" />
         {fila.map((b) => <rect x={b.x} y={52 + f * 34} width={b.ancho} height="18" rx="2" />)}
       </g>
     ))}
-    <rect x="40" y="214" width="480" height="34" fill="none" stroke="#25d0ba" stroke-dasharray="4 5" />
+    <rect x="40" y="214" width="480" height="34" fill="none" stroke="#7df5e2" stroke-dasharray="4 5" />
   </svg>
 )}
 
-{id === 'market' && (
-  <svg viewBox="0 0 320 200" fill="none" stroke="#25d0ba" stroke-width="2" aria-hidden="true">
-    <g stroke="#1d5f57">{[0, 1, 2, 3].map((n) => <rect x={34 + n * 66} y="28" width="54" height="54" rx="3" />)}</g>
-    <path d="M96 104h20l22 52h70l14-36h-96" stroke-linejoin="round" stroke-linecap="round" />
-    <circle cx="148" cy="172" r="6" fill="#cbede6" stroke="none" /><circle cx="198" cy="172" r="6" fill="#cbede6" stroke="none" />
-  </svg>
-)}
-
-{id === 'gym' && (
-  <svg viewBox="0 0 320 200" aria-hidden="true">
-    <path d="M34 100H286" stroke="#cbede6" stroke-width="4" />
-    <g fill="#25d0ba"><rect x="82" y="44" width="14" height="112" rx="3" /><rect x="224" y="44" width="14" height="112" rx="3" /></g>
-    <g fill="#178173"><rect x="64" y="58" width="13" height="84" rx="3" /><rect x="243" y="58" width="13" height="84" rx="3" /></g>
-    <g fill="#0f4a45"><rect x="48" y="72" width="11" height="56" rx="3" /><rect x="261" y="72" width="11" height="56" rx="3" /></g>
-  </svg>
-)}
-
-{id === 'tienda' && (
-  <svg viewBox="0 0 320 200" aria-hidden="true">
-    <path d="M86 88V166H234V88" fill="none" stroke="#25d0ba" stroke-width="2" />
-    {[0, 1, 2, 3, 4, 5].map((n) => <path d={`M${76 + n * 28} 44h28v38a14 14 0 0 1-28 0Z`} fill={n % 2 ? '#25d0ba' : '#0f4a45'} />)}
-    <rect x="104" y="112" width="52" height="34" fill="#12302d" /><rect x="180" y="112" width="34" height="54" fill="#cbede6" />
-  </svg>
-)}
-
-{id === 'iot' && (
-  <svg viewBox="0 0 320 200" fill="none" stroke="#1d6b62" stroke-width="2" aria-hidden="true">
-    <path d="M30 52H96l20 20h20M30 100H136M30 148H96l20-20h20M290 52H224l-20 20h-20M290 100H184M290 148H224l-20-20h-20" />
-    <rect x="136" y="28" width="48" height="144" rx="8" fill="#0b1514" stroke="#25d0ba" />
-    <g stroke="none"><circle cx="160" cy="56" r="14" fill="#0f4a45" /><circle cx="160" cy="100" r="14" fill="#178173" /><circle cx="160" cy="144" r="14" fill="#25d0ba" /></g>
-    <g fill="#25d0ba" stroke="none">{[52, 100, 148].map((y) => <><circle cx="30" cy={y} r="4" /><circle cx="290" cy={y} r="4" /></>)}</g>
+{id === 'flor' && (
+  <svg viewBox="-80 -50 160 100" aria-hidden="true">
+    {[0, 72, 144, 216, 288].map((giro) => <path d="M0-4C-18-13-15-34 0-37 15-34 18-13 0-4Z" transform={`rotate(${giro})`} fill="none" stroke="#25d0ba" stroke-width="1.2" stroke-dasharray="0.1 2.6" stroke-linecap="round" />)}
+    <circle r="3" fill="#cbede6" />
   </svg>
 )}

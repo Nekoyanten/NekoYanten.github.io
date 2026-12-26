@@ -1,12 +1,12 @@
 :root {
-  --fondo: #040807;
-  --panel: #0b1514;
-  --profundo: #0f4a45;
-  --linea: #1d3f3b;
-  --acento: #25d0ba;
-  --claro: #cbede6;
-  --texto: #dbe7e4;
-  --suave: #93aba7;
+  --fondo: #0b2b2a;
+  --panel: rgb(190 240 230 / .1);
+  --profundo: rgb(37 208 186 / .28);
+  --linea: rgb(190 240 230 / .24);
+  --acento: #3fe3cb;
+  --claro: #e2f8f3;
+  --texto: #e4f1ee;
+  --suave: #b9d3cd;
 
   --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
   --serif: 'Playfair Variable', Georgia, serif;
@@ -39,8 +39,17 @@ main { overflow-x: clip; } /* las flores sobresalen por los lados */
 .saltar { position: fixed; z-index: 20; left: 1rem; top: -5rem; padding: .6rem 1rem; background: var(--acento); color: var(--fondo); }
 .saltar:focus { top: 1rem; }
 
+/* Luces difusas detrás de toda la página */
+.luces { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(160deg, #11433f, #0b2b2a 45%, #0c2b38); }
+.luces i { position: absolute; width: 95vmax; height: 95vmax; margin: -47.5vmax; border-radius: 50%; background: radial-gradient(closest-side, var(--luz), transparent); animation: flotar 26s ease-in-out infinite alternate; }
+.luces i:nth-child(1) { --luz: rgb(37 208 186 / .42); left: 8%; top: 12%; }
+.luces i:nth-child(2) { --luz: rgb(70 150 215 / .38); left: 98%; top: 45%; animation-duration: 34s; animation-direction: alternate-reverse; }
+.luces i:nth-child(3) { --luz: rgb(130 240 200 / .26); left: 30%; top: 105%; animation-duration: 40s; }
+.luces b { position: absolute; left: 0; top: 0; width: 44rem; height: 44rem; margin: -22rem; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgb(160 255 236 / .2), transparent); }
+@keyframes flotar { to { transform: translate(9vmax, -7vmax) scale(1.15); } }
+
 /* Columna central con líneas finas entre secciones */
-.marco { width: min(1280px, 100% - 2 * var(--margen)); margin-inline: auto; border: 1px solid var(--linea); }
+.marco { width: min(1280px, 100% - 2 * var(--margen)); margin-inline: auto; border: 1px solid var(--linea); background: rgb(5 28 28 / .38); }
 .marco > * + * { border-top: 1px solid var(--linea); }
 
 .boton {
@@ -61,4 +70,5 @@ main { overflow-x: clip; } /* las flores sobresalen por los lados */
   html { scroll-behavior: auto; }
   .js [data-entrada] { opacity: 1; animation: none; }
   * { transition: none !important; }
+  .luces i { animation: none; }
 }

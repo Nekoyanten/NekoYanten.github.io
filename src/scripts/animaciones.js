@@ -16,6 +16,14 @@ if (!quieto) {
   gsap.to('[data-titulo]', { y: 90, ease: 'none', scrollTrigger: { trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true } });
 }
 
+// ---- Luz que sigue al cursor (solo con mouse) ----
+const cursor = document.querySelector('[data-cursor]');
+if (!quieto && matchMedia('(hover: hover)').matches) {
+  const moverX = gsap.quickTo(cursor, 'x', { duration: 0.8, ease: 'power3' });
+  const moverY = gsap.quickTo(cursor, 'y', { duration: 0.8, ease: 'power3' });
+  addEventListener('pointermove', (e) => { cursor.style.opacity = 1; moverX(e.clientX); moverY(e.clientY); });
+}
+
 // ---- Flores ----
 const flores = new Map();
 document.querySelectorAll('[data-flor]').forEach((canvas) => flores.set(canvas, { flor: crearFlor(canvas), visible: false, vista: false }));

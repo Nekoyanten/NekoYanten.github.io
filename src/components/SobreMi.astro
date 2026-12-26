@@ -1,15 +1,17 @@
 ---
 import Titulo from './Titulo.astro';
-const { t } = Astro.props;
+import { general, campo } from '../datos/contenido.js';
+const { t, idioma } = Astro.props;
+const c = (nombre) => campo(general, nombre, idioma);
 ---
 <section id="sobre-mi">
   <Titulo>{t.titulo}</Titulo>
   <div class="cuerpo">
-    <p class="destacado">{t.destacado}</p>
-    <div class="texto">{t.parrafos.map((p) => <p>{p}</p>)}</div>
+    <p class="destacado">{c('sobre_destacado')}</p>
+    <div class="texto">{c('sobre_parrafos').map((p) => <p>{p}</p>)}</div>
     <div class="areas">
       <h3>{t.areasTitulo}</h3>
-      <ul>{t.areas.map((a) => <li>{a}</li>)}</ul>
+      <ul>{c('areas').map((a) => <li>{a}</li>)}</ul>
     </div>
   </div>
 </section>

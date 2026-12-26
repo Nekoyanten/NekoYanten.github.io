@@ -1,39 +1,32 @@
 ---
 import Titulo from './Titulo.astro';
-const { t } = Astro.props;
-const columnas = [
-  { titulo: t.educacionTitulo, lista: t.educacion },
-  { titulo: t.certificacionesTitulo, lista: t.certificaciones },
-];
+import { experiencia, educacion, campo } from '../datos/contenido.js';
+const { t, idioma } = Astro.props;
 ---
 <section id="trayectoria">
   <Titulo>{t.titulo}</Titulo>
   <div class="cuerpo">
     <div>
       <h3>{t.experienciaTitulo}</h3>
-      {t.experiencia.map((e) => (
+      {experiencia.map((e) => (
         <article class="puesto">
-          <p class="fecha">{e.fecha}</p>
+          <p class="fecha">{campo(e, 'periodo', idioma)}</p>
           <div>
-            <h4>{e.cargo}</h4>
-            <p class="lugar">{e.lugar}</p>
-            <ul>{e.puntos.map((p) => <li>{p}</li>)}</ul>
+            <h4>{campo(e, 'nombre', idioma)}</h4>
+            <p class="lugar">{campo(e, 'lugar', idioma)}</p>
+            <ul>{(campo(e, 'puntos', idioma) || []).map((p) => <li>{p}</li>)}</ul>
           </div>
         </article>
       ))}
     </div>
-    <div class="estudios">
-      {columnas.map((c) => (
-        <div>
-          <h3>{c.titulo}</h3>
-          {c.lista.map((e) => (
-            <article>
-              <h4>{e.nombre}</h4>
-              <p class="lugar">{e.lugar}</p>
-              <p class="fecha">{e.fecha}</p>
-            </article>
-          ))}
-        </div>
+    <div>
+      <h3>{t.educacionTitulo}</h3>
+      {educacion.map((e) => (
+        <article>
+          <h4>{campo(e, 'nombre', idioma)}</h4>
+          <p class="lugar">{campo(e, 'lugar', idioma)}</p>
+          <p class="fecha">{campo(e, 'periodo', idioma)}</p>
+        </article>
       ))}
     </div>
   </div>
@@ -49,7 +42,6 @@ const columnas = [
   .lugar { color: var(--suave); }
   li { position: relative; margin-top: .5rem; padding-left: 1.1rem; }
   li::before { content: ''; position: absolute; left: 0; top: .65em; width: 5px; height: 5px; background: var(--acento); }
-  .estudios { display: grid; align-content: start; gap: 2rem; }
   @media (max-width: 900px) { .cuerpo { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) { .puesto { grid-template-columns: 1fr; } }
 </style>
