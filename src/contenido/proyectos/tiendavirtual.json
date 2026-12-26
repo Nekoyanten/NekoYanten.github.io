@@ -1,22 +1,22 @@
 {
-  "nombre": "TiendaVirtual",
+  "nombre": "Tienda Virtual Yantén",
   "nombre_en": "",
-  "tipo": "Comercio electrónico",
-  "tipo_en": "E-commerce",
-  "texto": "Catálogo, carrito, inventario y permisos por rol.",
-  "texto_en": "Catalog, cart, inventory and role-based permissions.",
+  "tipo": "Tienda, inventario y caja",
+  "tipo_en": "Store, inventory and checkout",
+  "texto": "Tienda en línea, inventario y caja para negocios pequeños.",
+  "texto_en": "Online store, inventory and checkout for small businesses.",
   "nota": "",
   "nota_en": "",
   "etiquetas": [
     "C#",
     "ASP.NET Core",
-    "MVC"
+    "SQL Server"
   ],
   "enlace": "https://github.com/Nekoyanten/TiendaVirtualYanten",
   "captura": "/img/proyectos/tienda.webp",
   "captura_en": "",
-  "alt": "Catálogo de la tienda con productos, precios y existencias",
-  "alt_en": "Store catalog with products, prices and stock",
+  "alt": "Caja con cinco productos, el total y el cambio para el cliente",
+  "alt_en": "Checkout with five products, the total and the change due",
   "visible": true,
   "orden": 4
 }

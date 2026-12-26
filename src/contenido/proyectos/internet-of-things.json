@@ -1,22 +1,22 @@
 {
-  "nombre": "Internet of Things",
-  "nombre_en": "",
-  "tipo": "Sensores y datos",
-  "tipo_en": "Sensors and data",
-  "texto": "Lecturas de temperatura y humedad con Arduino, guardadas con Python.",
-  "texto_en": "Temperature and humidity readings from Arduino, stored with Python.",
+  "nombre": "Casa inteligente",
+  "nombre_en": "Smart home",
+  "tipo": "Internet de las cosas",
+  "tipo_en": "Internet of Things",
+  "texto": "Temperatura, luces y puerta de una casa a escala, desde el celular.",
+  "texto_en": "Temperature, lights and door of a scale house, from a phone.",
   "nota": "",
   "nota_en": "",
   "etiquetas": [
-    "Arduino",
-    "Python",
-    "SQLite"
+    "ESP32",
+    "Supabase",
+    "Django"
   ],
-  "enlace": "https://github.com/Nekoyanten/internet-of-things",
-  "captura": "/img/proyectos/iot-es.webp",
-  "captura_en": "/img/proyectos/iot-en.webp",
-  "alt": "Gráfica de temperatura: el LM35 sube de 24 a 31 °C mientras el DHT11 se mantiene cerca de 26 °C",
-  "alt_en": "Temperature chart: the LM35 rises from 24 to 31 °C while the DHT11 stays near 26 °C",
+  "enlace": "https://github.com/Nekoyanten/IoT",
+  "captura": "/img/proyectos/iot.webp",
+  "captura_en": "",
+  "alt": "Maqueta 3D de la casa, con su circuito, la nube y la app",
+  "alt_en": "3D model of the house with its circuit, the cloud and the app",
   "visible": true,
   "orden": 5
 }
