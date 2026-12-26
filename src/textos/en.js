@@ -40,7 +40,8 @@ export default {
   proyectos: {
     titulo: 'Projects',
     todos: 'See all on GitHub',
-    codigo: 'View code'
+    codigo: 'View code',
+    probar: 'Try it (in Spanish)'
   },
   sobre: {
     titulo: 'About me',

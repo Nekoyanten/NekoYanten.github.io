@@ -21,7 +21,10 @@ const DESTACADOS = 2; // los primeros ocupan todo el ancho
             <p class="texto">{c('texto')}</p>
             {c('nota') && <p class="nota">{c('nota')}</p>}
             <ul class="etiquetas">{(p.etiquetas ?? []).flatMap((e) => e.split(',')).map((e) => <li>{e.trim()}</li>)}</ul>
-            {p.enlace && <a class="codigo" href={p.enlace}>{t.codigo}<span class="oculto">: {c('nombre')}</span></a>}
+            <p class="enlaces">
+              {p.demo && <a class={i < DESTACADOS ? 'boton principal' : 'codigo'} href={p.demo}>{t.probar}<span class="oculto">: {c('nombre')}</span></a>}
+              {p.enlace && <a class="codigo" href={p.enlace}>{t.codigo}<span class="oculto">: {c('nombre')}</span></a>}
+            </p>
           </div>
         </article>
       );
@@ -44,7 +47,7 @@ const DESTACADOS = 2; // los primeros ocupan todo el ancho
   .nota { margin-top: .9rem; color: var(--suave); font-size: .95rem; }
   .etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.1rem 0 1rem; }
   .etiquetas li { padding: .2rem .65rem; background: var(--panel); border: 1px solid var(--linea); font-size: .85rem; }
-  .codigo { margin-top: auto; }
+  .enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.3rem; margin-top: auto; }
   @media (max-width: 1000px) {
     .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

@@ -95,8 +95,14 @@ collections:
     widget: list
     required: false
     hint: Hasta tres, separadas por comas.
+  - name: demo
+    label: Página para probarlo
+    widget: string
+    required: false
+    type: url
+    hint: Déjalo vacío si el proyecto no está en línea.
   - name: enlace
-    label: Enlace al código o al proyecto
+    label: Enlace al código
     widget: string
     required: false
     type: url

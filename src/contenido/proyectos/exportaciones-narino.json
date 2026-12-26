@@ -5,13 +5,14 @@
   "tipo_en": "Data analysis",
   "texto": "A quién le vende Nariño y qué pasa si un comprador falla.",
   "texto_en": "Who buys from Nariño and what happens if a buyer pulls out.",
-  "nota": "190 meses de datos oficiales. El café tiene compradores constantes; la palma, no.",
-  "nota_en": "190 months of official data. Coffee has steady buyers; palm oil does not.",
+  "nota": "190 meses de datos oficiales. También puedes subir tu propio Excel y ver su análisis.",
+  "nota_en": "190 months of official data. You can also upload your own Excel file and see its analysis.",
   "etiquetas": [
     "Python",
     "SQL",
     "Excel"
   ],
+  "demo": "https://nekoyanten.github.io/exportaciones-narino/",
   "enlace": "https://github.com/Nekoyanten/exportaciones-narino",
   "captura": "/img/proyectos/exportaciones-es.webp",
   "captura_en": "/img/proyectos/exportaciones-en.webp",
