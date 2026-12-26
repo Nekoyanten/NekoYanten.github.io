@@ -3,6 +3,7 @@ import Titulo from './Titulo.astro';
 import Ilustracion from './Ilustracion.astro';
 import { proyectos, general, campo } from '../datos/contenido.js';
 const { t, idioma } = Astro.props;
+const DESTACADOS = 2; // los primeros ocupan todo el ancho
 ---
 <section id="proyectos">
   <Titulo>{t.titulo}<a slot="lado" class="todos" href={general.github}>{t.todos}</a></Titulo>
@@ -10,9 +11,9 @@ const { t, idioma } = Astro.props;
     {proyectos.map((p, i) => {
       const c = (nombre) => campo(p, nombre, idioma);
       return (
-        <article class={i === 0 ? 'destacado' : ''}>
+        <article class={i < DESTACADOS ? 'destacado' : ''}>
           <div class="imagen">
-            {p.captura ? <img src={c('captura')} alt={c('alt') || c('nombre')} loading="lazy" /> : <Ilustracion id={i === 0 ? 'ritmo' : 'flor'} />}
+            {p.captura ? <img src={c('captura')} alt={c('alt') || c('nombre')} loading="lazy" /> : <Ilustracion id={i < DESTACADOS ? 'ritmo' : 'flor'} />}
           </div>
           <div class="info">
             <p class="tipo">{c('tipo')}</p>

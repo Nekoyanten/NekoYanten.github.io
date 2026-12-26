@@ -1,0 +1,22 @@
+{
+  "nombre": "Exportaciones de Nariño",
+  "nombre_en": "Nariño exports",
+  "tipo": "Análisis de datos",
+  "tipo_en": "Data analysis",
+  "texto": "A quién le vende Nariño y qué pasa si un comprador falla.",
+  "texto_en": "Who buys from Nariño and what happens if a buyer pulls out.",
+  "nota": "190 meses de datos oficiales. El café tiene compradores constantes; la palma, no.",
+  "nota_en": "190 months of official data. Coffee has steady buyers; palm oil does not.",
+  "etiquetas": [
+    "Python",
+    "SQL",
+    "Excel"
+  ],
+  "enlace": "https://github.com/Nekoyanten/exportaciones-narino",
+  "captura": "/img/proyectos/exportaciones-es.webp",
+  "captura_en": "/img/proyectos/exportaciones-en.webp",
+  "alt": "Barras con los seis países que más compran: Estados Unidos 34,5 %, India 15,9 % y Bélgica 13,2 % van primero",
+  "alt_en": "Bar chart of the six largest buyers, led by the United States 34.5%, India 15.9% and Belgium 13.2%",
+  "visible": true,
+  "orden": 1
+}
