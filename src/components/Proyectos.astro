@@ -3,7 +3,7 @@ import Titulo from './Titulo.astro';
 import Ilustracion from './Ilustracion.astro';
 import { proyectos, general, campo } from '../datos/contenido.js';
 const { t, idioma } = Astro.props;
-const DESTACADOS = 2; // los primeros ocupan todo el ancho
+const DESTACADOS = 3; // los primeros ocupan todo el ancho
 ---
 <section id="proyectos">
   <Titulo>{t.titulo}<a slot="lado" class="todos" href={general.github}>{t.todos}</a></Titulo>

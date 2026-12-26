@@ -1,0 +1,23 @@
+{
+  "nombre": "Detector de suplantación",
+  "nombre_en": "Impostor detector",
+  "tipo": "Machine learning",
+  "tipo_en": "Machine learning",
+  "texto": "Reconoce si quien escribe la clave es su dueño, por el ritmo de sus teclas.",
+  "texto_en": "Tells whether the person typing a password is its owner, from the rhythm of their keys.",
+  "nota": "Medido con personas que el modelo nunca vio. La página muestra cuánto se equivoca.",
+  "nota_en": "Tested on people the model had never seen. The page shows how often it gets it wrong.",
+  "etiquetas": [
+    "Python",
+    "scikit-learn",
+    "JavaScript"
+  ],
+  "demo": "https://nekoyanten.github.io/detector-suplantacion/",
+  "enlace": "https://github.com/Nekoyanten/detector-suplantacion",
+  "captura": "/img/proyectos/detector-es.webp",
+  "captura_en": "/img/proyectos/detector-en.webp",
+  "alt": "Seis filas de bloques con el ritmo del dueño de una clave y tres, distintas, de otra persona",
+  "alt_en": "Six rows of blocks showing the owner's typing rhythm and three different ones from someone else",
+  "visible": true,
+  "orden": 2
+}
