@@ -12,7 +12,7 @@ const cuantos = (n) => (n === 0 ? t.ninguno : n === 1 ? t.uno : t.varios.replace
     <canvas aria-hidden="true"></canvas>
     <ul aria-label={tp.titulo}>
       {mundos.map((p, i) => (
-        <li><button type="button" class="mundo" data-proyecto={i} data-peso={p.suyas.length} aria-pressed="false"><span>{campo(p, 'corto', idioma) || campo(p, 'nombre', idioma)}</span></button></li>
+        <li><button type="button" class="mundo" data-proyecto={i} data-mundo={p.planeta ? p.planeta - 1 : i} data-peso={p.suyas.length} aria-pressed="false"><span>{campo(p, 'corto', idioma) || campo(p, 'nombre', idioma)}</span></button></li>
       ))}
     </ul>
     <ul aria-label={t.habilidades}>

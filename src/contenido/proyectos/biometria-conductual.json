@@ -24,5 +24,6 @@
   "alt": "Planeta oscuro recorrido por una red de luz violeta",
   "alt_en": "Dark planet covered by a network of violet light",
   "visible": true,
-  "orden": 3
+  "planeta": 3,
+  "orden": 4
 }

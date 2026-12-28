@@ -24,5 +24,6 @@
   "alt": "Portada de Mercado Vecino con sus cifras y categorías",
   "alt_en": "Mercado Vecino home page with its figures and categories",
   "visible": true,
-  "orden": 4
+  "planeta": 4,
+  "orden": 5
 }

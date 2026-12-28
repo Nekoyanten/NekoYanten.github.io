@@ -20,7 +20,7 @@ const VERTICE = /* glsl */ `
   }
 `;
 
-// Tipos: 0 gaseoso, 1 lava, 2 red de luz, 3 continentes y ciudades, 4 cráteres, 5 hielo, 6 circuitos.
+// Tipos: 0 gaseoso, 1 lava, 2 red de luz, 3 continentes y ciudades, 4 cráteres, 5 hielo, 6 circuitos, 7 líneas de texto.
 export const materialPlaneta = ({ tipo, colores, luz }, semilla) => new ShaderMaterial({
   defines: { TIPO: tipo },
   uniforms: {
@@ -96,6 +96,16 @@ export const materialPlaneta = ({ tipo, colores, luz }, semilla) => new ShaderMa
       #elif TIPO == 5
         float n = nubes(p * 1.6 + nubes(p * 2.2)); color = mix(uA, uB, smoothstep(.3, .6, n)); color = mix(color, uC, smoothstep(.55, .75, n));
         color = mix(color, uA * .5, .8 * vetas(p * 1.4)); color += .9 * pow(max(dot(reflect(-L, N), V), 0.), 18.);
+      #elif TIPO == 7
+        // Renglones que siguen los paralelos; unas pocas palabras quedan resaltadas, como la respuesta encontrada.
+        float alto = asin(clamp(normalize(vP).y, -1., 1.)) * 13., fila = floor(alto), fy = fract(alto);
+        float ancho = cos((fila + .5) / 13.), giro = atan(vP.z, vP.x);
+        vec2 aro = vec2(cos(giro), sin(giro)) * ancho;
+        float letra = smoothstep(.36, .42, ruido(vec3(aro * 11., fila * 5.3 + uSemilla))) * step(.16, azar(vec3(fila, 3., 7.)));
+        float renglon = smoothstep(.26, .32, fy) * (1. - smoothstep(.62, .68, fy)) * smoothstep(.12, .3, ancho);
+        float hallada = smoothstep(.65, .7, ruido(vec3(aro * 2.3, fila * 2.1 + 4.)));
+        color = mix(uA, uB, nubes(p * 2.2)) + uB * .25 * smoothstep(.93, 1., fy);
+        luz = mix(vec3(.62, .52, .9) * .62, uC * (1.35 + .35 * sin(uTiempo * 1.4 + fila)), hallada) * letra * renglon;
       #else
         vec3 c = p * 5., celda = floor(c), f = abs(fract(c) - .5); float m = max(f.x, max(f.y, f.z));
         float via = smoothstep(.455, .485, m), on = step(.62, azar(celda + 2.)), ventana = step(.45, azar(floor(p * 34.))) * step(.25, fract(p.x * 34.)) * step(.25, fract(p.y * 34.));

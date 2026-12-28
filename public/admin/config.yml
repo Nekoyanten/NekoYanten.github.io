@@ -110,6 +110,29 @@ collections:
     widget: list
     required: false
     hint: Todas, separadas por comas. Son sus lunas en el sistema solar.
+  - name: planeta
+    label: Planeta
+    widget: select
+    required: false
+    value_type: number
+    hint: Su aspecto en el sistema solar. Si lo dejas vacío se elige según el orden.
+    options:
+      - label: Con anillo
+        value: 1
+      - label: Lava rosada
+        value: 2
+      - label: Red de luz
+        value: 3
+      - label: Continentes y ciudades
+        value: 4
+      - label: Luna con cráteres
+        value: 5
+      - label: Hielo
+        value: 6
+      - label: Circuitos
+        value: 7
+      - label: Líneas de texto
+        value: 8
   - name: demo
     label: Página para probarlo
     widget: string

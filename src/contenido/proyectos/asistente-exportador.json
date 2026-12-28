@@ -1,0 +1,32 @@
+{
+  "nombre": "Asistente para exportadores",
+  "nombre_en": "Export rules assistant",
+  "corto": "Asistente",
+  "corto_en": "Assistant",
+  "tipo": "Búsqueda con IA",
+  "tipo_en": "AI-powered search",
+  "texto": "Responde qué pide la norma para exportar, con el texto oficial y su artículo.",
+  "texto_en": "Answers what Colombian export rules require, with the official text and its article.",
+  "nota": "En un examen de 45 preguntas acertó 21 de 30 y rechazó bien 13 de 15.",
+  "nota_en": "On a 45-question test it got 21 of 30 right and correctly declined 13 of 15.",
+  "etiquetas": [
+    "Python",
+    "RAG",
+    "JavaScript"
+  ],
+  "tecnologias": [
+    "Python",
+    "RAG",
+    "JavaScript",
+    "Git y GitHub"
+  ],
+  "demo": "https://nekoyanten.github.io/asistente-exportador/",
+  "enlace": "https://github.com/Nekoyanten/asistente-exportador",
+  "captura": "/img/proyectos/asistente.webp",
+  "captura_en": "",
+  "alt": "Asistente respondiendo cuánto café se puede llevar en la maleta, con el texto oficial",
+  "alt_en": "Assistant, in Spanish, answering how much coffee fits in a suitcase, with the official text",
+  "visible": true,
+  "planeta": 8,
+  "orden": 3
+}

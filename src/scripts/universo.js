@@ -18,6 +18,7 @@ const MUNDOS = [
   { tipo: 4, colores: ['#2b2036', '#8a6f9c', '#dcc6e6'], luz: '#b79ad0' },
   { tipo: 5, colores: ['#3454b0', '#9db9ff', '#ffffff'], luz: '#9db9ff' },
   { tipo: 6, colores: ['#060a1c', '#16264f', '#5fd0ff'], luz: '#4f9dff' },
+  { tipo: 7, colores: ['#150d2b', '#3a2566', '#ffb84d'], luz: '#e0a33e' },
 ];
 
 export function crearUniverso(seccion, { quieto }) {
@@ -49,12 +50,15 @@ export function crearUniverso(seccion, { quieto }) {
   escena.add(sol, corona, brillo('#5a2bd6', 58, 0.38));
 
   // ---- Planetas ----
+  // Con más proyectos las órbitas se acercan, para que el sistema siga cabiendo.
+  const separacion = Math.min(3.5, 21 / Math.max(1, botonesP.length - 1));
   const planetas = botonesP.map((boton, i) => {
-    const mundo = MUNDOS[i % MUNDOS.length];
+    const cual = Number(boton.dataset.mundo) % MUNDOS.length;
+    const mundo = MUNDOS[cual];
     const radio = 1 + 0.2 * Number(boton.dataset.peso);
     const p = {
-      boton, radio, orbita: 7.2 + i * 3.5, angulo: i * 2.4 + 0.7, velocidad: 0.17 / (1 + i * 0.42), fuerza: 1,
-      lugar: new Vector3(), malla: new Mesh(esfera, materialPlaneta(mundo, i)),
+      boton, radio, orbita: 7.2 + i * separacion, angulo: i * 2.4 + 0.7, velocidad: 0.17 / (1 + i * 0.42), fuerza: 1,
+      lugar: new Vector3(), malla: new Mesh(esfera, materialPlaneta(mundo, cual)),
       halo: new Mesh(esfera, materialHalo(mundo.luz)), estela: null, anillo: null,
     };
     p.malla.scale.setScalar(radio);
@@ -78,7 +82,7 @@ export function crearUniverso(seccion, { quieto }) {
   });
 
   // ---- Cinturón de habilidades ----
-  const radioCinturon = 7.2 + planetas.length * 3.5 + 1.6;
+  const radioCinturon = 7.2 + (planetas.length - 1) * separacion + 5.1;
   const habilidades = botonesH.map((boton, i) => ({
     boton, usa: boton.dataset.usa.split(',').filter(Boolean).map(Number),
     angulo: (i / botonesH.length) * VUELTA, mezcla: 0, lugar: new Vector3(), fase: i * 1.7,

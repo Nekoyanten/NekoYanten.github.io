@@ -9,11 +9,14 @@ const barras = 'M4 13h4v8H4zM10 8h4v13h-4zM16 3h4v18h-4z';
 const red = 'M5 3a3 3 0 1 1-1 5.8v6.4a3 3 0 1 1-1 0V8.8A3 3 0 0 1 5 3Zm14 6a3 3 0 1 1-2.8 4H7.5v-1h8.7A3 3 0 0 1 19 9Z';
 const estrella = 'M12 1c.8 7 4 10.2 11 11-7 .8-10.2 4-11 11-.8-7-4-10.2-11-11 7-.8 10.2-4 11-11Z';
 
+const documento = 'M5 2h9l5 5v5.1a6 6 0 0 0-7.6 8.9H5a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2Zm2 6v1.5h7V8H7Zm0 4v1.5h4V12H7Zm9.5 1.5a4 4 0 0 1 3.3 6.2l2.4 2.4-1.2 1.2-2.4-2.4a4 4 0 1 1-2.1-7.4Zm0 1.7a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Z';
+
 // Una herramienta que no esté en el catálogo queda en 'software', con una estrella.
 export const GRUPOS = ['ia', 'datos', 'software'];
 const catalogo = [
   { nombre: 'scikit-learn', patron: /scikit/i, grupo: 'ia', icono: siScikitlearn.path },
   { nombre: 'Machine Learning', patron: /machine learning/i, grupo: 'ia', icono: red },
+  { nombre: 'RAG', patron: /^rag$/i, grupo: 'ia', icono: documento },
   { nombre: 'VL-JEPA', patron: /jepa/i, grupo: 'ia', icono: estrella },
   { nombre: 'TensorFlow', patron: /tensorflow/i, grupo: 'ia', icono: siTensorflow.path },
   { nombre: 'PyTorch', patron: /pytorch/i, grupo: 'ia', icono: siPytorch.path },

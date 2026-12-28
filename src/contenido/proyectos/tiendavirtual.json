@@ -25,5 +25,6 @@
   "alt": "Caja de una tienda con cinco productos, el total y el cambio",
   "alt_en": "Store checkout with five products, the total and the change",
   "visible": true,
-  "orden": 6
+  "planeta": 6,
+  "orden": 7
 }

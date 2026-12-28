@@ -24,5 +24,6 @@
   "alt": "Tablero de GymYanten con la fuerza estimada en press de banca durante seis meses",
   "alt_en": "GymYanten dashboard showing estimated bench press strength over six months",
   "visible": true,
-  "orden": 5
+  "planeta": 5,
+  "orden": 6
 }
