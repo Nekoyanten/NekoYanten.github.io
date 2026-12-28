@@ -9,6 +9,7 @@ if (!quieto) {
   gsap.timeline({ defaults: { ease: 'power3.out' } })
     .fromTo('[data-titulo] path', { opacity: 0, yPercent: 12 }, { opacity: 1, yPercent: 0, duration: 1.1, stagger: 0.07 })
     .fromTo('[data-foto] img', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.1 }, 0.35)
+    .to('.luz', { opacity: 1, duration: 0.8 }, 1.4) // cuando la foto ya está en su lugar
     .to('.portada div[data-entrada]', { opacity: 1, duration: 0.7 }, 0.8);
 
   // Profundidad: al bajar, el título se retrasa respecto a la foto.

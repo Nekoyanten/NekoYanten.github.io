@@ -468,13 +468,13 @@ singletons:
   - name: foto_portada
     label: Foto principal
     widget: image
-    hint: Con el fondo ya quitado (PNG o WebP transparente).
+    hint: Con el fondo ya quitado (PNG o WebP transparente), 1700×1750 px.
     media_folder: /public/img/subidas
     public_folder: /img/subidas
   - name: foto_contacto
     label: Foto de contacto
     widget: image
-    hint: Vertical.
+    hint: Vertical, 800×1000 px.
     media_folder: /public/img/subidas
     public_folder: /img/subidas
   - name: cv

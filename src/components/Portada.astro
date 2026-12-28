@@ -15,8 +15,8 @@ const cvEnOtroIdioma = idioma !== 'es' && !general[`cv_${idioma}`];
       </svg>
     </h1>
     <div class="foto" data-foto style={`--foto: url(${general.foto_portada})`}>
-      <img src={general.foto_portada} alt={t.altFoto} width="850" height="875" fetchpriority="high" data-entrada />
-      <i class="luz" aria-hidden="true"></i>
+      <img src={general.foto_portada} alt={t.altFoto} width="1360" height="1400" fetchpriority="high" data-entrada />
+      <i class="luz" aria-hidden="true" data-entrada></i>
     </div>
 
     <div class="izquierda" data-entrada>
@@ -49,7 +49,7 @@ const cvEnOtroIdioma = idioma !== 'es' && !general[`cv_${idioma}`];
   .foto { position: relative; grid-area: 1 / 2 / 3 / 3; align-self: end; width: min(124%, max(380px, (100svh - 66px - var(--alto) * .2) * .92)); margin: calc(var(--alto) * .16) 0 0; justify-self: center; }
   .foto img { width: 100%; height: auto; filter: grayscale(.7) contrast(1.12) brightness(.9); mask: linear-gradient(#000 72%, transparent 99%), linear-gradient(90deg, transparent, #000 14%); mask-composite: intersect; }
   /* Luz violeta a los lados, recortada con la silueta de la foto. */
-  .luz { position: absolute; inset: 0; mix-blend-mode: color-dodge; background: linear-gradient(90deg, rgb(140 60 255 / .7) 8%, transparent 42%, transparent 62%, rgb(124 70 255 / .5) 94%), linear-gradient(transparent 60%, rgb(124 60 255 / .4)); mask: var(--foto) center / 100% 100%, linear-gradient(#000 66%, transparent 96%), linear-gradient(90deg, transparent, #000 18%); mask-composite: intersect; }
+  .luz { position: absolute; inset: 0; mix-blend-mode: screen; background: linear-gradient(90deg, rgb(140 60 255 / .5) 8%, transparent 46%, transparent 60%, rgb(124 70 255 / .42) 94%), linear-gradient(transparent 60%, rgb(124 60 255 / .22)); mask: var(--foto) center / 100% 100%, linear-gradient(#000 66%, transparent 96%), linear-gradient(90deg, transparent, #000 18%); mask-composite: intersect; }
   .izquierda { grid-area: 2 / 1; padding: 1.8rem 0 2.8rem; position: relative; }
   .lado { grid-area: 2 / 3; padding: 1.8rem 0 2.8rem 1.5rem; position: relative; }
   .cargo { color: var(--acento); font-weight: 600; }
