@@ -12,6 +12,14 @@
     "SQL",
     "Excel"
   ],
+  "tecnologias": [
+    "Python",
+    "SQL",
+    "pandas",
+    "Excel",
+    "JavaScript",
+    "Git y GitHub"
+  ],
   "demo": "https://nekoyanten.github.io/exportaciones-narino/",
   "enlace": "https://github.com/Nekoyanten/exportaciones-narino",
   "captura": "/img/proyectos/exportaciones-es.webp",

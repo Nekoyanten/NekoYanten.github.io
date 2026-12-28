@@ -1,5 +1,5 @@
 {
-  "nombre": "GymYanten",
+  "nombre": "GymYantén",
   "nombre_en": "",
   "tipo": "Gestión de gimnasio",
   "tipo_en": "Gym management",
@@ -12,11 +12,17 @@
     "ASP.NET Core",
     "SQL Server"
   ],
+  "tecnologias": [
+    "C#",
+    "SQL",
+    "Docker",
+    "Git y GitHub"
+  ],
   "enlace": "https://github.com/Nekoyanten/GymYanten",
   "captura": "/img/proyectos/gym.webp",
   "captura_en": "",
-  "alt": "Tablero de GymYanten con la fuerza estimada en press de banca durante seis meses",
-  "alt_en": "GymYanten dashboard showing estimated bench press strength over six months",
+  "alt": "Tablero de GymYantén con la fuerza estimada en press de banca durante seis meses",
+  "alt_en": "GymYantén dashboard showing estimated bench press strength over six months",
   "visible": true,
   "orden": 5
 }

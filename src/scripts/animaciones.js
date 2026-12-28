@@ -24,48 +24,55 @@ if (!quieto && matchMedia('(hover: hover)').matches) {
   addEventListener('pointermove', (e) => { cursor.style.opacity = 1; moverX(e.clientX); moverY(e.clientY); });
 }
 
-// ---- Flores ----
+// ---- Flores de datos ----
 const flores = new Map();
-document.querySelectorAll('[data-flor]').forEach((canvas) => flores.set(canvas, { flor: crearFlor(canvas), visible: false, vista: false }));
+document.querySelectorAll('[data-flor]').forEach((canvas) => flores.set(canvas, { flor: crearFlor(canvas), visible: false }));
 
 if (quieto) {
-  flores.forEach(({ flor }) => { flor.orden = 1; flor.dibujar(0, true); });
+  flores.forEach(({ flor }) => { flor.quieta = true; flor.dibujar(0, true); });
 } else {
   // Solo se dibujan las flores que están en pantalla.
   const observador = new IntersectionObserver((entradas) => {
-    entradas.forEach(({ target, isIntersecting }) => {
-      const dato = flores.get(target);
-      dato.visible = isIntersecting;
-      if (isIntersecting && !dato.vista) {
-        dato.vista = true;
-        gsap.to(dato.flor, { orden: 1, duration: 3.2, ease: 'power1.inOut', delay: 0.3 });
-      }
-    });
+    entradas.forEach(({ target, isIntersecting }) => { flores.get(target).visible = isIntersecting; });
   }, { rootMargin: '-40px' });
   flores.forEach((_, canvas) => observador.observe(canvas));
   gsap.ticker.add((segundos) => flores.forEach(({ flor, visible }) => { if (visible) flor.dibujar(segundos); }));
 }
 
-// ---- Pasos del proceso: cada uno ilumina su pétalo ----
-const principal = flores.get(document.querySelector('#flor-proceso'))?.flor;
+// ---- Pasos del proceso: cada uno les da otra forma a los mismos puntos ----
+const lienzo = document.querySelector('#flor-proceso');
+const principal = flores.get(lienzo)?.flor;
+const lectura = document.querySelector('[data-lectura]');
+const textoFlor = lectura?.textContent;
 const pasos = [...document.querySelectorAll('[data-paso]')];
-let elegido = -1;
+const EXPLORAR = 2, COMUNICAR = 4; // los pasos que muestran cifras por mes
 
-function iluminar(i) {
-  principal.activo = i;
-  pasos.forEach((paso, n) => paso.classList.toggle('activo', n === i));
-  if (quieto) principal.dibujar(0, true);
+function textoDelPaso() {
+  if (principal.paso === COMUNICAR) return textoFlor;
+  if (principal.paso === EXPLORAR) return lectura.dataset.barras;
+  return pasos[principal.paso].querySelector('p').textContent;
 }
 
 pasos.forEach((paso, i) => {
-  const boton = paso.querySelector('button');
-  paso.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') iluminar(i); });
-  paso.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') iluminar(elegido); });
-  boton.addEventListener('focus', () => { if (boton.matches(':focus-visible')) iluminar(i); });
-  boton.addEventListener('blur', () => iluminar(elegido));
-  boton.addEventListener('click', () => {
-    elegido = elegido === i ? -1 : i;
-    pasos.forEach((p, n) => p.querySelector('button').setAttribute('aria-pressed', n === elegido));
-    iluminar(elegido);
+  paso.querySelector('button').addEventListener('click', () => {
+    pasos.forEach((p, n) => {
+      p.classList.toggle('activo', n === i);
+      p.querySelector('button').setAttribute('aria-pressed', n === i);
+    });
+    principal.ir(i);
+    lectura.textContent = textoDelPaso();
+    if (innerWidth <= 760) lienzo.scrollIntoView({ block: 'nearest' }); // en el celular la flor va debajo
+    if (quieto) principal.dibujar(0, true);
   });
 });
+
+// Al señalar o tocar un pétalo se lee su mes.
+function leerMes(e) {
+  const caja = lienzo.getBoundingClientRect();
+  const mes = e.type === 'pointerleave' ? -1 : principal.mesEn(e.clientX - caja.left, e.clientY - caja.top);
+  if (mes === principal.activo) return;
+  principal.activo = mes;
+  lectura.textContent = mes === -1 ? textoDelPaso() : document.querySelectorAll('[data-mes]')[mes].dataset.mes;
+  if (quieto) principal.dibujar(0, true);
+}
+if (lienzo) ['pointermove', 'pointerdown', 'pointerleave'].forEach((tipo) => lienzo.addEventListener(tipo, leerMes));

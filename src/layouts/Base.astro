@@ -17,12 +17,14 @@ const url = (ruta) => new URL(ruta, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{meta.titulo}</title>
     <meta name="description" content={meta.descripcion} />
+    <meta name="author" content="Nicolas Yantén" />
     <meta name="theme-color" content="#11433f" />
     <link rel="canonical" href={url(idioma.ruta)} />
     {idiomas.map((i) => <link rel="alternate" hreflang={i.codigo} href={url(i.ruta)} />)}
     <link rel="alternate" hreflang="x-default" href={url('/')} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nicolas Yantén" />
     <meta property="og:title" content={meta.titulo} />
     <meta property="og:description" content={meta.descripcion} />
     <meta property="og:url" content={url(idioma.ruta)} />

@@ -1,63 +1,195 @@
 ---
-import { siGithub } from 'simple-icons';
+import { siGithub, siWhatsapp } from 'simple-icons';
 import Estrella from './Estrella.astro';
 import Flor from './Flor.astro';
 import { general as contacto, campo } from '../datos/contenido.js';
 const { t, idioma } = Astro.props;
+const f = t.formulario;
 const sinProtocolo = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+// Un celular colombiano escrito sin indicativo recibe el 57.
+const digitos = (contacto.celular ?? '').replace(/\D/g, '');
+const numero = /^3\d{9}$/.test(digitos) ? `57${digitos}` : digitos;
+const whatsapp = numero && `https://wa.me/${numero}?text=${encodeURIComponent(t.saludo)}`;
+const destino = contacto.formulario || contacto.correo;
+const campos = [
+  { id: 'nombre', name: 'name', etiqueta: f.nombre, error: f.errorNombre, tipo: 'text', autocomplete: 'name', max: 80 },
+  { id: 'correo', name: 'email', etiqueta: f.correo, error: f.errorCorreo, tipo: 'email', autocomplete: 'email', max: 120 },
+  { id: 'mensaje', name: 'message', etiqueta: f.mensaje, error: f.errorMensaje, max: 2000 },
+];
 ---
 <section id="contacto">
   <div class="cuerpo">
-    <h2>{t.titulo} <span>{t.firma}</span></h2>
-    <div class="mensaje">
+    <div class="datos">
+      <h2>{t.titulo} <span>{t.firma}</span></h2>
       <h3>{campo(contacto, 'estado', idioma)}</h3>
       <p>{campo(contacto, 'invitacion', idioma)}</p>
-      <a class="boton" href={`mailto:${contacto.correo}?subject=${encodeURIComponent(t.asunto)}`}>{t.boton} <Estrella /></a>
-    </div>
-    <ul>
-      <li>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg>
-        <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d={siGithub.path} /></svg>
-        <a href={contacto.github}>{sinProtocolo(contacto.github)}</a>
-      </li>
-      {contacto.linkedin && (
+      <ul>
+        {numero && (
+          <li>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path} /></svg>
+            <a href={whatsapp}>{t.whatsapp}</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" /></svg>
+            <a href={`tel:+${numero}`} aria-label={`${t.llamar} ${contacto.celular}`}>{contacto.celular}</a>
+          </li>
+        )}
         <li>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h18v18H3zM8 10v7M8 7v.5M12 17v-7m0 3c0-4 5-4 5 0v4" /></svg>
-          <a href={contacto.linkedin}>{sinProtocolo(contacto.linkedin)}</a>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg>
+          <a href={`mailto:${contacto.correo}?subject=${encodeURIComponent(t.asunto)}`}>{contacto.correo}</a>
         </li>
-      )}
-    </ul>
+        <li>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d={siGithub.path} /></svg>
+          <a href={contacto.github}>{sinProtocolo(contacto.github)}</a>
+        </li>
+        {contacto.linkedin && (
+          <li>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h18v18H3zM8 10v7M8 7v.5M12 17v-7m0 3c0-4 5-4 5 0v4" /></svg>
+            <a href={contacto.linkedin}>{sinProtocolo(contacto.linkedin)}</a>
+          </li>
+        )}
+      </ul>
+    </div>
+
+    <form action={`https://formsubmit.co/${destino}`} method="post" data-formulario data-ajax={`https://formsubmit.co/ajax/${destino}`}
+      data-correo={contacto.correo} data-asunto={t.asunto} data-enviando={f.enviando} data-gracias={f.gracias}>
+      <input type="hidden" name="_subject" value={t.asunto} />
+      <input type="hidden" name="_template" value="table" />
+      <p class="trampa" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" /></p>
+      {campos.map((c) => (
+        <div class="campo">
+          <label for={`campo-${c.id}`}>{c.etiqueta}</label>
+          {c.tipo
+            ? <input id={`campo-${c.id}`} name={c.name} type={c.tipo} autocomplete={c.autocomplete} maxlength={c.max} required aria-invalid="false" />
+            : <textarea id={`campo-${c.id}`} name={c.name} rows="5" minlength="10" maxlength={c.max} required aria-invalid="false"></textarea>}
+          <p class="error" id={`error-${c.id}`} hidden>{c.error}</p>
+        </div>
+      ))}
+      <button class="boton principal" type="submit"><span data-texto>{f.enviar}</span> <Estrella /></button>
+      <p class="privacidad">{f.privacidad}</p>
+      <p class="resultado bien" role="status" tabindex="-1" data-bien></p>
+      <div class="resultado mal" role="alert" data-mal>
+        <div hidden>
+          <p>{f.fallo}</p>
+          <p><a data-respaldo href={`mailto:${contacto.correo}`}>{f.porCorreo}</a>{numero && <a data-respaldo-whatsapp href={whatsapp}>{t.whatsapp}</a>}</p>
+        </div>
+      </div>
+    </form>
+
     <div class="retrato">
       <img src={contacto.foto_contacto} alt={t.altFoto} loading="lazy" />
-      <div class="flor"><Flor puntos={1300} /></div>
+      <div class="flor"><Flor /></div>
     </div>
   </div>
-  <p class="cierre">{t.cierre} <Estrella /></p>
+  <footer>© {new Date().getFullYear()} Nicolas Yantén <Estrella /> {t.cierre}</footer>
 </section>
 
+<script>
+  const formulario = document.querySelector('[data-formulario]');
+  const campos = [...formulario.querySelectorAll('[required]')];
+  const boton = formulario.querySelector('[type=submit]');
+  const texto = boton.querySelector('[data-texto]');
+  const bien = formulario.querySelector('[data-bien]');
+  const mal = formulario.querySelector('[data-mal] > div');
+  const { ajax, correo, asunto, enviando, gracias } = formulario.dataset;
+  formulario.noValidate = true; // los avisos son los de la página
+
+  function valido(campo) {
+    const valor = campo.value.trim();
+    if (campo.type === 'email') return campo.validity.valid && /^\S+@\S+\.\S{2,}$/.test(valor);
+    return valor.length >= (campo.name === 'message' ? 10 : 2);
+  }
+  // El aviso se enlaza al campo solo mientras se ve; si no, los lectores lo leerían siempre.
+  function revisar(campo) {
+    const error = campo.parentElement.querySelector('.error');
+    const ok = valido(campo);
+    campo.setAttribute('aria-invalid', !ok);
+    error.hidden = ok;
+    if (ok) campo.removeAttribute('aria-describedby');
+    else campo.setAttribute('aria-describedby', error.id);
+    return ok;
+  }
+  campos.forEach((campo) => {
+    campo.addEventListener('blur', () => { if (campo.value) revisar(campo); });
+    campo.addEventListener('input', () => { bien.textContent = ''; if (campo.getAttribute('aria-invalid') === 'true') revisar(campo); });
+  });
+
+  let ocupado = false;
+  formulario.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (ocupado) return;
+    bien.textContent = '';
+    mal.hidden = true;
+    const errados = campos.filter((campo) => !revisar(campo));
+    if (errados.length) { errados[0].focus(); return; }
+
+    const datos = Object.fromEntries([...new FormData(formulario)].map(([k, v]) => [k, v.trim()]));
+    const etiqueta = texto.textContent;
+    ocupado = true;
+    boton.setAttribute('aria-disabled', 'true');
+    texto.textContent = enviando;
+    try {
+      const respuesta = await fetch(ajax, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(datos),
+        signal: AbortSignal.timeout(20_000),
+      });
+      const resultado = await respuesta.json();
+      if (!respuesta.ok || String(resultado.success) !== 'true') throw new Error(resultado.message);
+      formulario.reset();
+      bien.textContent = gracias.replace('{nombre}', datos.name).replace('{correo}', datos.email);
+      bien.focus();
+    } catch {
+      // No se borra nada: el mensaje escrito pasa al correo o a WhatsApp.
+      const cuerpo = `${datos.message}\n\n${datos.name}\n${datos.email}`;
+      mal.querySelector('[data-respaldo]').href = `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+      const whatsapp = mal.querySelector('[data-respaldo-whatsapp]');
+      if (whatsapp) whatsapp.href = `${whatsapp.href.split('?')[0]}?text=${encodeURIComponent(cuerpo)}`;
+      mal.hidden = false;
+    }
+    ocupado = false;
+    boton.removeAttribute('aria-disabled');
+    texto.textContent = etiqueta;
+  });
+</script>
+
 <style>
-  .cuerpo { display: grid; grid-template-columns: 1.1fr 1.1fr 1.15fr .85fr; padding: 2.2rem 0 0; }
+  .cuerpo { display: grid; grid-template-columns: 1.15fr 1.5fr .85fr; padding: 2.2rem 0 0; }
   .cuerpo > * { padding: 0 var(--margen) 2rem; }
-  .mensaje, ul { border-left: 1px solid var(--linea); }
-  h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 300; text-transform: uppercase; color: var(--claro); }
+  h2 { margin-bottom: 1.6rem; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 300; text-transform: uppercase; color: var(--claro); }
   h2 span { display: block; font: 400 clamp(4.5rem, 7vw, 6rem)/.9 var(--cursiva); text-transform: none; color: var(--acento); }
   h3 { font-size: 1.2rem; color: var(--claro); }
-  .mensaje p { margin: .7rem 0 1.4rem; color: var(--suave); }
-  li { display: flex; align-items: center; gap: .8rem; padding: .7rem 0; }
+  .datos p { margin: .5rem 0 1.1rem; color: var(--suave); }
+  li { display: flex; align-items: center; gap: .8rem; padding: .55rem 0; }
   li a { overflow-wrap: anywhere; line-height: 1.35; }
-  svg { flex: none; color: var(--acento); }
-  .boton svg { color: inherit; }
-  .retrato { position: relative; z-index: 1; padding: 0 var(--margen) 0 0; margin-bottom: -2rem; }
+  li svg { flex: none; color: var(--acento); }
+
+  form { position: relative; border-left: 1px solid var(--linea); }
+  .campo { margin-bottom: 1rem; }
+  label { display: block; margin-bottom: .35rem; color: var(--claro); font-weight: 500; }
+  input, textarea { width: 100%; min-height: 46px; padding: .6rem .85rem; border: 1px solid #8fb3ab; border-radius: 4px; background: rgb(3 24 26 / .55); color: var(--claro); font: inherit; }
+  textarea { display: block; min-height: 8.5rem; resize: vertical; }
+  :is(input, textarea):focus-visible { outline-offset: 1px; }
+  [aria-invalid='true'] { border-color: #ffb4a2; box-shadow: inset 3px 0 #ffb4a2; }
+  .error { margin-top: .35rem; color: #ffc4b5; font-size: .93rem; line-height: 1.4; }
+  .trampa { position: absolute; left: -200vw; }
+  form .boton { font: 500 1rem/1.2 var(--sans); cursor: pointer; }
+  .boton[aria-disabled='true'] { opacity: .65; cursor: progress; }
+  .privacidad { margin-top: .8rem; color: var(--suave); font-size: .88rem; line-height: 1.45; }
+  .resultado:not(:empty):not(:has(> [hidden])) { margin-top: 1rem; padding: .8rem 1rem; background: var(--panel); border-left: 3px solid var(--acento); color: var(--claro); }
+  .resultado:focus { outline: 0; }
+  .mal:not(:has(> [hidden])) { border-color: #ffb4a2 !important; }
+  .mal a { display: inline-block; margin: .4rem 1.2rem 0 0; text-decoration: underline; text-underline-offset: .3em; }
+
+  .retrato { position: relative; z-index: 1; align-self: end; padding: 0 var(--margen) 0 0; margin-bottom: -2rem; }
   .retrato img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--linea); filter: grayscale(1) contrast(1.08) brightness(1); }
   .flor { position: absolute; width: 230px; right: -80px; bottom: -70px; pointer-events: none; }
-  .cierre { display: flex; align-items: center; justify-content: center; gap: .9rem; padding: .9rem; background: var(--profundo); color: var(--claro); }
-  @media (max-width: 1100px) {
-    .cuerpo { grid-template-columns: 1fr 1fr; }
-    ul { border: 0; }
-    .retrato { width: 260px; padding: 0; margin-left: var(--margen); }
+  footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .9rem; padding: .9rem; background: var(--profundo); color: var(--claro); }
+  @media (max-width: 1000px) {
+    .cuerpo { grid-template-columns: 1fr 1.2fr; }
+    .retrato { width: 240px; padding: 0; margin-left: var(--margen); }
   }
-  @media (max-width: 620px) { .cuerpo { grid-template-columns: minmax(0, 1fr); } .mensaje { border: 0; } }
+  @media (max-width: 720px) { .cuerpo { grid-template-columns: minmax(0, 1fr); } form { border: 0; } }
 </style>

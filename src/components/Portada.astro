@@ -8,7 +8,7 @@ const c = (nombre) => campo(general, nombre, idioma);
 const cvEnOtroIdioma = idioma !== 'es' && !general[`cv_${idioma}`];
 ---
 <section class="portada" id="inicio">
-  <div class="flor derecha"><Flor puntos={1500} /></div>
+  <div class="flor derecha"><Flor /></div>
 
   <div class="escena">
     <h1>
@@ -25,7 +25,7 @@ const cvEnOtroIdioma = idioma !== 'es' && !general[`cv_${idioma}`];
       <p class="cargo">{c('cargo')}</p>
       <p class="frase">{c('frase')}</p>
       <div class="botones">
-        <a class="boton principal" href={c('cv')} download>{t.cv} {cvEnOtroIdioma && t.cvOtroIdioma} <Estrella /></a>
+        <a class="boton principal" href={c('cv')} download="CV - Nicolas Yantén.pdf">{t.cv} {cvEnOtroIdioma && t.cvOtroIdioma} <Estrella /></a>
         <a class="boton" href="#proyectos">{t.proyectos}</a>
       </div>
     </div>

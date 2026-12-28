@@ -12,6 +12,11 @@
     "ASP.NET Core",
     "SQL Server"
   ],
+  "tecnologias": [
+    "C#",
+    "SQL",
+    "Git y GitHub"
+  ],
   "enlace": "https://github.com/Nekoyanten/TiendaVirtualYanten",
   "captura": "/img/proyectos/tienda.webp",
   "captura_en": "",

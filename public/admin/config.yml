@@ -95,6 +95,11 @@ collections:
     widget: list
     required: false
     hint: Hasta tres, separadas por comas.
+  - name: tecnologias
+    label: Herramientas que usa
+    widget: list
+    required: false
+    hint: Todas, separadas por comas. Son las lunas del sistema solar.
   - name: demo
     label: Página para probarlo
     widget: string
@@ -454,6 +459,16 @@ singletons:
     label: Correo
     widget: string
     type: email
+  - name: celular
+    label: Celular
+    widget: string
+    required: false
+    hint: 'Con indicativo, por ejemplo: +57 300 123 4567. Si lo dejas vacío, no se muestran WhatsApp ni la llamada.'
+  - name: formulario
+    label: Clave del formulario
+    widget: string
+    required: false
+    hint: Opcional. El código que da FormSubmit para no exponer el correo en el formulario. Vacío, usa el correo.
   - name: github
     label: GitHub
     widget: string

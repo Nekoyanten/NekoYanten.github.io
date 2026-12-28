@@ -12,6 +12,15 @@
     "Supabase",
     "Django"
   ],
+  "tecnologias": [
+    "Python",
+    "pandas",
+    "SQL",
+    "Django",
+    "Supabase",
+    "ESP32",
+    "Git y GitHub"
+  ],
   "demo": "https://nekoyanten.github.io/IoT/",
   "enlace": "https://github.com/Nekoyanten/IoT",
   "captura": "/img/proyectos/iot.webp",

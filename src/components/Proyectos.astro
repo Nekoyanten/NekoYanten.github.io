@@ -3,26 +3,40 @@ import Titulo from './Titulo.astro';
 import Ilustracion from './Ilustracion.astro';
 import { proyectos, general, campo } from '../datos/contenido.js';
 const { t, idioma } = Astro.props;
-const DESTACADOS = 3; // los primeros ocupan todo el ancho
+const total = proyectos.length;
+const posicion = (n) => t.posicion.replace('{n}', n).replace('{total}', total);
 ---
-<section id="proyectos">
+<section id="proyectos" aria-roledescription={t.carrusel} aria-label={t.titulo}>
   <Titulo>{t.titulo}<a slot="lado" class="todos" href={general.github}>{t.todos}</a></Titulo>
-  <div class="rejilla">
+  <div class="controles" data-controles>
+    <button type="button" class="flecha" data-mover="-1" aria-label={t.anterior}>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <button type="button" class="flecha" data-mover="1" aria-label={t.siguiente}>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+    <div class="puntos" role="group" aria-label={t.elegir}>
+      {proyectos.map((p, i) => <button type="button" data-ir={i} aria-label={campo(p, 'nombre', idioma)} aria-current={i === 0 ? 'true' : undefined}></button>)}
+    </div>
+    <p class="cuenta" aria-hidden="true" data-cuenta>{posicion(1)}</p>
+  </div>
+  <p class="oculto" role="status" data-aviso></p>
+  <div class="carril" data-carril tabindex="0" role="group" aria-label={t.titulo}>
     {proyectos.map((p, i) => {
       const c = (nombre) => campo(p, nombre, idioma);
       return (
-        <article class={i < DESTACADOS ? 'destacado' : ''}>
+        <article id={`proyecto-${i + 1}`} role="group" aria-roledescription={t.diapositiva} aria-label={posicion(i + 1)} data-nombre={c('nombre')}>
           <div class="imagen">
-            {p.captura ? <img src={c('captura')} alt={c('alt') || c('nombre')} loading="lazy" /> : <Ilustracion id={i < DESTACADOS ? 'ritmo' : 'flor'} />}
+            {p.captura ? <img src={c('captura')} alt={c('alt') || c('nombre')} width="1600" height="1000" loading="lazy" draggable="false" /> : <Ilustracion id="ritmo" />}
           </div>
           <div class="info">
             <p class="tipo">{c('tipo')}</p>
             <h3>{c('nombre')}</h3>
-            <p class="texto">{c('texto')}</p>
+            <p>{c('texto')}</p>
             {c('nota') && <p class="nota">{c('nota')}</p>}
             <ul class="etiquetas">{(p.etiquetas ?? []).flatMap((e) => e.split(',')).map((e) => <li>{e.trim()}</li>)}</ul>
             <p class="enlaces">
-              {p.demo && <a class={i < DESTACADOS ? 'boton principal' : 'codigo'} href={p.demo}>{t.probar}<span class="oculto">: {c('nombre')}</span></a>}
+              {p.demo && <a class="boton principal" href={p.demo}>{t.probar}<span class="oculto">: {c('nombre')}</span></a>}
               {p.enlace && <a class="codigo" href={p.enlace}>{t.codigo}<span class="oculto">: {c('nombre')}</span></a>}
             </p>
           </div>
@@ -32,26 +46,107 @@ const DESTACADOS = 3; // los primeros ocupan todo el ancho
   </div>
 </section>
 
+<script>
+  // Carrusel: el desplazamiento es el nativo (dedo, rueda, teclado). Aquí solo van
+  // las flechas, los puntos y los enlaces "#proyecto-3" que llegan de otras secciones.
+  const seccion = document.querySelector('#proyectos');
+  const carril = seccion.querySelector('[data-carril]');
+  const fichas = [...carril.children];
+  const flechas = [...seccion.querySelectorAll('[data-mover]')];
+  const puntos = [...seccion.querySelectorAll('[data-ir]')];
+  const cuenta = seccion.querySelector('[data-cuenta]');
+  const aviso = seccion.querySelector('[data-aviso]');
+  let destino = null; // ficha hacia la que ya va el carril
+  let asentada = 0;
+
+  const distancia = (f) => f.getBoundingClientRect().left + f.offsetWidth / 2 - carril.getBoundingClientRect().left - carril.clientWidth / 2;
+  const cercana = () => fichas.reduce((mejor, f, i) => (Math.abs(distancia(f)) < Math.abs(distancia(fichas[mejor])) ? i : mejor), 0);
+
+  function marcar(i) {
+    puntos.forEach((p, n) => (n === i ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
+    flechas[0].setAttribute('aria-disabled', i === 0);
+    flechas[1].setAttribute('aria-disabled', i === fichas.length - 1);
+    cuenta.textContent = fichas[i].getAttribute('aria-label');
+  }
+  function mover(i, suave = true) {
+    const final = Math.max(0, Math.min(fichas.length - 1, i));
+    marcar(final);
+    if (Math.abs(distancia(fichas[final])) < 2) return;
+    destino = final;
+    // Posición absoluta: un movimiento relativo se detendría en cada ficha intermedia.
+    carril.scrollTo({ left: carril.scrollLeft + distancia(fichas[final]), behavior: suave ? 'auto' : 'instant' });
+  }
+  function asentar() {
+    const i = cercana();
+    if (destino !== null && i !== destino) return; // es el final de un movimiento anterior
+    destino = null;
+    marcar(i);
+    if (i !== asentada) aviso.textContent = `${fichas[i].dataset.nombre}. ${fichas[i].getAttribute('aria-label')}`;
+    asentada = i;
+  }
+
+  flechas.forEach((f) => f.addEventListener('click', () => mover((destino ?? cercana()) + Number(f.dataset.mover))));
+  puntos.forEach((p, i) => p.addEventListener('click', () => mover(i)));
+
+  // Un gesto de la persona siempre manda sobre un movimiento en curso.
+  ['pointerdown', 'wheel', 'keydown'].forEach((tipo) => carril.addEventListener(tipo, () => { destino = null; }, { passive: true }));
+  let cuadro = 0, espera = 0;
+  carril.addEventListener('scroll', () => {
+    if (destino === null) { cancelAnimationFrame(cuadro); cuadro = requestAnimationFrame(() => { if (destino === null) marcar(cercana()); }); }
+    if (!('onscrollend' in window)) { clearTimeout(espera); espera = setTimeout(asentar, 150); }
+  }, { passive: true });
+  carril.addEventListener('scrollend', asentar);
+  new ResizeObserver(() => { if (destino === null) carril.scrollTo({ left: fichas[asentada].offsetLeft - (carril.clientWidth - fichas[asentada].offsetWidth) / 2, behavior: 'instant' }); }).observe(carril);
+
+  document.addEventListener('click', (e) => {
+    const enlace = e.target.closest('a[href^="#proyecto-"]');
+    const i = enlace ? fichas.findIndex((f) => `#${f.id}` === enlace.hash) : -1;
+    if (i === -1) return;
+    e.preventDefault();
+    seccion.scrollIntoView();
+    mover(i, false);
+    fichas[i].querySelector('a')?.focus({ preventScroll: true });
+  });
+  marcar(0);
+</script>
+
 <style>
   .todos, .codigo { text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: .35em; }
-  .rejilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden; }
-  article { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.4rem; margin-left: -1px; border: solid var(--linea); border-width: 1px 0 0 1px; }
-  .destacado { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.4rem, 4vw, 3.5rem); align-items: center; padding: var(--margen); }
+  .controles { display: none; align-items: center; gap: .6rem; padding: 0 var(--margen) 1.1rem; }
+  :global(.js) .controles { display: flex; }
+  .flecha { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--claro); border-radius: 50%; background: none; color: var(--claro); cursor: pointer; transition: background .2s, color .2s; touch-action: manipulation; }
+  .flecha:hover { background: var(--acento); border-color: var(--acento); color: var(--fondo); }
+  .flecha[aria-disabled='true'] { opacity: .4; background: none; border-color: var(--claro); color: var(--claro); cursor: default; }
+  .puntos { display: flex; margin-left: .6rem; }
+  .puntos button { height: 28px; width: 26px; padding: 9px 8px; border: 0; background: none; cursor: pointer; transition: width .25s; touch-action: manipulation; }
+  .puntos button::before { content: ''; display: block; height: 10px; border-radius: 9px; border: 1.5px solid var(--claro); }
+  .puntos button:hover::before { background: var(--linea); }
+  .puntos button[aria-current] { width: 44px; }
+  .puntos button[aria-current]::before { background: var(--acento); border-color: var(--acento); }
+  .cuenta { margin-left: auto; color: var(--suave); font-variant-numeric: tabular-nums; }
+
+  .carril { position: relative; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x pan-y pinch-zoom; }
+  .carril::-webkit-scrollbar { display: none; }
+  .carril:focus-visible { outline-offset: -3px; }
+  article { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.4rem, 4vw, 3.5rem); align-items: center; padding: .4rem var(--margen) var(--margen); }
   .imagen { overflow: hidden; border-radius: 4px; background: var(--panel); aspect-ratio: 16 / 10; }
-  .destacado .imagen { aspect-ratio: 16 / 8.5; }
   .imagen > :global(*) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .info { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+  .info { display: flex; flex-direction: column; align-items: flex-start; }
   .tipo { color: var(--suave); font-size: .95rem; }
-  h3 { margin: .1rem 0 .5rem; font-size: 1.25rem; color: var(--claro); }
-  .destacado h3 { margin: .3rem 0 1rem; font: 400 clamp(1.8rem, 3.3vw, 2.7rem)/1.1 var(--serif); }
+  h3 { margin: .3rem 0 1rem; font: 400 clamp(1.6rem, 3.3vw, 2.7rem)/1.1 var(--serif); color: var(--claro); }
   .nota { margin-top: .9rem; color: var(--suave); font-size: .95rem; }
-  .etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.1rem 0 1rem; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.1rem 0 1.2rem; }
   .etiquetas li { padding: .2rem .65rem; background: var(--panel); border: 1px solid var(--linea); font-size: .85rem; }
-  .enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.3rem; margin-top: auto; }
-  @media (max-width: 1000px) {
-    .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.3rem; }
+  @media (prefers-reduced-motion: no-preference) { .carril { scroll-behavior: smooth; } }
+  @media (max-width: 760px) {
+    article { grid-template-columns: minmax(0, 1fr); align-content: start; flex-basis: 90%; padding-inline: .55rem; }
+    article:first-child { margin-left: 5%; }
+    article:last-child { margin-right: 5%; }
+    .cuenta { white-space: nowrap; }
+    .puntos { margin-left: 0; }
+    .puntos button { width: 24px; padding-inline: 7px; }
+    .puntos button[aria-current] { width: 32px; }
   }
-  @media (max-width: 620px) {
-    .rejilla, .destacado { grid-template-columns: minmax(0, 1fr); }
-  }
+  @media (max-width: 480px) { .cuenta { display: none; } }
 </style>

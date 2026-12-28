@@ -12,6 +12,12 @@
     "PostgreSQL",
     "Docker"
   ],
+  "tecnologias": [
+    "PHP",
+    "SQL",
+    "Docker",
+    "Git y GitHub"
+  ],
   "enlace": "https://github.com/Nekoyanten/market--app",
   "captura": "/img/proyectos/market.webp",
   "captura_en": "",

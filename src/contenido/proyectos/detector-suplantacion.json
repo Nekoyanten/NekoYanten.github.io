@@ -12,6 +12,14 @@
     "scikit-learn",
     "JavaScript"
   ],
+  "tecnologias": [
+    "Python",
+    "pandas",
+    "scikit-learn",
+    "Machine Learning",
+    "JavaScript",
+    "Git y GitHub"
+  ],
   "demo": "https://nekoyanten.github.io/detector-suplantacion/",
   "enlace": "https://github.com/Nekoyanten/detector-suplantacion",
   "captura": "/img/proyectos/detector-es.webp",

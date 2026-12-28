@@ -1,18 +1,25 @@
 ---
 import Titulo from './Titulo.astro';
 import Flor from './Flor.astro';
-const { t } = Astro.props;
+import { meses, proyecto } from '../datos/flor.json';
+import { mesYAno } from '../datos/contenido.js';
+const { t, idioma } = Astro.props;
+const millones = (usd) => new Intl.NumberFormat(idioma, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(usd / 1e6);
+const filas = meses.map(({ mes, usd }) => ({ mes: mesYAno(`${mes}-01`, idioma), valor: millones(usd) }));
+const total = millones(meses.reduce((s, m) => s + m.usd, 0));
+const nota = t.flor.nota.replace('{desde}', filas[0].mes).replace('{hasta}', filas.at(-1).mes);
 ---
 <section id="proceso">
   <Titulo>{t.titulo}</Titulo>
   <div class="cuerpo">
-    <div>
+    <div class="pasos">
+      <p class="cita">{t.cita}</p>
       <ol>
         {t.pasos.map((p, i) => (
-          <li data-paso>
+          <li data-paso class:list={{ activo: i === t.pasos.length - 1 }}>
             <span class="numero" aria-hidden="true">{i + 1}</span>
             <div>
-              <h3><button type="button" aria-pressed="false">{p.nombre}</button></h3>
+              <h3><button type="button" aria-pressed={String(i === t.pasos.length - 1)}>{p.nombre}</button></h3>
               <p>{p.texto}</p>
             </div>
           </li>
@@ -20,29 +27,52 @@ const { t } = Astro.props;
       </ol>
       <p class="ayuda">{t.ayuda}</p>
     </div>
-    <div class="flor">
-      <Flor id="flor-proceso" puntos={9000} />
-      <p>{t.cita}</p>
-    </div>
+    <figure>
+      <Flor id="flor-proceso" detalle />
+      <figcaption>
+        <p class="lectura" data-lectura data-barras={t.flor.barras.replace('{total}', total)}>{t.flor.resumen.replace('{total}', total)}</p>
+        <p class="nota">{nota} <a href={proyecto}>{t.flor.fuente}</a></p>
+        <details>
+          <summary>{t.flor.tabla}</summary>
+          <table>
+            <thead><tr><th scope="col">{t.flor.mes}</th><th scope="col">{t.flor.valor}</th></tr></thead>
+            <tbody>
+              {filas.map((f) => <tr data-mes={t.flor.lectura.replace('{mes}', f.mes).replace('{valor}', f.valor)}><td>{f.mes}</td><td>{f.valor}</td></tr>)}
+            </tbody>
+          </table>
+        </details>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
 <style>
   section { overflow: hidden; }
-  .cuerpo { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; padding: 0 0 2rem var(--margen); }
-  li { position: relative; display: grid; grid-template-columns: 2.4rem 1fr; padding: .6rem 0; }
-  .numero { font: 400 2rem/1 var(--serif); color: var(--suave); transition: color .2s; }
+  .cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1rem, 5vw, 4.5rem); align-items: center; padding: 0 var(--margen) 2.4rem; }
+  .cita { margin-bottom: 1.4rem; font: 400 clamp(1.6rem, 2.5vw, 2.1rem)/1.2 var(--serif); color: var(--claro); text-wrap: balance; }
+  li { position: relative; display: grid; grid-template-columns: 2.6rem 1fr; padding: .75rem .9rem; border-left: 2px solid transparent; }
+  li.activo { background: var(--panel); border-color: var(--acento); }
+  .numero { font: 400 2rem/1 var(--serif); color: var(--suave); }
   button { padding: 0; border: 0; background: none; color: var(--claro); font: 500 1.1rem/1.3 var(--sans); cursor: pointer; }
   button::after { content: ''; position: absolute; inset: 0; }
+  button:focus-visible { outline: 0; }
+  li:has(:focus-visible) { outline: 2px solid var(--acento); }
+  li:hover button, li.activo .numero, li.activo button { color: var(--acento); }
   li p { color: var(--suave); font-size: .97rem; line-height: 1.4; }
-  li.activo .numero, li.activo button { color: var(--acento); }
   .ayuda { margin-top: 1rem; font-size: .95rem; color: var(--suave); }
-  .flor { position: relative; align-self: center; }
-  .flor::before { content: ''; position: absolute; left: 4%; top: 50%; width: 118%; aspect-ratio: 1; translate: 0 -50%; border: 1px solid var(--linea); border-radius: 50%; }
-  .flor p { position: relative; margin: -1.5rem auto 0; max-width: 15rem; text-align: center; font: 400 1.25rem/1.3 var(--serif); color: var(--claro); }
-  @media (max-width: 620px) {
-    .cuerpo { grid-template-columns: minmax(0, 1fr); padding-right: var(--margen); }
-    .flor { order: -1; }
-    .flor::before { left: -9%; }
+  figure { margin: 0 auto; width: min(100%, 620px); }
+  figcaption { text-align: center; }
+  .lectura { min-height: 3.2em; font-size: 1.1rem; line-height: 1.45; color: var(--claro); }
+  .nota, details { font-size: .9rem; color: var(--suave); }
+  .nota a { text-decoration: underline; text-underline-offset: .3em; }
+  summary { display: inline-block; padding: .4rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .3em; }
+  table { margin: .4rem auto 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: .25rem 1rem; border-bottom: 1px solid var(--linea); text-align: left; font-weight: 400; }
+  :is(th, td):last-child { text-align: right; }
+  @media (max-width: 760px) {
+    .cuerpo { grid-template-columns: minmax(0, 1fr); }
+    li:not(.activo) p { display: none; }
+    li { padding-block: .55rem; }
+    .numero { font-size: 1.5rem; }
   }
 </style>
