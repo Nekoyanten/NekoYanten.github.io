@@ -15,7 +15,7 @@ const posicion = (n) => t.posicion.replace('{n}', n).replace('{total}', total);
       return (
         <article role="group" aria-roledescription={t.diapositiva} aria-label={`${posicion(i + 1)}: ${c('nombre')}`} data-ficha>
           <div class="imagen">
-            {p.captura ? <img src={c('captura')} alt={c('alt') || c('nombre')} width="1600" height="1000" loading="lazy" draggable="false" /> : <Ilustracion id="ritmo" />}
+            {p.captura ? <img src={c('captura')} alt={c('alt') || c('nombre')} width="1600" height="900" loading="lazy" draggable="false" /> : <Ilustracion id="ritmo" />}
           </div>
           <div class="info">
             <p class="tipo">{c('tipo')}</p>

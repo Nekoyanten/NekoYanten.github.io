@@ -24,10 +24,10 @@
   ],
   "demo": "https://nekoyanten.github.io/exportaciones-narino/",
   "enlace": "https://github.com/Nekoyanten/exportaciones-narino",
-  "captura": "/img/proyectos/exportaciones-es.webp",
-  "captura_en": "/img/proyectos/exportaciones-en.webp",
-  "alt": "Barras con los seis países que más compran: Estados Unidos 34,5 %, India 15,9 % y Bélgica 13,2 % van primero",
-  "alt_en": "Bar chart of the six largest buyers, led by the United States 34.5%, India 15.9% and Belgium 13.2%",
+  "captura": "/img/proyectos/exportaciones.webp",
+  "captura_en": "",
+  "alt": "Tablero de exportaciones: de cada 100 dólares que exporta Nariño, 64 los pagan tres países",
+  "alt_en": "Exports dashboard in Spanish: three countries pay 64 of every 100 dollars Nariño exports",
   "visible": true,
   "orden": 1
 }

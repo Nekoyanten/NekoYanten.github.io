@@ -24,10 +24,10 @@
   ],
   "demo": "https://nekoyanten.github.io/detector-suplantacion/",
   "enlace": "https://github.com/Nekoyanten/detector-suplantacion",
-  "captura": "/img/proyectos/detector-es.webp",
-  "captura_en": "/img/proyectos/detector-en.webp",
-  "alt": "Seis filas de bloques con el ritmo del dueño de una clave y tres, distintas, de otra persona",
-  "alt_en": "Six rows of blocks showing the owner's typing rhythm and three different ones from someone else",
+  "captura": "/img/proyectos/detector.webp",
+  "captura_en": "",
+  "alt": "Demostración del detector: diez registros del dueño de una clave, tres intentos de otra persona y la decisión de pedir verificación",
+  "alt_en": "Detector demo in Spanish: ten samples from the password owner, three attempts by someone else and the decision to ask for verification",
   "visible": true,
   "orden": 2
 }

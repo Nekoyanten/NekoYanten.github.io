@@ -41,7 +41,7 @@ const cuantos = (n) => (n === 0 ? t.ninguno : n === 1 ? t.uno : t.varios.replace
       const c = (nombre) => campo(p, nombre, idioma);
       return (
         <article data-ficha={`p${i}`} hidden>
-          {p.captura && <img src={c('captura')} alt={c('alt') || c('nombre')} width="1600" height="1000" loading="lazy" />}
+          {p.captura && <img src={c('captura')} alt={c('alt') || c('nombre')} width="1600" height="900" loading="lazy" />}
           <p class="tipo">{c('tipo')}</p>
           <h3>{c('nombre')}</h3>
           <p>{c('texto')}</p>

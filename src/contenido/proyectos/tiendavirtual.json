@@ -22,8 +22,8 @@
   "enlace": "https://github.com/Nekoyanten/TiendaVirtualYanten",
   "captura": "/img/proyectos/tienda.webp",
   "captura_en": "",
-  "alt": "Caja con cinco productos, el total y el cambio para el cliente",
-  "alt_en": "Checkout with five products, the total and the change due",
+  "alt": "Caja de una tienda con cinco productos, el total y el cambio",
+  "alt_en": "Store checkout with five products, the total and the change",
   "visible": true,
   "orden": 6
 }

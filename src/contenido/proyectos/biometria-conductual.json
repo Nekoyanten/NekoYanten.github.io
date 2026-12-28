@@ -5,8 +5,8 @@
   "corto_en": "AI biometrics",
   "tipo": "Investigación",
   "tipo_en": "Research",
-  "texto": "Cómo detectar ingeniería social en fintech a partir del comportamiento de la persona, con biometría conductual y arquitecturas predictivas VL-JEPA.",
-  "texto_en": "How to detect social engineering in fintech from the way a person behaves, using behavioral biometrics and VL-JEPA predictive architectures.",
+  "texto": "Cómo detectar ingeniería social en fintech por el comportamiento de la persona.",
+  "texto_en": "How to detect social engineering in fintech from the way a person behaves.",
   "nota": "Ponencia en el V Encuentro de Semilleros de Investigación, CESMAG-ESIC, mayo de 2026",
   "nota_en": "Presented at the 5th Research Seedbeds Meeting, CESMAG-ESIC, May 2026",
   "etiquetas": [
@@ -19,10 +19,10 @@
     "Machine Learning"
   ],
   "enlace": "",
-  "captura": "",
+  "captura": "/img/proyectos/biometria.webp",
   "captura_en": "",
-  "alt": "",
-  "alt_en": "",
+  "alt": "Planeta oscuro recorrido por una red de luz violeta",
+  "alt_en": "Dark planet covered by a network of violet light",
   "visible": true,
   "orden": 3
 }
