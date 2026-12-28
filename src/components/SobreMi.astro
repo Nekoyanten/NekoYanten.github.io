@@ -7,9 +7,9 @@ const c = (nombre) => campo(general, nombre, idioma);
 <section id="sobre-mi">
   <Titulo>{t.titulo}</Titulo>
   <div class="cuerpo">
-    <p class="destacado">{c('sobre_destacado')}</p>
-    <div class="texto">{c('sobre_parrafos').map((p) => <p>{p}</p>)}</div>
-    <div class="areas">
+    <p class="destacado" data-aparece>{c('sobre_destacado')}</p>
+    <div class="texto" data-aparece>{c('sobre_parrafos').map((p) => <p>{p}</p>)}</div>
+    <div class="areas" data-aparece>
       <h3>{t.areasTitulo}</h3>
       <ul>{c('areas').map((a) => <li>{a}</li>)}</ul>
     </div>
@@ -18,7 +18,7 @@ const c = (nombre) => campo(general, nombre, idioma);
 
 <style>
   .cuerpo { display: grid; grid-template-columns: 1.15fr 1.4fr .9fr; gap: clamp(1.5rem, 4vw, 3.5rem); padding: .8rem var(--margen) 3rem; }
-  .destacado { font: 400 clamp(1.6rem, 2.5vw, 2.1rem)/1.2 var(--serif); color: var(--claro); text-wrap: balance; }
+  .destacado { font: 400 clamp(2rem, 3.2vw, 2.8rem)/1.05 var(--titular); color: var(--claro); text-wrap: balance; }
   .texto { display: grid; gap: 1rem; align-content: start; }
   h3 { font-size: 1rem; font-weight: 600; color: var(--acento); }
   li { padding: .55rem 0; border-bottom: 1px solid var(--linea); }

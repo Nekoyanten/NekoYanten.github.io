@@ -1,6 +1,8 @@
 {
-  "nombre": "Tienda Virtual Yantén",
+  "nombre": "Tienda Virtual Yanten",
   "nombre_en": "",
+  "corto": "Tienda Virtual",
+  "corto_en": "Online store",
   "tipo": "Tienda, inventario y caja",
   "tipo_en": "Store, inventory and checkout",
   "texto": "Tienda en línea, inventario y caja para negocios pequeños.",

@@ -1,7 +1,5 @@
 ---
 import { siGithub, siWhatsapp } from 'simple-icons';
-import Estrella from './Estrella.astro';
-import Flor from './Flor.astro';
 import { general as contacto, campo } from '../datos/contenido.js';
 const { t, idioma } = Astro.props;
 const f = t.formulario;
@@ -66,7 +64,7 @@ const campos = [
           <p class="error" id={`error-${c.id}`} hidden>{c.error}</p>
         </div>
       ))}
-      <button class="boton principal" type="submit"><span data-texto>{f.enviar}</span> <Estrella /></button>
+      <button class="boton principal" type="submit"><span data-texto>{f.enviar}</span></button>
       <p class="privacidad">{f.privacidad}</p>
       <p class="resultado bien" role="status" tabindex="-1" data-bien></p>
       <div class="resultado mal" role="alert" data-mal>
@@ -79,10 +77,9 @@ const campos = [
 
     <div class="retrato">
       <img src={contacto.foto_contacto} alt={t.altFoto} loading="lazy" />
-      <div class="flor"><Flor /></div>
     </div>
   </div>
-  <footer>© {new Date().getFullYear()} Nicolas Yantén <Estrella /> {t.cierre}</footer>
+  <footer>© {new Date().getFullYear()} Nicolas Yanten <span aria-hidden="true">·</span> {t.cierre}</footer>
 </section>
 
 <script>
@@ -156,20 +153,19 @@ const campos = [
 </script>
 
 <style>
-  .cuerpo { display: grid; grid-template-columns: 1.15fr 1.5fr .85fr; padding: 2.2rem 0 0; }
-  .cuerpo > * { padding: 0 var(--margen) 2rem; }
-  h2 { margin-bottom: 1.6rem; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 300; text-transform: uppercase; color: var(--claro); }
-  h2 span { display: block; font: 400 clamp(4.5rem, 7vw, 6rem)/.9 var(--cursiva); text-transform: none; color: var(--acento); }
+  .cuerpo { display: grid; grid-template-columns: 1.15fr 1.5fr .85fr; gap: clamp(2rem, 5vw, 4.5rem); padding: 5rem 0 0; }
+  h2 { margin-bottom: 1.6rem; font: 400 clamp(3.2rem, 6vw, 5rem)/.9 var(--titular); color: var(--claro); }
+  h2 span { display: block; color: var(--acento); }
   h3 { font-size: 1.2rem; color: var(--claro); }
   .datos p { margin: .5rem 0 1.1rem; color: var(--suave); }
   li { display: flex; align-items: center; gap: .8rem; padding: .55rem 0; }
   li a { overflow-wrap: anywhere; line-height: 1.35; }
   li svg { flex: none; color: var(--acento); }
 
-  form { position: relative; border-left: 1px solid var(--linea); }
+  form { position: relative; }
   .campo { margin-bottom: 1rem; }
   label { display: block; margin-bottom: .35rem; color: var(--claro); font-weight: 500; }
-  input, textarea { width: 100%; min-height: 46px; padding: .6rem .85rem; border: 1px solid #8fb3ab; border-radius: 4px; background: rgb(3 24 26 / .55); color: var(--claro); font: inherit; }
+  input, textarea { width: 100%; min-height: 46px; padding: .6rem .85rem; border: 1px solid #8d7fb3; border-radius: 4px; background: rgb(10 6 24 / .7); color: var(--claro); font: inherit; }
   textarea { display: block; min-height: 8.5rem; resize: vertical; }
   :is(input, textarea):focus-visible { outline-offset: 1px; }
   [aria-invalid='true'] { border-color: #ffb4a2; box-shadow: inset 3px 0 #ffb4a2; }
@@ -183,13 +179,12 @@ const campos = [
   .mal:not(:has(> [hidden])) { border-color: #ffb4a2 !important; }
   .mal a { display: inline-block; margin: .4rem 1.2rem 0 0; text-decoration: underline; text-underline-offset: .3em; }
 
-  .retrato { position: relative; z-index: 1; align-self: end; padding: 0 var(--margen) 0 0; margin-bottom: -2rem; }
-  .retrato img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--linea); filter: grayscale(1) contrast(1.08) brightness(1); }
-  .flor { position: absolute; width: 230px; right: -80px; bottom: -70px; pointer-events: none; }
-  footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .9rem; padding: .9rem; background: var(--profundo); color: var(--claro); }
+  .retrato { position: relative; z-index: 1; align-self: end;  }
+  .retrato img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; filter: grayscale(.85) contrast(1.08); }
+  footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .2rem .9rem; padding: .9rem; margin-top: 2rem; padding-block: 1.6rem; border-top: 1px solid var(--linea); color: var(--suave); }
   @media (max-width: 1000px) {
     .cuerpo { grid-template-columns: 1fr 1.2fr; }
-    .retrato { width: 240px; padding: 0; margin-left: var(--margen); }
+    .retrato { width: 240px; }
   }
-  @media (max-width: 720px) { .cuerpo { grid-template-columns: minmax(0, 1fr); } form { border: 0; } }
+  @media (max-width: 720px) { .cuerpo { grid-template-columns: minmax(0, 1fr); } }
 </style>

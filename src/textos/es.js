@@ -1,8 +1,8 @@
 // Textos fijos de la página. Lo que cambia seguido se edita en /admin/.
 export default {
   meta: {
-    titulo: 'Nicolas Yantén | Analista de Datos & IA',
-    descripcion: 'Portafolio de Nicolas Yantén, analista de datos e IA en Pasto, Colombia: investigación, proyectos de software, experiencia y CV.'
+    titulo: 'Nicolas Yanten | Analista de Datos & IA',
+    descripcion: 'Portafolio de Nicolas Yanten, analista de datos e IA en Pasto, Colombia: investigación, proyectos de software, experiencia y CV.'
   },
   nav: {
     saltar: 'Saltar al contenido',
@@ -12,6 +12,10 @@ export default {
       {
         id: 'proyectos',
         texto: 'Proyectos'
+      },
+      {
+        id: 'universo',
+        texto: 'Universo'
       },
       {
         id: 'sobre-mi',
@@ -34,7 +38,7 @@ export default {
   portada: {
     cv: 'Descargar CV',
     proyectos: 'Ver proyectos',
-    altFoto: 'Nicolas Yantén sonriendo, con gafas, camisa blanca y saco gris',
+    altFoto: 'Nicolas Yanten sonriendo, con gafas, camisa blanca y saco gris',
     cvOtroIdioma: ''
   },
   proyectos: {
@@ -46,6 +50,8 @@ export default {
     diapositiva: 'proyecto',
     anterior: 'Proyecto anterior',
     siguiente: 'Proyecto siguiente',
+    pausar: 'Pausar el giro',
+    reanudar: 'Seguir girando',
     elegir: 'Elegir un proyecto',
     posicion: '{n} de {total}'
   },
@@ -55,7 +61,6 @@ export default {
   },
   proceso: {
     titulo: 'Mi proceso',
-    ayuda: 'Elige un paso: los mismos puntos cambian de forma.',
     pasos: [
       {
         nombre: 'Preguntar',
@@ -77,29 +82,19 @@ export default {
         nombre: 'Comunicar',
         texto: 'Explicar el resultado para que se use.'
       }
-    ],
-    cita: 'De datos dispersos a algo con forma.',
-    flor: {
-      resumen: 'Nariño exportó US$ {total} millones en doce meses. Cada pétalo es un mes.',
-      barras: 'Nariño exportó US$ {total} millones en doce meses. Cada barra es un mes.',
-      lectura: '{mes}: US$ {valor} millones',
-      nota: 'Datos reales del DANE, de {desde} a {hasta}. Cada punto son US$ 50 mil; a más ventas, más grande el pétalo.',
-      fuente: 'Ver el proyecto',
-      tabla: 'Ver las cifras',
-      mes: 'Mes',
-      valor: 'Millones de US$'
-    }
+    ]
   },
-  herramientas: {
-    titulo: 'Herramientas',
-    ayuda: 'Cada planeta es una herramienta y cada luna, un proyecto donde la usé. Elige uno.',
-    sol: 'proyectos',
+  universo: {
+    titulo: 'Mi universo',
+    ayuda: 'Los planetas son mis proyectos y las luces, mis habilidades. Toca cualquiera para acercarte.',
+    habilidades: 'Habilidades',
     ninguno: 'La uso, pero aún no tiene un proyecto publicado aquí.',
     uno: 'La usé en 1 proyecto:',
     varios: 'La usé en {n} proyectos:',
+    volver: 'Volver al sistema',
     pausar: 'Pausar',
     reanudar: 'Girar',
-    orbitas: {
+    grupos: {
       ia: 'Inteligencia artificial',
       datos: 'Análisis de datos',
       software: 'Software'
@@ -134,7 +129,7 @@ export default {
       privacidad: 'Uso tus datos solo para responderte. El envío pasa por FormSubmit.'
     },
     asunto: 'Contacto desde el portafolio',
-    altFoto: 'Retrato de Nicolas Yantén',
+    altFoto: 'Retrato de Nicolas Yanten',
     cierre: 'Gracias por tu visita'
   },
   certificados: {

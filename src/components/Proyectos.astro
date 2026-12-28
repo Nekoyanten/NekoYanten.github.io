@@ -6,26 +6,14 @@ const { t, idioma } = Astro.props;
 const total = proyectos.length;
 const posicion = (n) => t.posicion.replace('{n}', n).replace('{total}', total);
 ---
-<section id="proyectos" aria-roledescription={t.carrusel} aria-label={t.titulo}>
+<section id="proyectos" aria-roledescription={t.carrusel} aria-label={t.titulo} data-carrusel>
   <Titulo>{t.titulo}<a slot="lado" class="todos" href={general.github}>{t.todos}</a></Titulo>
-  <div class="controles" data-controles>
-    <button type="button" class="flecha" data-mover="-1" aria-label={t.anterior}>
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-    </button>
-    <button type="button" class="flecha" data-mover="1" aria-label={t.siguiente}>
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-    </button>
-    <div class="puntos" role="group" aria-label={t.elegir}>
-      {proyectos.map((p, i) => <button type="button" data-ir={i} aria-label={campo(p, 'nombre', idioma)} aria-current={i === 0 ? 'true' : undefined}></button>)}
-    </div>
-    <p class="cuenta" aria-hidden="true" data-cuenta>{posicion(1)}</p>
-  </div>
   <p class="oculto" role="status" data-aviso></p>
-  <div class="carril" data-carril tabindex="0" role="group" aria-label={t.titulo}>
+  <div class="escenario" data-escenario>
     {proyectos.map((p, i) => {
       const c = (nombre) => campo(p, nombre, idioma);
       return (
-        <article id={`proyecto-${i + 1}`} role="group" aria-roledescription={t.diapositiva} aria-label={posicion(i + 1)} data-nombre={c('nombre')}>
+        <article role="group" aria-roledescription={t.diapositiva} aria-label={`${posicion(i + 1)}: ${c('nombre')}`} data-ficha>
           <div class="imagen">
             {p.captura ? <img src={c('captura')} alt={c('alt') || c('nombre')} width="1600" height="1000" loading="lazy" draggable="false" /> : <Ilustracion id="ritmo" />}
           </div>
@@ -33,120 +21,192 @@ const posicion = (n) => t.posicion.replace('{n}', n).replace('{total}', total);
             <p class="tipo">{c('tipo')}</p>
             <h3>{c('nombre')}</h3>
             <p>{c('texto')}</p>
-            {c('nota') && <p class="nota">{c('nota')}</p>}
-            <ul class="etiquetas">{(p.etiquetas ?? []).flatMap((e) => e.split(',')).map((e) => <li>{e.trim()}</li>)}</ul>
+            <ul>{(p.etiquetas ?? []).flatMap((e) => e.split(',')).map((e) => <li>{e.trim()}</li>)}</ul>
             <p class="enlaces">
               {p.demo && <a class="boton principal" href={p.demo}>{t.probar}<span class="oculto">: {c('nombre')}</span></a>}
-              {p.enlace && <a class="codigo" href={p.enlace}>{t.codigo}<span class="oculto">: {c('nombre')}</span></a>}
+              {p.enlace && <a class="boton" href={p.enlace}>{t.codigo}<span class="oculto">: {c('nombre')}</span></a>}
+              {!p.demo && !p.enlace && c('nota') && <span class="nota">{c('nota')}</span>}
             </p>
           </div>
         </article>
       );
     })}
   </div>
+  <div class="controles">
+    <button type="button" class="flecha" data-mover="-1" aria-label={t.anterior}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+    <div class="puntos" role="group" aria-label={t.elegir}>
+      {proyectos.map((p, i) => <button type="button" data-ir={i} aria-label={campo(p, 'nombre', idioma)}><i></i></button>)}
+    </div>
+    <button type="button" class="flecha" data-mover="1" aria-label={t.siguiente}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+    <button type="button" class="flecha pausa" data-pausa aria-label={t.pausar} data-otro={t.reanudar}>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="ico-pausa" d="M7 5h3v14H7zM14 5h3v14h-3z" /><path class="ico-seguir" d="M8 5l11 7-11 7z" /></svg>
+    </button>
+  </div>
 </section>
 
 <script>
-  // Carrusel: el desplazamiento es el nativo (dedo, rueda, teclado). Aquí solo van
-  // las flechas, los puntos y los enlaces "#proyecto-3" que llegan de otras secciones.
-  const seccion = document.querySelector('#proyectos');
-  const carril = seccion.querySelector('[data-carril]');
-  const fichas = [...carril.children];
-  const flechas = [...seccion.querySelectorAll('[data-mover]')];
+  // Carrusel en círculo. `lugar` es un número continuo (2.5 = a medio camino entre la ficha 3 y la 4);
+  // de él sale la posición de cada ficha, así el giro automático, las flechas y el dedo comparten movimiento.
+  import { gsap } from 'gsap';
+
+  const seccion = document.querySelector('[data-carrusel]');
+  const escenario = seccion.querySelector('[data-escenario]');
+  const fichas = [...escenario.children];
   const puntos = [...seccion.querySelectorAll('[data-ir]')];
-  const cuenta = seccion.querySelector('[data-cuenta]');
   const aviso = seccion.querySelector('[data-aviso]');
-  let destino = null; // ficha hacia la que ya va el carril
-  let asentada = 0;
+  const pausa = seccion.querySelector('[data-pausa]');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const total = fichas.length;
+  const LECTURA = 5.5; // segundos quieto en cada proyecto
+  const estado = { lugar: 0 };
+  let destino = 0, radio = 0, giro = null;
+  const vuelta = (n) => ((n % total) + total) % total;
 
-  const distancia = (f) => f.getBoundingClientRect().left + f.offsetWidth / 2 - carril.getBoundingClientRect().left - carril.clientWidth / 2;
-  const cercana = () => fichas.reduce((mejor, f, i) => (Math.abs(distancia(f)) < Math.abs(distancia(fichas[mejor])) ? i : mejor), 0);
-
-  function marcar(i) {
+  function dibujar() {
+    fichas.forEach((f, i) => {
+      let d = vuelta(i - estado.lugar);
+      if (d > total / 2) d -= total;
+      const lejos = Math.abs(d);
+      const a = d * 0.82;
+      f.style.transform = `translate3d(${(Math.sin(a) * radio).toFixed(1)}px, 0, ${((Math.cos(a) - 1) * radio * 0.95).toFixed(1)}px) rotateY(${(-Math.sign(d) * Math.min(lejos, 1.6) * 34).toFixed(2)}deg)`;
+      f.style.opacity = Math.max(0, Math.min(1, 2.75 - lejos)).toFixed(3);
+      f.style.setProperty('--sombra', Math.min(0.78, lejos * 0.55).toFixed(3));
+      f.style.zIndex = 100 - Math.round(lejos * 10);
+      f.style.visibility = lejos > 2.75 ? 'hidden' : '';
+    });
+  }
+  function marcar() {
+    const i = vuelta(destino);
+    fichas.forEach((f, n) => { f.inert = n !== i; f.classList.toggle('actual', n === i); });
     puntos.forEach((p, n) => (n === i ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
-    flechas[0].setAttribute('aria-disabled', i === 0);
-    flechas[1].setAttribute('aria-disabled', i === fichas.length - 1);
-    cuenta.textContent = fichas[i].getAttribute('aria-label');
   }
-  function mover(i, suave = true) {
-    const final = Math.max(0, Math.min(fichas.length - 1, i));
-    marcar(final);
-    if (Math.abs(distancia(fichas[final])) < 2) return;
-    destino = final;
-    // Posición absoluta: un movimiento relativo se detendría en cada ficha intermedia.
-    carril.scrollTo({ left: carril.scrollLeft + distancia(fichas[final]), behavior: suave ? 'auto' : 'instant' });
-  }
-  function asentar() {
-    const i = cercana();
-    if (destino !== null && i !== destino) return; // es el final de un movimiento anterior
-    destino = null;
-    marcar(i);
-    if (i !== asentada) aviso.textContent = `${fichas[i].dataset.nombre}. ${fichas[i].getAttribute('aria-label')}`;
-    asentada = i;
+  function ir(nuevo, { aMano = false, duracion = 1.25 } = {}) {
+    destino = nuevo;
+    marcar();
+    giro?.kill();
+    giro = gsap.to(estado, { lugar: destino, duration: quieto ? 0 : duracion, ease: aMano ? 'power3.out' : 'power2.inOut', onUpdate: dibujar, onComplete: dibujar });
+    if (aMano) aviso.textContent = fichas[vuelta(destino)].getAttribute('aria-label');
+    reloj.restart();
+    decidir();
   }
 
-  flechas.forEach((f) => f.addEventListener('click', () => mover((destino ?? cercana()) + Number(f.dataset.mover))));
-  puntos.forEach((p, i) => p.addEventListener('click', () => mover(i)));
+  // El reloj llena el punto actual y al terminar pasa al siguiente.
+  const reloj = gsap.fromTo(seccion, { '--avance': 0 }, { '--avance': 1, duration: LECTURA, ease: 'none', paused: true, onComplete: () => ir(destino + 1) });
+  const frenos = { mouse: false, foco: false, dedo: false, fuera: true, boton: quieto };
+  function decidir() { reloj.paused(Object.values(frenos).some(Boolean)); }
+  const frenar = (cual, si) => { frenos[cual] = si; decidir(); };
 
-  // Un gesto de la persona siempre manda sobre un movimiento en curso.
-  ['pointerdown', 'wheel', 'keydown'].forEach((tipo) => carril.addEventListener(tipo, () => { destino = null; }, { passive: true }));
-  let cuadro = 0, espera = 0;
-  carril.addEventListener('scroll', () => {
-    if (destino === null) { cancelAnimationFrame(cuadro); cuadro = requestAnimationFrame(() => { if (destino === null) marcar(cercana()); }); }
-    if (!('onscrollend' in window)) { clearTimeout(espera); espera = setTimeout(asentar, 150); }
-  }, { passive: true });
-  carril.addEventListener('scrollend', asentar);
-  new ResizeObserver(() => { if (destino === null) carril.scrollTo({ left: fichas[asentada].offsetLeft - (carril.clientWidth - fichas[asentada].offsetWidth) / 2, behavior: 'instant' }); }).observe(carril);
-
-  document.addEventListener('click', (e) => {
-    const enlace = e.target.closest('a[href^="#proyecto-"]');
-    const i = enlace ? fichas.findIndex((f) => `#${f.id}` === enlace.hash) : -1;
-    if (i === -1) return;
-    e.preventDefault();
-    seccion.scrollIntoView();
-    mover(i, false);
-    fichas[i].querySelector('a')?.focus({ preventScroll: true });
+  // Solo se detiene con el mouse sobre el proyecto del centro, no en toda la franja.
+  escenario.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') frenar('mouse', Boolean(e.target.closest('[data-ficha]'))); });
+  escenario.addEventListener('pointerleave', () => frenar('mouse', false));
+  seccion.addEventListener('focusin', (e) => frenar('foco', e.target.matches(':focus-visible')));
+  seccion.addEventListener('focusout', () => frenar('foco', false));
+  new IntersectionObserver(([e]) => frenar('fuera', !e.isIntersecting), { threshold: 0.35 }).observe(escenario);
+  const pintarPausa = () => pausa.classList.toggle('detenido', frenos.boton);
+  pausa.addEventListener('click', () => {
+    frenar('boton', !frenos.boton);
+    pintarPausa();
+    const otro = pausa.dataset.otro;
+    pausa.dataset.otro = pausa.getAttribute('aria-label');
+    pausa.setAttribute('aria-label', otro);
   });
-  marcar(0);
+  if (quieto) { pintarPausa(); pausa.hidden = true; }
+
+  seccion.querySelectorAll('[data-mover]').forEach((b) => b.addEventListener('click', () => ir(destino + Number(b.dataset.mover), { aMano: true })));
+  puntos.forEach((p, i) => p.addEventListener('click', () => {
+    let d = vuelta(i - destino);
+    if (d > total / 2) d -= total;
+    ir(destino + d, { aMano: true });
+  }));
+
+  // Arrastre con el dedo o el mouse. Hacia arriba y abajo la página se desplaza normal.
+  let inicio = null;
+  escenario.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('a')) return;
+    inicio = { x: e.clientX, lugar: estado.lugar, cuando: e.timeStamp, id: e.pointerId, movido: false };
+    frenar('dedo', true);
+  });
+  addEventListener('pointermove', (e) => {
+    if (!inicio || e.pointerId !== inicio.id) return;
+    const dx = e.clientX - inicio.x;
+    if (!inicio.movido && Math.abs(dx) < 6) return;
+    inicio.movido = true;
+    giro?.kill();
+    estado.lugar = inicio.lugar - dx / (radio * 0.95);
+    dibujar();
+  });
+  const soltar = (e) => {
+    if (!inicio || e.pointerId !== inicio.id) return;
+    const { x, cuando, lugar, movido } = inicio;
+    inicio = null;
+    frenar('dedo', false);
+    if (!movido) {
+      // Un clic en una ficha del costado la trae al centro.
+      const i = e.type === 'pointerup' ? puntoEn(e.clientX, e.clientY) : -1;
+      if (i !== -1 && i !== vuelta(destino)) puntos[i].click();
+      return;
+    }
+    const dx = e.clientX - x, rapido = Math.abs(dx) / Math.max(1, e.timeStamp - cuando) > 0.35;
+    const cerca = Math.round(estado.lugar);
+    ir(rapido && cerca === Math.round(lugar) ? cerca - Math.sign(dx) : cerca, { aMano: true, duracion: 0.8 });
+  };
+  function puntoEn(x, y) {
+    const orden = fichas.map((f, i) => ({ i, z: Number(f.style.zIndex), r: f.getBoundingClientRect(), o: Number(f.style.opacity) })).sort((a, b) => b.z - a.z);
+    return orden.find(({ r, o }) => o > 0.2 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom)?.i ?? -1;
+  }
+  addEventListener('pointerup', soltar);
+  addEventListener('pointercancel', soltar);
+  escenario.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); ir(destino + (e.key === 'ArrowRight' ? 1 : -1), { aMano: true }); }
+  });
+
+  new ResizeObserver(() => { radio = Math.min(fichas[0].offsetWidth * 1.12, escenario.clientWidth * (innerWidth < 700 ? 1.05 : 0.5)); dibujar(); }).observe(escenario);
+  marcar();
+  seccion.classList.add('girando');
 </script>
 
 <style>
-  .todos, .codigo { text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: .35em; }
-  .controles { display: none; align-items: center; gap: .6rem; padding: 0 var(--margen) 1.1rem; }
-  :global(.js) .controles { display: flex; }
-  .flecha { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--claro); border-radius: 50%; background: none; color: var(--claro); cursor: pointer; transition: background .2s, color .2s; touch-action: manipulation; }
-  .flecha:hover { background: var(--acento); border-color: var(--acento); color: var(--fondo); }
-  .flecha[aria-disabled='true'] { opacity: .4; background: none; border-color: var(--claro); color: var(--claro); cursor: default; }
-  .puntos { display: flex; margin-left: .6rem; }
-  .puntos button { height: 28px; width: 26px; padding: 9px 8px; border: 0; background: none; cursor: pointer; transition: width .25s; touch-action: manipulation; }
-  .puntos button::before { content: ''; display: block; height: 10px; border-radius: 9px; border: 1.5px solid var(--claro); }
-  .puntos button:hover::before { background: var(--linea); }
-  .puntos button[aria-current] { width: 44px; }
-  .puntos button[aria-current]::before { background: var(--acento); border-color: var(--acento); }
-  .cuenta { margin-left: auto; color: var(--suave); font-variant-numeric: tabular-nums; }
+  section { overflow: hidden; }
+  section > :global(.titulo) { padding: 2.6rem var(--lado) .4rem; }
+  .todos { text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: .35em; }
+  /* Sin script: una fila que se desliza. */
+  .escenario { display: flex; gap: 1rem; overflow-x: auto; padding: 1rem var(--lado) 2rem; }
+  article { flex: none; position: relative; width: min(600px, 84vw, max(400px, 64svh)); display: flex; flex-direction: column; border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; background: #0e0a1c; }
+  .girando .escenario { display: grid; justify-content: center; overflow: visible; perspective: 1500px; padding: 1.2rem 0 1.8rem; touch-action: pan-y; cursor: grab; user-select: none; }
+  .girando .escenario:active { cursor: grabbing; }
+  .girando article { grid-area: 1 / 1; will-change: transform, opacity; }
+  .girando article::after { content: ''; position: absolute; inset: 0; background: #07050f; opacity: var(--sombra, 0); pointer-events: none; }
+  .actual { box-shadow: 0 0 0 1px rgb(177 140 255 / .45), 0 30px 90px -20px rgb(124 60 255 / .55); }
+  .imagen { aspect-ratio: 16 / 9; overflow: hidden; background: #0a0716; }
+  .imagen > :global(*) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .8s cubic-bezier(.2, .8, .2, 1); }
+  .actual:hover .imagen > :global(*) { scale: 1.03; }
+  .info { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 1.3rem 1.6rem 1.6rem; }
+  .tipo { color: var(--acento); font-size: .95rem; }
+  h3 { margin: .1rem 0 .5rem; font: 400 clamp(1.9rem, 3vw, 2.5rem)/1.02 var(--titular); color: var(--claro); }
+  .info ul { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .8rem 0 1.1rem; color: var(--suave); font-size: .92rem; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: auto; }
+  .nota { color: var(--suave); font-size: .95rem; line-height: 1.45; }
 
-  .carril { position: relative; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x pan-y pinch-zoom; }
-  .carril::-webkit-scrollbar { display: none; }
-  .carril:focus-visible { outline-offset: -3px; }
-  article { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.4rem, 4vw, 3.5rem); align-items: center; padding: .4rem var(--margen) var(--margen); }
-  .imagen { overflow: hidden; border-radius: 4px; background: var(--panel); aspect-ratio: 16 / 10; }
-  .imagen > :global(*) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .info { display: flex; flex-direction: column; align-items: flex-start; }
-  .tipo { color: var(--suave); font-size: .95rem; }
-  h3 { margin: .3rem 0 1rem; font: 400 clamp(1.6rem, 3.3vw, 2.7rem)/1.1 var(--serif); color: var(--claro); }
-  .nota { margin-top: .9rem; color: var(--suave); font-size: .95rem; }
-  .etiquetas { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.1rem 0 1.2rem; }
-  .etiquetas li { padding: .2rem .65rem; background: var(--panel); border: 1px solid var(--linea); font-size: .85rem; }
-  .enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.3rem; }
-  @media (prefers-reduced-motion: no-preference) { .carril { scroll-behavior: smooth; } }
-  @media (max-width: 760px) {
-    article { grid-template-columns: minmax(0, 1fr); align-content: start; flex-basis: 90%; padding-inline: .55rem; }
-    article:first-child { margin-left: 5%; }
-    article:last-child { margin-right: 5%; }
-    .cuenta { white-space: nowrap; }
-    .puntos { margin-left: 0; }
-    .puntos button { width: 24px; padding-inline: 7px; }
-    .puntos button[aria-current] { width: 32px; }
+  .controles { display: none; justify-content: center; align-items: center; gap: .7rem; padding-bottom: 2.5rem; }
+  .girando .controles { display: flex; }
+  .flecha { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--linea); border-radius: 50%; background: none; color: var(--claro); cursor: pointer; transition: background .25s, color .25s; touch-action: manipulation; }
+  .flecha:hover { background: var(--acento); color: var(--fondo); }
+  .pausa { border-color: transparent; color: var(--suave); }
+  .ico-seguir, .detenido .ico-pausa { display: none; }
+  .detenido .ico-seguir { display: block; }
+  .puntos { display: flex; }
+  .puntos button { width: 26px; height: 30px; padding: 0 8px; border: 0; background: none; cursor: pointer; transition: width .5s cubic-bezier(.2, .8, .2, 1); touch-action: manipulation; }
+  .puntos i { display: block; height: 10px; border-radius: 9px; border: 1.5px solid #9d8fc0; overflow: hidden; }
+  .puntos button:hover i { border-color: var(--claro); }
+  .puntos [aria-current] { width: 58px; }
+  .puntos [aria-current] i { border-color: var(--acento); }
+  .puntos [aria-current] i::before { content: ''; display: block; height: 100%; background: var(--acento); transform-origin: left; transform: scaleX(var(--avance, 1)); }
+  @media (max-width: 700px) {
+    .controles { gap: .3rem; }
+    .puntos button { width: 24px; padding: 0 7px; }
+    .puntos [aria-current] { width: 40px; }
+    .info { padding: 1.1rem 1.1rem 1.3rem; }
   }
-  @media (max-width: 480px) { .cuenta { display: none; } }
+  @media (max-width: 400px) { .controles .pausa { width: 36px; } .flecha { width: 42px; height: 42px; } .puntos button { width: 24px; } }
+  @media (prefers-reduced-motion: reduce) { .puntos [aria-current] i::before { transform: none; } .imagen > :global(*) { transition: none; scale: 1 !important; } }
 </style>

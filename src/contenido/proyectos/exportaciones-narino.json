@@ -1,6 +1,8 @@
 {
   "nombre": "Exportaciones de Nariño",
   "nombre_en": "Nariño exports",
+  "corto": "Exportaciones",
+  "corto_en": "Exports",
   "tipo": "Análisis de datos",
   "tipo_en": "Data analysis",
   "texto": "A quién le vende Nariño y qué pasa si un comprador falla.",

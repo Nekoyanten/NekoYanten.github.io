@@ -1,6 +1,8 @@
 {
   "nombre": "Detector de suplantación",
   "nombre_en": "Impostor detector",
+  "corto": "Detector",
+  "corto_en": "Detector",
   "tipo": "Machine learning",
   "tipo_en": "Machine learning",
   "texto": "Reconoce si quien escribe la clave es su dueño, por el ritmo de sus teclas.",

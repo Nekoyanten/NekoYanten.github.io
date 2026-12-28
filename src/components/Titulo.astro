@@ -1,13 +1,9 @@
----
-import Estrella from './Estrella.astro';
----
 <div class="titulo">
-  <h2><slot /> <Estrella /></h2>
+  <h2 data-aparece><slot /></h2>
   <slot name="lado" />
 </div>
 
 <style>
-  .titulo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding: 1.3rem var(--margen); }
-  h2 { display: flex; align-items: center; gap: .8rem; font-size: 1.2rem; font-weight: 300; text-transform: uppercase; color: var(--claro); }
-  h2 :global(.estrella) { color: var(--acento); }
+  .titulo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .5rem 2rem; padding: 3.6rem var(--margen) 1.4rem; }
+  h2 { font: 400 clamp(2.8rem, 6vw, 4.6rem)/.95 var(--titular); color: var(--claro); }
 </style>

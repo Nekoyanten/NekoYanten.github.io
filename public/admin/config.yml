@@ -11,7 +11,7 @@ backend:
     delete: Elimina {{slug}} de {{collection}}
     uploadMedia: Sube {{path}}
     deleteMedia: Elimina {{path}}
-app_title: Panel de Nicolas Yantén
+app_title: Panel de Nicolas Yanten
 site_url: https://nekoyanten.github.io
 logo:
   src: /favicon.svg
@@ -52,6 +52,16 @@ collections:
     widget: string
   - name: nombre_en
     label: Nombre en inglés
+    widget: string
+    required: false
+    hint: Si lo dejas vacío se muestra en español.
+  - name: corto
+    label: Nombre corto
+    widget: string
+    required: false
+    hint: Para el planeta, si el nombre es muy largo.
+  - name: corto_en
+    label: Nombre corto en inglés
     widget: string
     required: false
     hint: Si lo dejas vacío se muestra en español.
@@ -99,7 +109,7 @@ collections:
     label: Herramientas que usa
     widget: list
     required: false
-    hint: Todas, separadas por comas. Son las lunas del sistema solar.
+    hint: Todas, separadas por comas. Son sus lunas en el sistema solar.
   - name: demo
     label: Página para probarlo
     widget: string

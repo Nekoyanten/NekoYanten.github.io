@@ -1,6 +1,4 @@
 ---
-import Estrella from './Estrella.astro';
-import Flor from './Flor.astro';
 import titulo from '../datos/titulo.json';
 import { general, campo } from '../datos/contenido.js';
 const { t, idioma } = Astro.props;
@@ -8,70 +6,63 @@ const c = (nombre) => campo(general, nombre, idioma);
 const cvEnOtroIdioma = idioma !== 'es' && !general[`cv_${idioma}`];
 ---
 <section class="portada" id="inicio">
-  <div class="flor derecha"><Flor /></div>
-
   <div class="escena">
     <h1>
-      <span class="oculto">Nicolas Yantén, {c('cargo')}</span>
+      <span class="oculto">Nicolas Yanten, {c('cargo')}</span>
       <svg class="letras" preserveAspectRatio="none" viewBox={titulo.viewBox} aria-hidden="true" data-titulo>
+        <linearGradient id="lila" gradientUnits="userSpaceOnUse" x1="0" y1="-700" x2="0" y2="0"><stop stop-color="#efe3ff" /><stop offset="1" stop-color="#a88fd6" /></linearGradient>
         {titulo.letras.map((d) => <path d={d} data-entrada />)}
       </svg>
     </h1>
-    <div class="foto" data-foto>
-      <img src={general.foto_portada} alt={t.altFoto} fetchpriority="high" data-entrada />
+    <div class="foto" data-foto style={`--foto: url(${general.foto_portada})`}>
+      <img src={general.foto_portada} alt={t.altFoto} width="850" height="875" fetchpriority="high" data-entrada />
+      <i class="luz" aria-hidden="true"></i>
     </div>
 
     <div class="izquierda" data-entrada>
       <p class="cargo">{c('cargo')}</p>
       <p class="frase">{c('frase')}</p>
       <div class="botones">
-        <a class="boton principal" href={c('cv')} download="CV - Nicolas Yantén.pdf">{t.cv} {cvEnOtroIdioma && t.cvOtroIdioma} <Estrella /></a>
-        <a class="boton" href="#proyectos">{t.proyectos}</a>
+        <a class="boton principal" href="#proyectos">{t.proyectos}</a>
+        <a class="boton" href={c('cv')} download="CV - Nicolas Yanten.pdf">{t.cv} {cvEnOtroIdioma && t.cvOtroIdioma}</a>
       </div>
     </div>
     <div class="lado" data-entrada>
       <p>{c('intro')}</p>
-      <p class="firma" aria-hidden="true">Nicolas Yantén</p>
       <p class="lugar">{c('lugar')}</p>
     </div>
   </div>
 </section>
 
 <style>
-  .portada { overflow: clip; position: relative; }
-  .portada::before { content: ''; position: absolute; inset: 0; background: radial-gradient(38% 58% at 50% 46%, rgb(120 245 222 / .42), transparent); }
+  .portada { position: relative; overflow: clip; }
+  .portada::before { content: ''; position: absolute; inset: 0; background: radial-gradient(34% 56% at 50% 52%, rgb(124 60 255 / .5), transparent); animation: latir 9s ease-in-out infinite alternate; }
+  @keyframes latir { to { opacity: .65; scale: 1.08; } }
   /* --alto: altura del título. Se adapta a la ventana para que los botones queden a la vista. */
   .escena {
-    --alto: clamp(230px, 50svh, min(45vw, 580px));
-    position: relative; width: min(1280px, 100% - 2 * var(--margen)); margin-inline: auto; padding-top: .6rem;
+    --alto: clamp(200px, 47svh, min(33vw, 440px));
+    position: relative; width: min(1280px, 100% - 2 * var(--margen)); margin-inline: auto; padding-top: 2.4rem;
     display: grid; grid-template-columns: 1fr minmax(0, 40%) 1fr; column-gap: 1.5rem;
   }
   h1 { grid-area: 1 / 1 / 2 / 4; margin: 0; }
-  .letras { width: 100%; height: var(--alto); overflow: visible; fill: var(--claro); }
-  .foto { grid-area: 1 / 2 / 3 / 3; align-self: end; margin: calc(var(--alto) * .37) -12% 0; }
-  .foto img {
-    width: min(100%, max(380px, (100svh - 66px - var(--alto) * .37) * .97)); height: auto; margin-inline: auto; filter: saturate(.9) contrast(1.02);
-    mask: linear-gradient(#000 72%, transparent 99%), linear-gradient(90deg, transparent, #000 14%); mask-composite: intersect;
-  }
-  .izquierda { grid-area: 2 / 1; padding: 1.6rem 0 2.5rem; position: relative; }
-  .lado { grid-area: 2 / 3; padding: 1.6rem 0 2.5rem 1.5rem; position: relative; }
-  .cargo { color: var(--claro); font-weight: 600; }
-  .frase { margin: .3rem 0 1.5rem; font-size: clamp(1.35rem, 2.1vw, 1.75rem); font-weight: 300; line-height: 1.25; color: var(--claro); text-wrap: balance; }
+  .letras { width: 100%; height: var(--alto); overflow: visible; fill: url(#lila); }
+  .foto { position: relative; grid-area: 1 / 2 / 3 / 3; align-self: end; width: min(124%, max(380px, (100svh - 66px - var(--alto) * .2) * .92)); margin: calc(var(--alto) * .16) 0 0; justify-self: center; }
+  .foto img { width: 100%; height: auto; filter: grayscale(.7) contrast(1.12) brightness(.9); mask: linear-gradient(#000 72%, transparent 99%), linear-gradient(90deg, transparent, #000 14%); mask-composite: intersect; }
+  /* Luz violeta a los lados, recortada con la silueta de la foto. */
+  .luz { position: absolute; inset: 0; mix-blend-mode: color-dodge; background: linear-gradient(90deg, rgb(140 60 255 / .7) 8%, transparent 42%, transparent 62%, rgb(124 70 255 / .5) 94%), linear-gradient(transparent 60%, rgb(124 60 255 / .4)); mask: var(--foto) center / 100% 100%, linear-gradient(#000 66%, transparent 96%), linear-gradient(90deg, transparent, #000 18%); mask-composite: intersect; }
+  .izquierda { grid-area: 2 / 1; padding: 1.8rem 0 2.8rem; position: relative; }
+  .lado { grid-area: 2 / 3; padding: 1.8rem 0 2.8rem 1.5rem; position: relative; }
+  .cargo { color: var(--acento); font-weight: 600; }
+  .frase { margin: .3rem 0 1.5rem; font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 300; line-height: 1.28; color: var(--claro); text-wrap: balance; }
   .botones { display: flex; flex-wrap: wrap; gap: .8rem; }
-  .firma { margin: .8rem 0 .3rem; font: 400 3.4rem/1 var(--cursiva); color: var(--acento); white-space: nowrap; }
-  .lugar { color: var(--suave); }
-  .flor { position: absolute; z-index: 1; width: 380px; pointer-events: none; }
-  .derecha { right: -220px; bottom: -170px; }
-
+  .lugar { margin-top: .9rem; color: var(--suave); }
+  @media (prefers-reduced-motion: reduce) { .portada::before { animation: none; } }
   @media (max-width: 860px) {
-    .portada::before { background: radial-gradient(60% 30% at 50% 26%, rgb(120 245 222 / .4), transparent); }
-    .escena { --alto: 46vw; grid-template-columns: minmax(0, 1fr); }
+    .portada::before { background: radial-gradient(60% 32% at 50% 30%, rgb(124 60 255 / .5), transparent); }
+    .escena { --alto: 40vw; grid-template-columns: minmax(0, 1fr); padding-top: 1.6rem; }
     h1 { grid-area: 1 / 1; }
-    .foto { grid-area: 1 / 1; width: min(84%, 420px); justify-self: center; margin: 15vw 0 0; }
-    .foto img { width: 100%; }
-    .izquierda { grid-area: 2 / 1; padding-bottom: 1rem; }
+    .foto { grid-area: 1 / 1; width: min(88%, 430px); margin: 13vw 0 0; }
+    .izquierda { grid-area: 2 / 1; padding: 1rem 0; }
     .lado { grid-area: 3 / 1; padding: 0 0 3rem; }
-    .flor { width: 260px; }
-    .derecha { right: -150px; bottom: -110px; }
   }
 </style>

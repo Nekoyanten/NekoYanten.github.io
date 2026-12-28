@@ -1,0 +1,210 @@
+---
+import Titulo from './Titulo.astro';
+import { proyectos, campo } from '../datos/contenido.js';
+import { habilidades, GRUPOS } from '../datos/sistema.js';
+const { t, tp, idioma } = Astro.props;
+const luces = habilidades(idioma);
+const mundos = proyectos.map((p, i) => ({ ...p, suyas: luces.map((h, k) => ({ ...h, k })).filter((h) => h.usa.includes(i)) }));
+const cuantos = (n) => (n === 0 ? t.ninguno : n === 1 ? t.uno : t.varios.replace('{n}', n));
+---
+<section id="universo" data-universo>
+  <div class="mapa" data-mapa>
+    <canvas aria-hidden="true"></canvas>
+    <ul aria-label={tp.titulo}>
+      {mundos.map((p, i) => (
+        <li><button type="button" class="mundo" data-proyecto={i} data-peso={p.suyas.length} aria-pressed="false"><span>{campo(p, 'corto', idioma) || campo(p, 'nombre', idioma)}</span></button></li>
+      ))}
+    </ul>
+    <ul aria-label={t.habilidades}>
+      {luces.map((h, i) => (
+        <li>
+          <button type="button" class={`luz ${h.grupo}`} data-habilidad={i} data-usa={h.usa.join(',')} aria-pressed="false">
+            <i><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={h.icono} /></svg></i>
+            <span>{h.nombre}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="encabezado">
+    <Titulo>{t.titulo}</Titulo>
+    <p>{t.ayuda}</p>
+  </div>
+  <p class="claves">
+    {GRUPOS.map((g) => <span class={g}><i></i>{t.grupos[g]}</span>)}
+  </p>
+  <button type="button" class="pausa" data-pausa data-otro={t.reanudar}>{t.pausar}</button>
+
+  <div class="panel" data-panel aria-live="polite">
+    {mundos.map((p, i) => {
+      const c = (nombre) => campo(p, nombre, idioma);
+      return (
+        <article data-ficha={`p${i}`} hidden>
+          {p.captura && <img src={c('captura')} alt={c('alt') || c('nombre')} width="1600" height="1000" loading="lazy" />}
+          <p class="tipo">{c('tipo')}</p>
+          <h3>{c('nombre')}</h3>
+          <p>{c('texto')}</p>
+          <ul>{p.suyas.map((h) => <li><button type="button" data-ir={`h${h.k}`}>{h.nombre}</button></li>)}</ul>
+          <p class="enlaces">
+            {p.demo && <a class="boton principal" href={p.demo}>{tp.probar}<span class="oculto">: {c('nombre')}</span></a>}
+            {p.enlace && <a class="boton" href={p.enlace}>{tp.codigo}<span class="oculto">: {c('nombre')}</span></a>}
+          </p>
+        </article>
+      );
+    })}
+    {luces.map((h, i) => (
+      <article data-ficha={`h${i}`} hidden>
+        <p class="tipo">{t.grupos[h.grupo]}</p>
+        <h3>{h.nombre}</h3>
+        <p>{cuantos(h.usa.length)}</p>
+        <ul class="lista">{h.usa.map((n) => <li><button type="button" data-ir={`p${n}`}>{campo(proyectos[n], 'nombre', idioma)}</button></li>)}</ul>
+      </article>
+    ))}
+    <button type="button" class="volver" data-volver hidden>{t.volver}</button>
+  </div>
+</section>
+
+<script>
+  const seccion = document.querySelector('[data-universo]');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const proyectos = [...seccion.querySelectorAll('[data-proyecto]')];
+  const habilidades = [...seccion.querySelectorAll('[data-habilidad]')];
+  const fichas = [...seccion.querySelectorAll('[data-ficha]')];
+  const volver = seccion.querySelector('[data-volver]');
+  const pausa = seccion.querySelector('[data-pausa]');
+  let universo, elegida = '', origen;
+
+  function elegir(clave) {
+    elegida = clave;
+    const n = clave ? Number(clave.slice(1)) : -1;
+    const p = clave[0] === 'p' ? n : -1, h = clave[0] === 'h' ? n : -1;
+    fichas.forEach((f) => { f.hidden = f.dataset.ficha !== clave; });
+    proyectos.forEach((b, i) => b.setAttribute('aria-pressed', i === p));
+    habilidades.forEach((b, i) => b.setAttribute('aria-pressed', i === h));
+    volver.hidden = !clave;
+    seccion.classList.toggle('abierto', Boolean(clave));
+    seccion.classList.toggle('con-habilidad', h !== -1);
+    if (innerWidth <= 900) seccion.scrollIntoView({ block: 'start' });
+    universo?.elegir(p, h);
+  }
+  function cerrar() { elegir(''); origen?.focus({ preventScroll: true }); }
+
+  seccion.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) { if (elegida && e.target.closest('[data-mapa]')) elegir(''); return; }
+    if (b === volver) cerrar();
+    else if (b === pausa) {
+      universo?.pausar(seccion.classList.toggle('pausado'));
+      [b.textContent, b.dataset.otro] = [b.dataset.otro, b.textContent];
+    } else {
+      const clave = b.dataset.ir ?? (b.dataset.proyecto ? `p${b.dataset.proyecto}` : `h${b.dataset.habilidad}`);
+      if (!b.dataset.ir) origen = b;
+      elegir(clave === elegida ? '' : clave);
+      if (b.dataset.ir) volver.focus({ preventScroll: true });
+    }
+  });
+  seccion.addEventListener('keydown', (e) => { if (e.key === 'Escape' && elegida) cerrar(); });
+
+  // El 3D se descarga solo al acercarse. Sin él queda la lista de botones, que abre las mismas fichas.
+  new IntersectionObserver(async ([e], observador) => {
+    if (!e.isIntersecting) return;
+    observador.disconnect();
+    try {
+      const { crearUniverso } = await import('../scripts/universo.js');
+      seccion.classList.add('vivo');
+      universo = crearUniverso(seccion, { quieto });
+      if (elegida) elegir(elegida);
+    } catch (error) {
+      seccion.classList.remove('vivo');
+      console.warn('Sin 3D en este equipo:', error.message);
+    }
+  }, { rootMargin: '900px' }).observe(seccion);
+</script>
+
+<style>
+  section { position: relative; overflow: hidden; scroll-margin-top: 0; }
+  .encabezado { padding: 2rem var(--lado) 0; }
+  .encabezado p { max-width: 27rem; color: var(--suave); }
+  .encabezado :global(.titulo) { padding: 0 0 .6rem; }
+  canvas { display: none; }
+
+  /* Sin 3D: dos listas de botones */
+  .mapa ul { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1rem var(--lado); }
+  .mapa button { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .9rem; border: 1px solid var(--linea); border-radius: 99px; background: none; color: var(--texto); font: 500 .9rem/1.2 var(--sans); cursor: pointer; }
+  .luz svg { width: 1rem; }
+  section:not(.vivo) .pausa { display: none; }
+
+  .ia { --luz: #ff9df0; } .datos { --luz: #c9a6ff; } .software { --luz: #8fb4ff; }
+
+  .vivo { height: max(620px, 100svh); }
+  .vivo canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vivo .mapa { position: absolute; inset: 0; isolation: isolate; overflow: hidden; }
+  .vivo .mapa ul { display: contents; }
+  .vivo .mapa button { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 0; will-change: transform; transition: opacity .25s; touch-action: manipulation; }
+  .vivo .encabezado { position: absolute; z-index: 2; inset: 0 0 auto; padding-top: 5.6rem; pointer-events: none; }
+
+  .vivo .mundo::before { content: ''; position: absolute; left: 0; top: 0; width: calc(2 * var(--r) + 14px); height: calc(2 * var(--r) + 14px); min-width: 34px; min-height: 34px; translate: -50% -50%; border-radius: 50%; border: 1.5px solid transparent; transition: border-color .2s, scale .3s; }
+  .vivo .mundo:is(:hover, :focus-visible)::before { border-color: rgb(233 219 255 / .85); scale: 1.08; }
+  .vivo .mundo span { position: absolute; left: 0; top: calc(var(--r) + 10px); translate: -50% 0; width: max-content; max-width: 9rem; text-align: center; font-size: .9rem; color: var(--claro); text-shadow: 0 0 8px #07050f, 0 0 3px #07050f; }
+  .vivo .luz i { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: radial-gradient(circle, color-mix(in srgb, var(--luz) 55%, transparent), color-mix(in srgb, var(--luz) 14%, transparent) 62%, transparent 72%); box-shadow: 0 0 20px color-mix(in srgb, var(--luz) 50%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--luz) 65%, transparent); transition: scale .25s; }
+  .luz svg { width: 17px; }
+  .vivo .luz span { position: absolute; left: 0; top: 21px; translate: -50% 0; width: max-content; font-size: .78rem; color: var(--texto); text-shadow: 0 0 6px #07050f, 0 0 2px #07050f; }
+  .vivo .luz:is(:hover, :focus-visible, [aria-pressed='true']) i { scale: 1.3; }
+  .vivo .mapa button:focus-visible { outline: 0; }
+  .vivo .luz:focus-visible i { outline: 2px solid #fff; outline-offset: 3px; }
+
+  .claves { position: absolute; z-index: 2; left: var(--lado); bottom: 1.6rem; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; font-size: .9rem; color: var(--suave); pointer-events: none; }
+  .claves span { display: flex; align-items: center; gap: .5rem; }
+  .claves i { width: 9px; height: 9px; border-radius: 50%; background: var(--luz); box-shadow: 0 0 9px var(--luz); }
+  .pausa { position: absolute; z-index: 2; right: var(--lado); bottom: 1.2rem; min-height: 36px; padding: .2rem 1rem; border: 1px solid var(--linea); border-radius: 99px; background: rgb(7 5 15 / .7); color: var(--claro); font: 400 .9rem/1 var(--sans); cursor: pointer; }
+
+  .panel { position: relative; z-index: 3; }
+  article { animation: entrar .6s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes entrar { from { opacity: 0; translate: 0 16px; } }
+  article img { width: 100%; height: auto; margin-bottom: 1.1rem; border-radius: 6px; }
+  .tipo { color: var(--acento); font-size: .95rem; }
+  h3 { margin: .2rem 0 .7rem; font: 400 clamp(2rem, 3vw, 2.6rem)/1 var(--titular); color: var(--claro); }
+  article ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 1.2rem; }
+  article ul button { min-height: 32px; padding: .2rem .8rem; border: 1px solid var(--linea); border-radius: 99px; background: none; color: var(--texto); font: 400 .88rem/1.2 var(--sans); cursor: pointer; }
+  article ul button:hover { border-color: var(--acento); color: var(--claro); }
+  article .lista { display: grid; }
+  article .lista button { width: 100%; min-height: 44px; border-radius: 6px; text-align: left; font-size: 1rem; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: .7rem; }
+  .volver { margin-top: 1.1rem; padding: .4rem 0; border: 0; background: none; color: var(--suave); font: 400 .95rem/1.2 var(--sans); text-decoration: underline; text-underline-offset: .35em; cursor: pointer; }
+  .volver:hover { color: var(--claro); }
+
+  .abierto .panel { padding: 1.4rem; background: rgb(13 9 28 / .95); border: 1px solid var(--linea); border-radius: 10px; }
+  @media (min-width: 901px) {
+    .vivo .panel, .abierto .panel { position: absolute; right: var(--lado); top: 50%; translate: 0 calc(-50% + 1.6rem); width: 23.5rem; max-height: calc(100% - 9rem); overflow-y: auto; }
+    .vivo.abierto .pausa { display: none; }
+    .vivo.abierto .encabezado p { visibility: hidden; }
+  }
+  @media (max-width: 900px) {
+    section { display: flex; flex-direction: column; scroll-margin-top: 3.6rem; overflow: clip; }
+    .encabezado { order: -1; }
+    .panel { order: 1; }
+    .claves { order: 2; }
+    .pausa { order: 3; align-self: start; }
+    .vivo { height: auto; }
+    .vivo .mapa { position: relative; inset: auto; height: max(520px, 80svh); }
+    .vivo .encabezado { position: static; padding-top: 1.6rem; }
+    .claves, .pausa { position: static; }
+    .claves { padding: 1rem var(--lado); }
+    .pausa { margin: 0 var(--lado) 1.4rem; }
+    /* Al elegir algo, el mapa se encoge y la ficha queda justo debajo. */
+    .vivo.abierto .mapa { height: 46svh; }
+    .vivo.abierto .encabezado, .vivo.abierto .claves { display: none; }
+    .vivo.abierto .luz:not([aria-pressed='true']) span { opacity: var(--nombres, 1); }
+    .vivo.con-habilidad { --nombres: 0; }
+    .abierto .panel { margin: 0 .8rem .8rem; }
+    .vivo.abierto .pausa { display: none; }
+    article img { max-height: 11rem; object-fit: cover; object-position: top; }
+  }
+  @media (max-width: 560px) {
+    .vivo .luz i { width: 30px; height: 30px; }
+    .vivo .luz span { font-size: .72rem; }
+    .vivo .mundo span { font-size: .8rem; max-width: 6.5rem; line-height: 1.15; }
+  }
+  @media (prefers-reduced-motion: reduce) { article { animation: none; } .pausa { display: none; } }
+</style>

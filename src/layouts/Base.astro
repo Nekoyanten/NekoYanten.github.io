@@ -1,7 +1,6 @@
 ---
 import '@fontsource-variable/hanken-grotesk';
-import '@fontsource-variable/playfair/opsz.css';
-import '@fontsource/whisper';
+import '@fontsource/bebas-neue/latin-400.css';
 import '../estilos/base.css';
 import Cabecera from '../components/Cabecera.astro';
 import { idiomas } from '../textos/index.js';
@@ -17,14 +16,14 @@ const url = (ruta) => new URL(ruta, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{meta.titulo}</title>
     <meta name="description" content={meta.descripcion} />
-    <meta name="author" content="Nicolas Yantén" />
-    <meta name="theme-color" content="#11433f" />
+    <meta name="author" content="Nicolas Yanten" />
+    <meta name="theme-color" content="#07050f" />
     <link rel="canonical" href={url(idioma.ruta)} />
     {idiomas.map((i) => <link rel="alternate" hreflang={i.codigo} href={url(i.ruta)} />)}
     <link rel="alternate" hreflang="x-default" href={url('/')} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Nicolas Yantén" />
+    <meta property="og:site_name" content="Nicolas Yanten" />
     <meta property="og:title" content={meta.titulo} />
     <meta property="og:description" content={meta.descripcion} />
     <meta property="og:url" content={url(idioma.ruta)} />
@@ -33,7 +32,7 @@ const url = (ruta) => new URL(ruta, Astro.site).href;
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <div class="luces" aria-hidden="true"><i></i><i></i><i></i><b data-cursor></b></div>
+    <div class="luces" aria-hidden="true"><b data-cursor></b></div>
     <a class="saltar" href="#contenido">{nav.saltar}</a>
     <Cabecera t={nav} actual={idioma.codigo} />
     <main id="contenido"><slot /></main>

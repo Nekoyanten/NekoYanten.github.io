@@ -15,18 +15,11 @@ const filas = Array.from({ length: 6 }, (_, f) =>
 {id === 'ritmo' && (
   <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     {filas.map((fila, f) => (
-      <g fill={f === 5 ? '#7df5e2' : '#46a99b'}>
-        <path d={`M40 ${70 + f * 34}H520`} stroke="#46807a" />
+      <g fill={f === 5 ? '#d9b8ff' : '#7a55c9'}>
+        <path d={`M40 ${70 + f * 34}H520`} stroke="#3f2f66" />
         {fila.map((b) => <rect x={b.x} y={52 + f * 34} width={b.ancho} height="18" rx="2" />)}
       </g>
     ))}
-    <rect x="40" y="214" width="480" height="34" fill="none" stroke="#7df5e2" stroke-dasharray="4 5" />
-  </svg>
-)}
-
-{id === 'flor' && (
-  <svg viewBox="-80 -50 160 100" aria-hidden="true">
-    {[0, 72, 144, 216, 288].map((giro) => <path d="M0-4C-18-13-15-34 0-37 15-34 18-13 0-4Z" transform={`rotate(${giro})`} fill="none" stroke="#25d0ba" stroke-width="1.2" stroke-dasharray="0.1 2.6" stroke-linecap="round" />)}
-    <circle r="3" fill="#cbede6" />
+    <rect x="40" y="214" width="480" height="34" fill="none" stroke="#d9b8ff" stroke-dasharray="4 5" />
   </svg>
 )}

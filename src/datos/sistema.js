@@ -1,4 +1,4 @@
-// Sistema solar de herramientas. Cada una es un planeta y sus lunas son los proyectos que la usan.
+// Habilidades del sistema solar: las luces del cinturón y los proyectos (planetas) que las usan.
 // Sale de dos campos del panel: "Herramientas" (información general) y "Herramientas que usa" (cada proyecto).
 import { siPython, siPandas, siJupyter, siR, siGithub, siJavascript, siDocker, siDjango, siArduino, siEspressif, siSupabase, siDotnet, siPhp, siTensorflow, siPytorch, siScikitlearn } from 'simple-icons';
 import { general, proyectos, campo } from './contenido.js';
@@ -9,42 +9,42 @@ const barras = 'M4 13h4v8H4zM10 8h4v13h-4zM16 3h4v18h-4z';
 const red = 'M5 3a3 3 0 1 1-1 5.8v6.4a3 3 0 1 1-1 0V8.8A3 3 0 0 1 5 3Zm14 6a3 3 0 1 1-2.8 4H7.5v-1h8.7A3 3 0 0 1 19 9Z';
 const estrella = 'M12 1c.8 7 4 10.2 11 11-7 .8-10.2 4-11 11-.8-7-4-10.2-11-11 7-.8 10.2-4 11-11Z';
 
-// De adentro hacia afuera. Una herramienta que no esté aquí va a la última órbita, con una estrella.
-export const ORBITAS = ['ia', 'datos', 'software'];
+// Una herramienta que no esté en el catálogo queda en 'software', con una estrella.
+export const GRUPOS = ['ia', 'datos', 'software'];
 const catalogo = [
-  { nombre: 'scikit-learn', patron: /scikit/i, orbita: 'ia', icono: siScikitlearn.path },
-  { nombre: 'Machine Learning', patron: /machine learning/i, orbita: 'ia', icono: red },
-  { nombre: 'VL-JEPA', patron: /jepa/i, orbita: 'ia', icono: estrella },
-  { nombre: 'TensorFlow', patron: /tensorflow/i, orbita: 'ia', icono: siTensorflow.path },
-  { nombre: 'PyTorch', patron: /pytorch/i, orbita: 'ia', icono: siPytorch.path },
-  { nombre: 'Python', patron: /^python/i, orbita: 'datos', icono: siPython.path },
-  { nombre: 'R', patron: /^r$/i, orbita: 'datos', icono: siR.path },
-  { nombre: 'SQL', patron: /sql/i, orbita: 'datos', icono: baseDatos },
-  { nombre: 'Jupyter', patron: /jupyter/i, orbita: 'datos', icono: siJupyter.path },
-  { nombre: 'pandas', patron: /pandas/i, orbita: 'datos', icono: siPandas.path },
-  { nombre: 'Excel', patron: /excel/i, orbita: 'datos', icono: excel },
-  { nombre: 'Power BI', patron: /power ?bi/i, orbita: 'datos', icono: barras },
-  { nombre: 'Git', patron: /^git/i, orbita: 'software', icono: siGithub.path },
-  { nombre: 'PHP', patron: /^php/i, orbita: 'software', icono: siPhp.path },
-  { nombre: 'JavaScript', patron: /javascript/i, orbita: 'software', icono: siJavascript.path },
-  { nombre: 'ESP32', patron: /esp32/i, orbita: 'software', icono: siEspressif.path },
-  { nombre: 'C#', patron: /c#|\.net/i, orbita: 'software', icono: siDotnet.path },
-  { nombre: 'Django', patron: /django/i, orbita: 'software', icono: siDjango.path },
-  { nombre: 'Docker', patron: /docker/i, orbita: 'software', icono: siDocker.path },
-  { nombre: 'Supabase', patron: /supabase/i, orbita: 'software', icono: siSupabase.path },
-  { nombre: 'Arduino', patron: /arduino/i, orbita: 'software', icono: siArduino.path },
+  { nombre: 'scikit-learn', patron: /scikit/i, grupo: 'ia', icono: siScikitlearn.path },
+  { nombre: 'Machine Learning', patron: /machine learning/i, grupo: 'ia', icono: red },
+  { nombre: 'VL-JEPA', patron: /jepa/i, grupo: 'ia', icono: estrella },
+  { nombre: 'TensorFlow', patron: /tensorflow/i, grupo: 'ia', icono: siTensorflow.path },
+  { nombre: 'PyTorch', patron: /pytorch/i, grupo: 'ia', icono: siPytorch.path },
+  { nombre: 'Python', patron: /^python/i, grupo: 'datos', icono: siPython.path },
+  { nombre: 'R', patron: /^r$/i, grupo: 'datos', icono: siR.path },
+  { nombre: 'SQL', patron: /sql/i, grupo: 'datos', icono: baseDatos },
+  { nombre: 'Jupyter', patron: /jupyter/i, grupo: 'datos', icono: siJupyter.path },
+  { nombre: 'pandas', patron: /pandas/i, grupo: 'datos', icono: siPandas.path },
+  { nombre: 'Excel', patron: /excel/i, grupo: 'datos', icono: excel },
+  { nombre: 'Power BI', patron: /power ?bi/i, grupo: 'datos', icono: barras },
+  { nombre: 'Git', patron: /^git/i, grupo: 'software', icono: siGithub.path },
+  { nombre: 'PHP', patron: /^php/i, grupo: 'software', icono: siPhp.path },
+  { nombre: 'JavaScript', patron: /javascript/i, grupo: 'software', icono: siJavascript.path },
+  { nombre: 'ESP32', patron: /esp32/i, grupo: 'software', icono: siEspressif.path },
+  { nombre: 'C#', patron: /c#|\.net/i, grupo: 'software', icono: siDotnet.path },
+  { nombre: 'Django', patron: /django/i, grupo: 'software', icono: siDjango.path },
+  { nombre: 'Docker', patron: /docker/i, grupo: 'software', icono: siDocker.path },
+  { nombre: 'Supabase', patron: /supabase/i, grupo: 'software', icono: siSupabase.path },
+  { nombre: 'Arduino', patron: /arduino/i, grupo: 'software', icono: siArduino.path },
 ];
 
 const usa = (p) => p.tecnologias?.length ? p.tecnologias : (p.etiquetas ?? []);
 
-export function planetas(idioma) {
+export function habilidades(idioma) {
   const nombradas = [...campo(general, 'herramientas', idioma), ...proyectos.flatMap((p) => p.tecnologias ?? [])];
   const nuevas = [...new Set(nombradas)].filter((n) => !catalogo.some((c) => c.patron.test(n)))
-    .map((nombre) => ({ nombre, patron: { test: (n) => n === nombre }, orbita: 'software', icono: estrella }));
+    .map((nombre) => ({ nombre, patron: { test: (n) => n === nombre }, grupo: 'software', icono: estrella }));
   return [...catalogo, ...nuevas]
     .filter((c) => nombradas.some((n) => c.patron.test(n)))
-    .map(({ nombre, patron, orbita, icono }) => ({
-      nombre, orbita, icono,
-      proyectos: proyectos.flatMap((p, i) => (usa(p).some((n) => patron.test(n)) ? [{ ancla: `#proyecto-${i + 1}`, nombre: campo(p, 'nombre', idioma) }] : [])),
+    .map(({ nombre, patron, grupo, icono }) => ({
+      nombre, grupo, icono,
+      usa: proyectos.flatMap((p, i) => (usa(p).some((n) => patron.test(n)) ? [i] : [])),
     }));
 }

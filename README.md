@@ -1,4 +1,4 @@
-# Portafolio de Nicolas Yantén
+# Portafolio de Nicolas Yanten
 
 Sitio en español e inglés hecho con [Astro](https://astro.build) y [GSAP](https://gsap.com).
 
@@ -8,8 +8,7 @@ Sitio en español e inglés hecho con [Astro](https://astro.build) y [GSAP](http
 
 - Contenido (proyectos, certificados, experiencia, fotos): panel en `/admin/`, que guarda en `src/contenido/`
 - Textos fijos: `src/textos/`
-- Flor de datos: cifras en `src/datos/flor.json`, dibujo en `src/scripts/flor.js`
-- Sistema solar: `src/datos/sistema.js` (órbita e ícono de cada herramienta)
+- Sistema solar: escena en `src/scripts/universo.js`, superficies de los planetas en `src/scripts/planeta.js` ([three.js](https://threejs.org)) y habilidades en `src/datos/sistema.js`
 - Formulario de contacto: llega al correo del panel por medio de [FormSubmit](https://formsubmit.co)
 - Colores y estilos comunes: `src/estilos/base.css`
 

@@ -1,78 +1,37 @@
 ---
 import Titulo from './Titulo.astro';
-import Flor from './Flor.astro';
-import { meses, proyecto } from '../datos/flor.json';
-import { mesYAno } from '../datos/contenido.js';
-const { t, idioma } = Astro.props;
-const millones = (usd) => new Intl.NumberFormat(idioma, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(usd / 1e6);
-const filas = meses.map(({ mes, usd }) => ({ mes: mesYAno(`${mes}-01`, idioma), valor: millones(usd) }));
-const total = millones(meses.reduce((s, m) => s + m.usd, 0));
-const nota = t.flor.nota.replace('{desde}', filas[0].mes).replace('{hasta}', filas.at(-1).mes);
+const { t } = Astro.props;
 ---
 <section id="proceso">
   <Titulo>{t.titulo}</Titulo>
-  <div class="cuerpo">
-    <div class="pasos">
-      <p class="cita">{t.cita}</p>
-      <ol>
-        {t.pasos.map((p, i) => (
-          <li data-paso class:list={{ activo: i === t.pasos.length - 1 }}>
-            <span class="numero" aria-hidden="true">{i + 1}</span>
-            <div>
-              <h3><button type="button" aria-pressed={String(i === t.pasos.length - 1)}>{p.nombre}</button></h3>
-              <p>{p.texto}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p class="ayuda">{t.ayuda}</p>
-    </div>
-    <figure>
-      <Flor id="flor-proceso" detalle />
-      <figcaption>
-        <p class="lectura" data-lectura data-barras={t.flor.barras.replace('{total}', total)}>{t.flor.resumen.replace('{total}', total)}</p>
-        <p class="nota">{nota} <a href={proyecto}>{t.flor.fuente}</a></p>
-        <details>
-          <summary>{t.flor.tabla}</summary>
-          <table>
-            <thead><tr><th scope="col">{t.flor.mes}</th><th scope="col">{t.flor.valor}</th></tr></thead>
-            <tbody>
-              {filas.map((f) => <tr data-mes={t.flor.lectura.replace('{mes}', f.mes).replace('{valor}', f.valor)}><td>{f.mes}</td><td>{f.valor}</td></tr>)}
-            </tbody>
-          </table>
-        </details>
-      </figcaption>
-    </figure>
-  </div>
+  <ol>
+    {t.pasos.map((p, i) => (
+      <li data-aparece>
+        <span aria-hidden="true">{i + 1}</span>
+        <h3>{p.nombre}</h3>
+        <p>{p.texto}</p>
+      </li>
+    ))}
+  </ol>
 </section>
 
 <style>
-  section { overflow: hidden; }
-  .cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(1rem, 5vw, 4.5rem); align-items: center; padding: 0 var(--margen) 2.4rem; }
-  .cita { margin-bottom: 1.4rem; font: 400 clamp(1.6rem, 2.5vw, 2.1rem)/1.2 var(--serif); color: var(--claro); text-wrap: balance; }
-  li { position: relative; display: grid; grid-template-columns: 2.6rem 1fr; padding: .75rem .9rem; border-left: 2px solid transparent; }
-  li.activo { background: var(--panel); border-color: var(--acento); }
-  .numero { font: 400 2rem/1 var(--serif); color: var(--suave); }
-  button { padding: 0; border: 0; background: none; color: var(--claro); font: 500 1.1rem/1.3 var(--sans); cursor: pointer; }
-  button::after { content: ''; position: absolute; inset: 0; }
-  button:focus-visible { outline: 0; }
-  li:has(:focus-visible) { outline: 2px solid var(--acento); }
-  li:hover button, li.activo .numero, li.activo button { color: var(--acento); }
-  li p { color: var(--suave); font-size: .97rem; line-height: 1.4; }
-  .ayuda { margin-top: 1rem; font-size: .95rem; color: var(--suave); }
-  figure { margin: 0 auto; width: min(100%, 620px); }
-  figcaption { text-align: center; }
-  .lectura { min-height: 3.2em; font-size: 1.1rem; line-height: 1.45; color: var(--claro); }
-  .nota, details { font-size: .9rem; color: var(--suave); }
-  .nota a { text-decoration: underline; text-underline-offset: .3em; }
-  summary { display: inline-block; padding: .4rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .3em; }
-  table { margin: .4rem auto 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  th, td { padding: .25rem 1rem; border-bottom: 1px solid var(--linea); text-align: left; font-weight: 400; }
-  :is(th, td):last-child { text-align: right; }
-  @media (max-width: 760px) {
-    .cuerpo { grid-template-columns: minmax(0, 1fr); }
-    li:not(.activo) p { display: none; }
-    li { padding-block: .55rem; }
-    .numero { font-size: 1.5rem; }
+  ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem; padding: 1rem var(--margen) 4rem; }
+  li { position: relative; padding-top: 1.5rem; }
+  /* El hilo de luz que une los pasos se llena con el desplazamiento. */
+  li::before { content: ''; position: absolute; left: 0; right: -2rem; top: 0; height: 1px; background: linear-gradient(90deg, var(--acento), var(--linea)); }
+  li:last-child::before { right: 0; }
+  li::after { content: ''; position: absolute; left: 0; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 16px 4px var(--brillo); }
+  span { font: 400 3.4rem/1 var(--titular); color: var(--acento); }
+  h3 { margin: .2rem 0 .3rem; font-size: 1.2rem; font-weight: 600; color: var(--claro); }
+  p { color: var(--suave); line-height: 1.5; }
+  @media (max-width: 900px) {
+    ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    li { display: grid; grid-template-columns: 3rem 1fr; padding: 0 0 1.8rem 1.6rem; }
+    li p { grid-column: 2; }
+    span { grid-row: 1 / 3; }
+    li::before { left: 4px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; background: linear-gradient(var(--acento), var(--linea)); }
+    li:last-child { padding-bottom: 0; }
+    li::after { top: 1rem; }
   }
 </style>

@@ -9,7 +9,7 @@ const { t, idioma } = Astro.props;
     {certificados.map((c) => {
       const enlace = c.enlace || c.archivo;
       return (
-        <li>
+        <li data-aparece>
           <p class="fecha">{mesYAno(c.fecha, idioma)}</p>
           <h3>{campo(c, 'nombre', idioma)}</h3>
           <p class="lugar">{c.institucion}</p>
@@ -22,7 +22,8 @@ const { t, idioma } = Astro.props;
 
 <style>
   ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; padding: .4rem var(--margen) 2.5rem; }
-  li { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; padding: 1.3rem; background: var(--panel); }
+  li { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; padding: 1.3rem; background: var(--panel); border-radius: 8px; transition: background .3s, translate .3s; }
+  li:hover { background: rgb(190 160 255 / .13); translate: 0 -4px; }
   h3 { font-size: 1.15rem; color: var(--claro); }
   .fecha { color: var(--acento); }
   .lugar { color: var(--suave); }

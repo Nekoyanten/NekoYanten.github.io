@@ -1,8 +1,8 @@
 // Textos fijos de la página. Lo que cambia seguido se edita en /admin/.
 export default {
   meta: {
-    titulo: 'Nicolas Yantén | Data & AI Analyst',
-    descripcion: 'Portfolio of Nicolas Yantén, data and AI analyst in Pasto, Colombia: research, software projects, experience and CV.'
+    titulo: 'Nicolas Yanten | Data & AI Analyst',
+    descripcion: 'Portfolio of Nicolas Yanten, data and AI analyst in Pasto, Colombia: research, software projects, experience and CV.'
   },
   nav: {
     saltar: 'Skip to content',
@@ -12,6 +12,10 @@ export default {
       {
         id: 'proyectos',
         texto: 'Projects'
+      },
+      {
+        id: 'universo',
+        texto: 'Universe'
       },
       {
         id: 'sobre-mi',
@@ -34,7 +38,7 @@ export default {
   portada: {
     cv: 'Download CV',
     proyectos: 'View projects',
-    altFoto: 'Nicolas Yantén smiling, wearing glasses, a white shirt and a grey cardigan',
+    altFoto: 'Nicolas Yanten smiling, wearing glasses, a white shirt and a grey cardigan',
     cvOtroIdioma: '(Spanish)'
   },
   proyectos: {
@@ -46,6 +50,8 @@ export default {
     diapositiva: 'project',
     anterior: 'Previous project',
     siguiente: 'Next project',
+    pausar: 'Pause rotation',
+    reanudar: 'Resume rotation',
     elegir: 'Choose a project',
     posicion: '{n} of {total}'
   },
@@ -55,7 +61,6 @@ export default {
   },
   proceso: {
     titulo: 'My process',
-    ayuda: 'Choose a step: the same dots take a new shape.',
     pasos: [
       {
         nombre: 'Ask',
@@ -77,29 +82,19 @@ export default {
         nombre: 'Communicate',
         texto: 'Explain the result so that it gets used.'
       }
-    ],
-    cita: 'From scattered data to something with shape.',
-    flor: {
-      resumen: 'Nariño exported US$ {total} million in twelve months. Each petal is a month.',
-      barras: 'Nariño exported US$ {total} million in twelve months. Each bar is a month.',
-      lectura: '{mes}: US$ {valor} million',
-      nota: 'Real data from DANE, Colombia’s statistics office, {desde} to {hasta}. Each dot is US$ 50,000; the more sales, the bigger the petal.',
-      fuente: 'See the project (in Spanish)',
-      tabla: 'See the figures',
-      mes: 'Month',
-      valor: 'US$ million'
-    }
+    ]
   },
-  herramientas: {
-    titulo: 'Tools I use',
-    ayuda: 'Each planet is a tool and each moon is a project where I used it. Choose one.',
-    sol: 'projects',
+  universo: {
+    titulo: 'My universe',
+    ayuda: 'The planets are my projects and the lights are my skills. Select any of them to get closer.',
+    habilidades: 'Skills',
     ninguno: 'I use it, but it has no published project here yet.',
     uno: 'I used it in 1 project:',
     varios: 'I used it in {n} projects:',
+    volver: 'Back to the system',
     pausar: 'Pause',
     reanudar: 'Spin',
-    orbitas: {
+    grupos: {
       ia: 'Artificial intelligence',
       datos: 'Data analysis',
       software: 'Software'
@@ -134,7 +129,7 @@ export default {
       privacidad: 'I only use your details to reply to you. The form is delivered by FormSubmit.'
     },
     asunto: 'Contact from your portfolio',
-    altFoto: 'Portrait of Nicolas Yantén',
+    altFoto: 'Portrait of Nicolas Yanten',
     cierre: 'Thank you for visiting'
   },
   certificados: {

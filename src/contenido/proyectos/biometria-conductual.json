@@ -1,6 +1,8 @@
 {
   "nombre": "Biometría conductual e IA contra el fraude",
   "nombre_en": "Behavioral biometrics and AI against fraud",
+  "corto": "Biometría con IA",
+  "corto_en": "AI biometrics",
   "tipo": "Investigación",
   "tipo_en": "Research",
   "texto": "Cómo detectar ingeniería social en fintech a partir del comportamiento de la persona, con biometría conductual y arquitecturas predictivas VL-JEPA.",

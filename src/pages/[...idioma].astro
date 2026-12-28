@@ -4,7 +4,7 @@ import Portada from '../components/Portada.astro';
 import Proyectos from '../components/Proyectos.astro';
 import SobreMi from '../components/SobreMi.astro';
 import Proceso from '../components/Proceso.astro';
-import Herramientas from '../components/Herramientas.astro';
+import Universo from '../components/Universo.astro';
 import Trayectoria from '../components/Trayectoria.astro';
 import Certificados from '../components/Certificados.astro';
 import Logros from '../components/Logros.astro';
@@ -24,11 +24,11 @@ const t = idioma.textos;
 ---
 <Base idioma={idioma}>
   <Portada t={t.portada} idioma={idioma.codigo} />
+  <Proyectos t={t.proyectos} idioma={idioma.codigo} />
+  <Universo t={t.universo} tp={t.proyectos} idioma={idioma.codigo} />
   <div class="marco">
-    <Proyectos t={t.proyectos} idioma={idioma.codigo} />
     <SobreMi t={t.sobre} idioma={idioma.codigo} />
-    <Proceso t={t.proceso} idioma={idioma.codigo} />
-    <Herramientas t={t.herramientas} idioma={idioma.codigo} />
+    <Proceso t={t.proceso} />
     <Trayectoria t={t.trayectoria} idioma={idioma.codigo} />
     <Certificados t={t.certificados} idioma={idioma.codigo} />
     <Logros t={t.logros} idioma={idioma.codigo} />

@@ -1,6 +1,6 @@
 {
   "name": "portafolio-nicolas-yanten",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,11 +10,11 @@
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
-    "@fontsource-variable/playfair": "^5.3.1",
-    "@fontsource/whisper": "^5.3.1",
+    "@fontsource/bebas-neue": "^6.0.0",
     "@sveltia/cms": "^5.23.0",
     "astro": "^7.5.3",
     "gsap": "^3.15.1",
-    "simple-icons": "^16.41.0"
+    "simple-icons": "^16.41.0",
+    "three": "^0.188.0"
   }
 }

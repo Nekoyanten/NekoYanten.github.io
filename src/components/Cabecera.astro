@@ -43,9 +43,9 @@ const inicio = idiomas.find((i) => i.codigo === actual).ruta;
     position: sticky; top: 0; z-index: 10;
     display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.4rem);
     padding: .7rem max(var(--margen), (100vw - 1280px) / 2);
-    background: rgb(12 50 47 / .82); backdrop-filter: blur(10px);
+    background: rgb(7 5 15 / .72); backdrop-filter: blur(10px);
   }
-  .nombre { margin-right: auto; font: 500 1.5rem/1 var(--serif); color: var(--claro); }
+  .nombre { margin-right: auto; font: 400 1.9rem/1 var(--titular); color: var(--claro); }
   .ancho { display: flex; gap: clamp(1rem, 3vw, 2.4rem); }
   .idiomas { display: flex; }
   .idiomas a { padding: .55rem .6rem; color: var(--suave); line-height: 1; }
@@ -54,7 +54,7 @@ const inicio = idiomas.find((i) => i.codigo === actual).ruta;
   details { display: none; }
   summary { cursor: pointer; padding: .5rem 0; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  details nav { position: absolute; inset: 100% 0 auto; display: grid; padding: .5rem var(--margen) 1.2rem; background: #0c322f; border-bottom: 1px solid var(--linea); }
+  details nav { position: absolute; inset: 100% 0 auto; display: grid; padding: .5rem var(--margen) 1.2rem; background: #0e0a1c; border-bottom: 1px solid var(--linea); }
   details nav a { padding: .8rem 0; font-size: 1.2rem; }
-  @media (max-width: 720px) { .ancho { display: none; } details { display: block; } }
+  @media (max-width: 860px) { .ancho { display: none; } details { display: block; } }
 </style>
