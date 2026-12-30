@@ -207,6 +207,7 @@ const posicion = (n) => t.posicion.replace('{n}', n).replace('{total}', total);
     .puntos [aria-current] { width: 40px; }
     .info { padding: 1.1rem 1.1rem 1.3rem; }
   }
-  @media (max-width: 400px) { .controles .pausa { width: 36px; } .flecha { width: 42px; height: 42px; } .puntos button { width: 24px; } }
+  /* En pantallas angostas los puntos van en su propia fila, para no aplastar las flechas. */
+  @media (max-width: 400px) { .controles { flex-wrap: wrap; } .puntos { order: -1; flex: 0 0 100%; justify-content: center; } }
   @media (prefers-reduced-motion: reduce) { .puntos [aria-current] i::before { transform: none; } .imagen > :global(*) { transition: none; scale: 1 !important; } }
 </style>

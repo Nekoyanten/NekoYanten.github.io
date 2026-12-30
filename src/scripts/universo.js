@@ -19,6 +19,7 @@ const MUNDOS = [
   { tipo: 5, colores: ['#3454b0', '#9db9ff', '#ffffff'], luz: '#9db9ff' },
   { tipo: 6, colores: ['#060a1c', '#16264f', '#5fd0ff'], luz: '#4f9dff' },
   { tipo: 7, colores: ['#150d2b', '#3a2566', '#ffb84d'], luz: '#e0a33e' },
+  { tipo: 8, colores: ['#0b1c1b', '#1f4a3c', '#c8ea7c'], luz: '#8fd08a' },
 ];
 
 export function crearUniverso(seccion, { quieto }) {

@@ -20,7 +20,7 @@ const VERTICE = /* glsl */ `
   }
 `;
 
-// Tipos: 0 gaseoso, 1 lava, 2 red de luz, 3 continentes y ciudades, 4 cráteres, 5 hielo, 6 circuitos, 7 líneas de texto.
+// Tipos: 0 gaseoso, 1 lava, 2 red de luz, 3 continentes y ciudades, 4 cráteres, 5 hielo, 6 circuitos, 7 líneas de texto, 8 casillas.
 export const materialPlaneta = ({ tipo, colores, luz }, semilla) => new ShaderMaterial({
   defines: { TIPO: tipo },
   uniforms: {
@@ -106,6 +106,17 @@ export const materialPlaneta = ({ tipo, colores, luz }, semilla) => new ShaderMa
         float hallada = smoothstep(.65, .7, ruido(vec3(aro * 2.3, fila * 2.1 + 4.)));
         color = mix(uA, uB, nubes(p * 2.2)) + uB * .25 * smoothstep(.93, 1., fy);
         luz = mix(vec3(.62, .52, .9) * .62, uC * (1.35 + .35 * sin(uTiempo * 1.4 + fila)), hallada) * letra * renglon;
+      #elif TIPO == 8
+        // Casillas de calendario en cada paralelo: las cumplidas se encienden y se apagan por turnos.
+        float alto = asin(clamp(normalize(vP).y, -1., 1.)) * 6.4 + .5, fila = floor(alto);
+        float cuantas = max(4., floor(cos((fila) / 6.4) * 34.)), giro = (atan(vP.z, vP.x) / 6.28318 + .5) * cuantas;
+        vec2 c = vec2(fract(giro), fract(alto)) - .5; vec2 q = abs(c) - .27;
+        float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - .1;
+        float dentro = 1. - smoothstep(-.015, .015, d), filo = 1. - smoothstep(.0, .035, abs(d + .02));
+        vec3 dato = vec3(floor(giro), fila, 3. + floor(uSemilla)); float suerte = azar(dato);
+        float hecha = step(.52, suerte) * (.72 + .28 * sin(uTiempo * 1.1 + suerte * 40.));
+        color = mix(uA, uB, .5 * nubes(p * 2.4) + .55 * dentro);
+        luz = uC * (dentro * hecha * (.35 + .75 * azar(dato + 7.)) + filo * .28);
       #else
         vec3 c = p * 5., celda = floor(c), f = abs(fract(c) - .5); float m = max(f.x, max(f.y, f.z));
         float via = smoothstep(.455, .485, m), on = step(.62, azar(celda + 2.)), ventana = step(.45, azar(floor(p * 34.))) * step(.25, fract(p.x * 34.)) * step(.25, fract(p.y * 34.));

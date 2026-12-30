@@ -133,6 +133,8 @@ collections:
         value: 7
       - label: Líneas de texto
         value: 8
+      - label: Casillas de calendario
+        value: 9
   - name: demo
     label: Página para probarlo
     widget: string

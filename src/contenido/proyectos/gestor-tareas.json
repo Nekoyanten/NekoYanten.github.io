@@ -1,0 +1,30 @@
+{
+  "nombre": "Gestor de tareas",
+  "nombre_en": "Task manager",
+  "tipo": "Aplicación web",
+  "tipo_en": "Web app",
+  "texto": "Organiza el día y las metas de práctica, y sugiere cambios según el uso.",
+  "texto_en": "Plans your day and practice goals, and suggests changes based on how you use it.",
+  "nota": "",
+  "nota_en": "",
+  "etiquetas": [
+    "Next.js",
+    "React",
+    "TypeScript"
+  ],
+  "tecnologias": [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Git y GitHub"
+  ],
+  "demo": "https://nekoyanten.github.io/gestor-tareas/",
+  "enlace": "https://github.com/Nekoyanten/gestor-tareas",
+  "captura": "/img/proyectos/tareas.webp",
+  "captura_en": "",
+  "alt": "Página Hoy del gestor de tareas, con dos tareas vencidas y cuatro para hoy",
+  "alt_en": "Today page of the task manager, in Spanish, with two overdue tasks and four for today",
+  "visible": true,
+  "planeta": 9,
+  "orden": 5
+}

@@ -1,6 +1,6 @@
 // Habilidades del sistema solar: las luces del cinturón y los proyectos (planetas) que las usan.
 // Sale de dos campos del panel: "Herramientas" (información general) y "Herramientas que usa" (cada proyecto).
-import { siPython, siPandas, siJupyter, siR, siGithub, siJavascript, siDocker, siDjango, siArduino, siEspressif, siSupabase, siDotnet, siPhp, siTensorflow, siPytorch, siScikitlearn } from 'simple-icons';
+import { siPython, siPandas, siJupyter, siR, siGithub, siJavascript, siDocker, siDjango, siArduino, siEspressif, siSupabase, siDotnet, siPhp, siTensorflow, siPytorch, siScikitlearn, siTypescript, siReact, siNextdotjs } from 'simple-icons';
 import { general, proyectos, campo } from './contenido.js';
 
 const excel = 'M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4c0-1.1.9-2 2-2Zm3.2 5 3.5 5-3.7 5h2.5l2.5-3.6L14.5 17H17l-3.7-5 3.5-5h-2.4L12 10.5 9.6 7H7.2Z';
@@ -30,6 +30,9 @@ const catalogo = [
   { nombre: 'Git', patron: /^git/i, grupo: 'software', icono: siGithub.path },
   { nombre: 'PHP', patron: /^php/i, grupo: 'software', icono: siPhp.path },
   { nombre: 'JavaScript', patron: /javascript/i, grupo: 'software', icono: siJavascript.path },
+  { nombre: 'TypeScript', patron: /typescript/i, grupo: 'software', icono: siTypescript.path },
+  { nombre: 'React', patron: /^react/i, grupo: 'software', icono: siReact.path },
+  { nombre: 'Next.js', patron: /next/i, grupo: 'software', icono: siNextdotjs.path },
   { nombre: 'ESP32', patron: /esp32/i, grupo: 'software', icono: siEspressif.path },
   { nombre: 'C#', patron: /c#|\.net/i, grupo: 'software', icono: siDotnet.path },
   { nombre: 'Django', patron: /django/i, grupo: 'software', icono: siDjango.path },
